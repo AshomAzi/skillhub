@@ -1,3 +1,5 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,26 +9,26 @@
     <meta name="theme-color" content="#ebf1e4">
     <meta name="description" content="Create your SkillHub account and find your people.">
     <title>Join SkillHub — Find your people</title>
-    <link rel="icon" type="image/svg+xml" href="assets/img/skillhub-favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/skillhub-favicon.svg' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/index.css">
-    <link rel="stylesheet" href="assets/css/signup.css">
-    <link rel="stylesheet" href="assets/css/signin.css">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/signup.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/signin.css' %}">
 </head>
 
 <body class="signup-page">
     <header class="auth-topbar container">
-        <a href="index.html" class="logo" aria-label="SkillHub home">
-            <span class="logo-mark" aria-hidden="true"><img src="assets/img/skillhub-logo.svg" alt=""></span>
+        <a href="{% url 'home' %}" class="logo" aria-label="SkillHub home">
+            <span class="logo-mark" aria-hidden="true"><img src="{% static 'assets/img/skillhub-logo.svg' %}" alt=""></span>
             skill<span>hub</span>
         </a>
         <div class="auth-topbar-actions">
             <span>Already a member?</span>
-            <a class="auth-login-link" href="signin.html">Log in</a>
+            <a class="auth-login-link" href="{% url 'login' %}">Log in</a>
             <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
                 title="Switch to dark theme">
                 <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
@@ -76,36 +78,55 @@
                 </div>
 
                 <form class="signup-form" id="signup-form" method="post">
+                    {% csrf_token %}
                     <div class="form-field">
                         <label for="firstname">Firstname</label>
                         <input id="firstname" name="firstname" type="text" autocomplete="given-name" minlength="3"
-                            maxlength="30" placeholder="Firstname" required>
+                            maxlength="30" placeholder="Firstname" value="{{ firstname }}" required
+                            {% if field_errors.firstname %}aria-invalid="true" aria-describedby="firstname-error"{% endif %}>
+                        {% if field_errors.firstname %}
+                        <p class="field-error" id="firstname-error" role="alert">{{ field_errors.firstname }}</p>
+                        {% endif %}
                     </div>
 
                     <div class="form-field">
                         <label for="lastname">Lastname</label>
                         <input id="lastname" name="lastname" type="text" autocomplete="family-name" minlength="3"
-                            maxlength="30" placeholder="Lastname" required>
+                            maxlength="30" placeholder="Lastname" value="{{ lastname }}" required
+                            {% if field_errors.lastname %}aria-invalid="true" aria-describedby="lastname-error"{% endif %}>
+                        {% if field_errors.lastname %}
+                        <p class="field-error" id="lastname-error" role="alert">{{ field_errors.lastname }}</p>
+                        {% endif %}
                     </div>
 
                     <div class="form-field">
                         <label for="username">Username</label>
                         <input id="username" name="username" type="text" autocomplete="username" minlength="3"
-                            maxlength="30" placeholder="Choose a username" required>
-                        <span class="field-hint">3–30 characters. You can change this later.</span>
+                            maxlength="30" placeholder="Choose a username" value="{{ username }}" required
+                            aria-describedby="username-hint{% if field_errors.username %} username-error{% endif %}"
+                            {% if field_errors.username %}aria-invalid="true"{% endif %}>
+                        <span class="field-hint" id="username-hint">3–30 characters. You can change this later.</span>
+                        {% if field_errors.username %}
+                        <p class="field-error" id="username-error" role="alert">{{ field_errors.username }}</p>
+                        {% endif %}
                     </div>
 
                     <div class="form-field">
                         <label for="email">Email address</label>
                         <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"
-                            required>
+                            value="{{ email }}" required
+                            {% if field_errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %}>
+                        {% if field_errors.email %}
+                        <p class="field-error" id="email-error" role="alert">{{ field_errors.email }}</p>
+                        {% endif %}
                     </div>
 
                     <div class="form-field">
                         <label for="password">Password</label>
                         <div class="password-input-wrap">
                             <input id="password" name="password" type="password" autocomplete="new-password"
-                                minlength="8" placeholder="At least 8 characters" required>
+                                minlength="8" placeholder="At least 8 characters" required
+                                {% if field_errors.password %}aria-invalid="true" aria-describedby="password-error"{% endif %}>
                             <button class="password-toggle" type="button" data-password-toggle="password"
                                 aria-label="Show password" aria-pressed="false">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -114,13 +135,17 @@
                                 </svg>
                             </button>
                         </div>
+                        {% if field_errors.password %}
+                        <p class="field-error" id="password-error" role="alert">{{ field_errors.password }}</p>
+                        {% endif %}
                     </div>
 
                     <div class="form-field">
                         <label for="confirm-password">Confirm password</label>
                         <div class="password-input-wrap">
                             <input id="confirm-password" name="confirm_password" type="password"
-                                autocomplete="new-password" placeholder="Enter your password again" required>
+                                autocomplete="new-password" placeholder="Enter your password again" required
+                                {% if field_errors.confirm_password %}aria-invalid="true" aria-describedby="confirm-password-error"{% endif %}>
                             <button class="password-toggle" type="button" data-password-toggle="confirm-password"
                                 aria-label="Show confirm password" aria-pressed="false">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -129,12 +154,19 @@
                                 </svg>
                             </button>
                         </div>
+                        {% if field_errors.confirm_password %}
+                        <p class="field-error" id="confirm-password-error" role="alert">{{ field_errors.confirm_password }}</p>
+                        {% endif %}
                     </div>
 
                     <label class="terms-row" for="terms">
-                        <input id="terms" name="terms" type="checkbox" required>
+                        <input id="terms" name="terms" type="checkbox" required
+                            {% if field_errors.terms %}aria-invalid="true" aria-describedby="terms-error"{% endif %}>
                         <span>I agree to create an account and understand my contact details are shared with a provider when I submit a service request.</span>
                     </label>
+                    {% if field_errors.terms %}
+                    <p class="field-error terms-error" id="terms-error" role="alert">{{ field_errors.terms }}</p>
+                    {% endif %}
 
                     <button class="btn btn-primary signup-submit" type="submit">Create account <span
                             aria-hidden="true">→</span></button>
@@ -143,16 +175,16 @@
 
                 <div class="signin-divider"><span>OR</span></div>
 
-                <a class="signin-create-link" href="signin.html">Sign in to your account <span
+                <a class="signin-create-link" href="{% url 'login' %}">Sign in to your account <span
                         aria-hidden="true">→</span></a>
                 <p class="signup-footnote">Your contact details are shared with a provider only when you submit a request.</p>
-                <a class="back-to-marketplace" href="index.html"><span aria-hidden="true">←</span> Back to the
+                <a class="back-to-marketplace" href="{% url 'home' %}"><span aria-hidden="true">←</span> Back to the
                     marketplace</a>
             </section>
         </div>
     </main>
 
-    <script src="assets/js/ui.js"></script>
+    <script src="{% static 'assets/js/ui.js' %}"></script>
 </body>
 
 </html>

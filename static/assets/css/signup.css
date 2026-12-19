@@ -401,6 +401,21 @@
     display: none;
 }
 
+.field-error {
+    margin: 5px 0 0;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.terms-error {
+    margin: 6px 0 0;
+}
+
 .signup-footnote {
     margin: 16px 0 0;
     color: var(--muted);
@@ -433,6 +448,10 @@
     border-color: #3a523b;
     background: #223327;
     color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .field-error {
+    color: #f87171;
 }
 
 @media (max-width: 900px) {

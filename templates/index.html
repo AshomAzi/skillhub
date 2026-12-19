@@ -49,7 +49,7 @@
             </div>
             <div class="nav-links" id="primary-navigation">
                 <a class="nav-browse" href="#services">Explore services</a>
-                <a class="nav-sell" href="signup.html">Offer a service</a>
+                <a class="nav-sell" href="{% url 'signup' %}">Offer a service</a>
                 <div class="nav-actions">
                     <a class="nav-login" href="./signin.html">Log in</a>
                     <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
@@ -64,7 +64,7 @@
                             </path>
                         </svg>
                     </button>
-                    <a href="signup.html" class="btn btn-primary btn-small">Join SkillHub <span
+                    <a href="{% url 'signup' %}" class="btn btn-primary btn-small">Join SkillHub <span
                             aria-hidden="true">↗</span></a>
                 </div>
             </div>
@@ -306,7 +306,7 @@
                 <h2>Make something good happen.</h2>
                 <p>Find your next collaborator, or share what you do with a community that gets it.</p>
             </div>
-            <a class="btn btn-dark" href="signup.html">Get started <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-dark" href="{% url 'signup' %}">Get started <span aria-hidden="true">↗</span></a>
         </section>
     </main>
 
@@ -494,10 +494,10 @@
                 <p>A little community for big ideas.<br>Learn, earn, and build together.</p>
             </div>
             <div class="footer-column">
-                <h3>Discover</h3><a href="#services">Explore services</a><a href="signup.html">Create an account</a>
+                <h3>Discover</h3><a href="#services">Explore services</a><a href="{% url 'signup' %}">Create an account</a>
             </div>
             <div class="footer-column">
-                <h3>Community</h3><a href="signup.html">Offer a service</a><a href="#services">Find a provider</a>
+                <h3>Community</h3><a href="{% url 'signup' %}">Offer a service</a><a href="#services">Find a provider</a>
             </div>
             <div class="footer-column">
                 <h3>Order support</h3>
