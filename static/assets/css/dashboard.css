@@ -25,6 +25,10 @@
     gap: 14px;
 }
 
+.dashboard-topbar-actions .theme-toggle-mobile {
+    display: none;
+}
+
 .dashboard-marketplace-link {
     color: var(--ink-soft);
     font-size: 14px;
@@ -957,6 +961,14 @@
 
     .dashboard-topbar-actions {
         gap: 8px;
+    }
+
+    .dashboard-topbar-actions .theme-toggle-mobile {
+        display: inline-flex;
+    }
+
+    .dashboard-topbar-actions .theme-toggle-desktop {
+        display: none;
     }
 
     .dashboard-main {

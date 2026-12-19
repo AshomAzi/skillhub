@@ -53,21 +53,21 @@
                 <a class="nav-sell" href="{% url 'signup' %}">Offer a service</a>
                 <div class="nav-actions">
                     <a class="nav-login" href="{% url 'login' %}">Log in</a>
-                    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
-                        title="Switch to dark theme">
-                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path>
-                        </svg>
-                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path
-                                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
-                            </path>
-                        </svg>
-                    </button>
                     <a href="{% url 'signup' %}" class="btn btn-primary btn-small">Join SkillHub <span
                             aria-hidden="true">↗</span></a>
                 </div>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
+                    title="Switch to dark theme">
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path>
+                    </svg>
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+                        </path>
+                    </svg>
+                </button>
             </div>
         </nav>
         {% endif %}
@@ -104,18 +104,6 @@
                 <a class="nav-sell" href="./dashboard.html">Offer a service</a>
                 <div class="member-actions">
                     <a class="shared-role-switch-button" href="./dashboard.html">Switch to provider</a>
-                    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
-                        title="Switch to dark theme">
-                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path>
-                        </svg>
-                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path
-                                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
-                            </path>
-                        </svg>
-                    </button>
                     <a class="member-dashboard-link" href="./dashboard.html">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -170,6 +158,18 @@
                             </form>
                         </div>
                     </div>
+                    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
+                        title="Switch to dark theme">
+                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path>
+                        </svg>
+                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path
+                                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+                            </path>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </nav>
@@ -245,49 +245,50 @@
             </div>
 
             <form class="service-filter-form" method="get">
-            <div class="marketplace-controls">
-                <div class="categories-filter" role="group" aria-label="Filter by category">
-                    <button class="cat-btn active" type="submit" name="category" value="" aria-pressed="true">All
-                        services</button>
-                    <button class="cat-btn" type="submit" name="category" value="tech" aria-pressed="false">Tech</button>
-                    <button class="cat-btn" type="submit" name="category" value="writing-research"
-                        aria-pressed="false">Writing &amp; Research</button>
-                    <button class="cat-btn" type="submit" name="category" value="academic-research"
-                        aria-pressed="false">Academic &amp; Research</button>
-                    <button class="cat-btn" type="submit" name="category" value="beauty-grooming"
-                        aria-pressed="false">Beauty &amp; Grooming</button>
-                    <button class="cat-btn" type="submit" name="category" value="creative-media"
-                        aria-pressed="false">Creative &amp; Media</button>
-                    <button class="cat-btn" type="submit" name="category" value="tutoring"
-                        aria-pressed="false">Tutoring</button>
-                    <button class="cat-btn" type="submit" name="category" value="marketing"
-                        aria-pressed="false">Marketing</button>
-                    <button class="cat-btn" type="submit" name="category" value="other"
-                        aria-pressed="false">Other</button>
+                <div class="marketplace-controls">
+                    <div class="categories-filter" role="group" aria-label="Filter by category">
+                        <button class="cat-btn active" type="submit" name="category" value="" aria-pressed="true">All
+                            services</button>
+                        <button class="cat-btn" type="submit" name="category" value="tech"
+                            aria-pressed="false">Tech</button>
+                        <button class="cat-btn" type="submit" name="category" value="writing-research"
+                            aria-pressed="false">Writing &amp; Research</button>
+                        <button class="cat-btn" type="submit" name="category" value="academic-research"
+                            aria-pressed="false">Academic &amp; Research</button>
+                        <button class="cat-btn" type="submit" name="category" value="beauty-grooming"
+                            aria-pressed="false">Beauty &amp; Grooming</button>
+                        <button class="cat-btn" type="submit" name="category" value="creative-media"
+                            aria-pressed="false">Creative &amp; Media</button>
+                        <button class="cat-btn" type="submit" name="category" value="tutoring"
+                            aria-pressed="false">Tutoring</button>
+                        <button class="cat-btn" type="submit" name="category" value="marketing"
+                            aria-pressed="false">Marketing</button>
+                        <button class="cat-btn" type="submit" name="category" value="other"
+                            aria-pressed="false">Other</button>
+                    </div>
                 </div>
-            </div>
-            <div class="marketplace-refinements" aria-label="Additional service filters">
-                <label><span>Minimum price (₦)</span><input id="min-price" name="min_price" type="number" min="0" step="1000"
-                    placeholder="Any"></label>
-                <label><span>Maximum price (₦)</span><input id="max-price" name="max_price" type="number" min="0" step="1000"
-                    placeholder="Any"></label>
-                <label><span>Delivery speed</span><select id="delivery-filter" name="delivery_days">
-                    <option value="all">Any timeframe</option>
-                    <option value="1">Within 1 day</option>
-                    <option value="3">Within 3 days</option>
-                    <option value="5">Within 5 days</option>
-                    <option value="7">Within 1 week</option>
-                    <option value="14">Within 2 weeks</option>
-                </select></label>
-                <label><span>Minimum rating</span><select id="rating-filter" name="rating">
-                    <option value="all">Any rating</option>
-                    <option value="4">4+ stars</option>
-                    <option value="4.5">4.5+ stars</option>
-                    <option value="4.8">4.8+ stars</option>
-                </select></label>
-                <button class="btn btn-outline" id="clear-filters" type="reset">Clear filters</button>
-                <button class="btn btn-primary" type="submit">Apply filters</button>
-            </div>
+                <div class="marketplace-refinements" aria-label="Additional service filters">
+                    <label><span>Minimum price (₦)</span><input id="min-price" name="min_price" type="number" min="0"
+                            step="1000" placeholder="Any"></label>
+                    <label><span>Maximum price (₦)</span><input id="max-price" name="max_price" type="number" min="0"
+                            step="1000" placeholder="Any"></label>
+                    <label><span>Delivery speed</span><select id="delivery-filter" name="delivery_days">
+                            <option value="all">Any timeframe</option>
+                            <option value="1">Within 1 day</option>
+                            <option value="3">Within 3 days</option>
+                            <option value="5">Within 5 days</option>
+                            <option value="7">Within 1 week</option>
+                            <option value="14">Within 2 weeks</option>
+                        </select></label>
+                    <label><span>Minimum rating</span><select id="rating-filter" name="rating">
+                            <option value="all">Any rating</option>
+                            <option value="4">4+ stars</option>
+                            <option value="4.5">4.5+ stars</option>
+                            <option value="4.8">4.8+ stars</option>
+                        </select></label>
+                    <button class="btn btn-outline" id="clear-filters" type="reset">Clear filters</button>
+                    <button class="btn btn-primary" type="submit">Apply filters</button>
+                </div>
             </form>
 
             <p class="results-count" id="results-count">Browse available services below.</p>
@@ -317,21 +318,24 @@
 
     <dialog class="service-detail-dialog" id="service-detail-dialog" aria-labelledby="service-detail-title">
         <div class="service-detail-content">
-            <button class="service-detail-close" type="button" data-close-dialog aria-label="Close service details">×</button>
+            <button class="service-detail-close" type="button" data-close-dialog
+                aria-label="Close service details">×</button>
             <img class="service-detail-image" id="service-detail-image" alt="">
             <div class="service-detail-main">
                 <span class="section-kicker" id="service-detail-category"></span>
                 <h2 id="service-detail-title"></h2>
                 <p class="service-detail-description" id="service-detail-description"></p>
                 <p class="service-detail-price"><span>Starting at</span><strong id="service-detail-price"></strong></p>
-                <p class="service-detail-delivery"><span>Delivery timeframe</span><strong id="service-detail-delivery"></strong></p>
+                <p class="service-detail-delivery"><span>Delivery timeframe</span><strong
+                        id="service-detail-delivery"></strong></p>
                 <section class="provider-profile" aria-labelledby="provider-profile-heading">
                     <h3 id="provider-profile-heading">About the provider</h3>
                     <div class="provider-profile-identity">
                         <span class="provider-profile-avatar" id="provider-profile-avatar" aria-hidden="true"></span>
                         <div>
                             <button type="button" id="provider-profile-name" aria-haspopup="dialog"
-                                aria-controls="provider-profile-dialog" data-dialog-target="#provider-profile-dialog"></button>
+                                aria-controls="provider-profile-dialog"
+                                data-dialog-target="#provider-profile-dialog"></button>
                             <span id="provider-profile-role"></span>
                         </div>
                     </div>
@@ -499,16 +503,18 @@
                 <p>A little community for big ideas.<br>Learn, earn, and build together.</p>
             </div>
             <div class="footer-column">
-                <h3>Discover</h3><a href="#services">Explore services</a><a href="{% url 'signup' %}">Create an account</a>
+                <h3>Discover</h3><a href="#services">Explore services</a><a href="{% url 'signup' %}">Create an
+                    account</a>
             </div>
             <div class="footer-column">
-                <h3>Community</h3><a href="{% url 'signup' %}">Offer a service</a><a href="#services">Find a provider</a>
+                <h3>Community</h3><a href="{% url 'signup' %}">Offer a service</a><a href="#services">Find a
+                    provider</a>
             </div>
             <div class="footer-column">
                 <h3>Order support</h3>
                 <span>Contact your provider in the order chat.</span>
-                <button class="footer-column-link" type="button"
-                    data-dialog-target="#client-orders-dialog">Track an order</button>
+                <button class="footer-column-link" type="button" data-dialog-target="#client-orders-dialog">Track an
+                    order</button>
             </div>
         </div>
         <div class="footer-bottom container"><span>© 2026 SkillHub. Built for the doers.</span><span>Made with care, for
