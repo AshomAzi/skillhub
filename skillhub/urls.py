@@ -24,4 +24,6 @@ urlpatterns = [
     path("signup/", include("signup.urls")),
     path("signin/", include("login.urls")),
     path("logout/", login_views.logout, name="logout"),
+    path("dashboard/", include("dashboard.urls")),
+    path("client-dashboard/", include("client_dashboard.urls")),
 ]

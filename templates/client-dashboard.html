@@ -1,3 +1,5 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,20 +9,20 @@
     <meta name="theme-color" content="#ebf1e4">
     <meta name="description" content="Review your service requests, orders, and saved providers on SkillHub.">
     <title>My Orders - SkillHub</title>
-    <link rel="icon" type="image/svg+xml" href="./assets/img/skillhub-favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/skillhub-favicon.svg' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/index.css?v=aaa-typography-2">
-    <link rel="stylesheet" href="./assets/css/dashboard.css?v=aaa-theme-order">
-    <link rel="stylesheet" href="./assets/css/client-account.css?v=aaa-typography-2">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=aaa-typography-2">
+    <link rel="stylesheet" href="{% static 'assets/css/dashboard.css' %}?v=aaa-theme-order">
+    <link rel="stylesheet" href="{% static 'assets/css/client-account.css' %}?v=aaa-typography-2">
 </head>
 
 <body class="dashboard-page client-account-page">
     <header class="dashboard-topbar">
         <div class="dashboard-topbar-inner container">
-            <a href="./index.html" class="logo" aria-label="SkillHub home">
-                <span class="logo-mark" aria-hidden="true"><img src="./assets/img/skillhub-logo.svg" alt=""></span>
+            <a href="{% url 'home' %}" class="logo" aria-label="SkillHub home">
+                <span class="logo-mark" aria-hidden="true"><img src="{% static 'assets/img/skillhub-logo.svg' %}" alt=""></span>
                 skill<span>hub</span>
             </a>
             <div class="dashboard-topbar-actions">
@@ -33,7 +35,7 @@
                 <div class="profile-menu">
                     <button class="profile-menu-trigger" type="button" aria-expanded="false"
                         aria-controls="client-profile-menu" aria-label="Open profile menu">
-                        <img class="dashboard-avatar" src="./assets/img/profile-avatar.svg" alt="">
+                        <img class="dashboard-avatar" src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
                         <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"></path></svg>
                     </button>
                     <div class="profile-menu-list" id="client-profile-menu" role="menu" hidden>
@@ -42,9 +44,9 @@
                             <span class="profile-menu-email"></span>
                             <span class="profile-menu-role">Client account</span>
                         </div>
-                        <a href="./dashboard.html" role="menuitem">Switch to seller</a>
-                        <a href="./index.html" role="menuitem">Marketplace</a>
-                        <a href="./client-dashboard.html" role="menuitem">My orders</a>
+                        <a href="{% url 'dashboard' %}" role="menuitem">Switch to seller</a>
+                        <a href="{% url 'home' %}" role="menuitem">Marketplace</a>
+                        <a href="{% url 'client' %}" role="menuitem">My orders</a>
                         <a href="./settings.html" role="menuitem">Account settings</a>
                         <form method="post">
                             <button class="profile-menu-logout" type="submit" role="menuitem">Log out</button>
@@ -62,24 +64,24 @@
     <main class="dashboard-main container">
         <button class="dashboard-sidebar-toggle" type="button" aria-label="Open dashboard menu"
             aria-expanded="false" aria-controls="client-dashboard-navigation">
-            <img class="dashboard-sidebar-toggle-icon" src="./assets/img/icons/chevron-right.svg" alt="">
+            <img class="dashboard-sidebar-toggle-icon" src="{% static 'assets/img/icons/chevron-right.svg' %}" alt="">
         </button>
         <button class="dashboard-sidebar-backdrop" type="button" aria-label="Close dashboard menu" hidden></button>
         <aside class="dashboard-sidebar" aria-label="Client dashboard navigation">
             <nav id="client-dashboard-navigation">
                 <a class="dashboard-nav-item active" href="#overview" aria-current="page"
-                    data-dashboard-section="overview"><img class="dashboard-nav-icon" src="./assets/img/icons/layout-dashboard.svg" alt="">Overview</a>
+                    data-dashboard-section="overview"><img class="dashboard-nav-icon" src="{% static 'assets/img/icons/layout-dashboard.svg' %}" alt="">Overview</a>
                 <a class="dashboard-nav-item" href="#orders" data-dashboard-section="orders">
-                    <img class="dashboard-nav-icon" src="./assets/img/icons/shopping-bag.svg" alt="">My orders
+                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/shopping-bag.svg' %}" alt="">My orders
                 </a>
                 <a class="dashboard-nav-item" href="#saved" data-dashboard-section="saved">
-                    <img class="dashboard-nav-icon" src="./assets/img/icons/bookmark.svg" alt="">Saved services
+                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/bookmark.svg' %}" alt="">Saved services
                 </a>
                 <a class="dashboard-nav-item" href="#recent" data-dashboard-section="recent">
-                    <img class="dashboard-nav-icon" src="./assets/img/icons/rotate-ccw-clock.svg" alt="">Recently viewed
+                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/rotate-ccw-clock.svg' %}" alt="">Recently viewed
                 </a>
             </nav>
-            <a class="dashboard-sidebar-marketplace" href="./index.html#services"><img class="dashboard-sidebar-link-icon" src="./assets/img/icons/search.svg" alt="">Browse services</a>
+            <a class="dashboard-sidebar-marketplace" href="./index.html#services"><img class="dashboard-sidebar-link-icon" src="{% static 'assets/img/icons/search.svg' %}" alt="">Browse services</a>
         </aside>
 
         <div class="dashboard-content">
@@ -201,7 +203,7 @@
         </div>
     </dialog>
 
-    <script src="./assets/js/ui.js"></script>
+    <script src="{% static 'assets/js/ui.js' %}"></script>
 </body>
 
 </html>

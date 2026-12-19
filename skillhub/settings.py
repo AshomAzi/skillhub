@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'home.apps.HomeConfig',
     'signup.apps.SignupConfig',
     'login.apps.LoginConfig',
+    'dashboard.apps.DashboardConfig',
+    'client_dashboard.apps.ClientDashboardConfig'
 ]
 
 MIDDLEWARE = [

@@ -1,3 +1,5 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,19 +9,19 @@
     <meta name="theme-color" content="#ebf1e4">
     <meta name="description" content="Manage your SkillHub profile and services.">
     <title>Dashboard - SkillHub</title>
-    <link rel="icon" type="image/svg+xml" href="./assets/img/skillhub-favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/skillhub-favicon.svg' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/index.css?v=aaa-typography-2">
-    <link rel="stylesheet" href="./assets/css/dashboard.css?v=aaa-theme-order">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=aaa-typography-2">
+    <link rel="stylesheet" href="{% static 'assets/css/dashboard.css' %}?v=aaa-theme-order">
 </head>
 
 <body class="dashboard-page">
     <header class="dashboard-topbar">
         <div class="dashboard-topbar-inner container">
-            <a href="./index.html" class="logo" aria-label="SkillHub home">
-                <span class="logo-mark" aria-hidden="true"><img src="./assets/img/skillhub-logo.svg" alt=""></span>
+            <a href="{% url 'home' %}" class="logo" aria-label="SkillHub home">
+                <span class="logo-mark" aria-hidden="true"><img src="{% static 'assets/img/skillhub-logo.svg' %}" alt=""></span>
                 skill<span>hub</span>
             </a>
             <div class="dashboard-topbar-actions">
@@ -31,7 +33,7 @@
                 </button>
                 <div class="profile-menu">
                     <button class="profile-menu-trigger" type="button" aria-expanded="false" aria-controls="dashboard-profile-menu" aria-label="Open profile menu">
-                        <img class="dashboard-avatar" src="./assets/img/profile-avatar.svg" alt="">
+                        <img class="dashboard-avatar" src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
                         <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"></path></svg>
                     </button>
                     <div class="profile-menu-list" id="dashboard-profile-menu" role="menu" hidden>
@@ -40,9 +42,9 @@
                             <span class="profile-menu-email"></span>
                             <span class="profile-menu-role">Seller account</span>
                         </div>
-                        <a href="./client-dashboard.html" role="menuitem">Switch to client</a>
-                        <a href="./index.html" role="menuitem">Marketplace</a>
-                        <a href="./dashboard.html" role="menuitem">My dashboard</a>
+                        <a href="{% url 'client' %}" role="menuitem">Switch to client</a>
+                        <a href="{% url 'home' %}" role="menuitem">Marketplace</a>
+                        <a href="{% url 'dashboard' %}" role="menuitem">My dashboard</a>
                         <a href="./settings.html" role="menuitem">Account settings</a>
                         <a href="#profile" role="menuitem" data-open-profile
                             data-dashboard-section="profile">Edit profile</a>
@@ -62,33 +64,33 @@
     <main class="dashboard-main container">
         <button class="dashboard-sidebar-toggle" type="button" aria-label="Open dashboard menu"
             aria-expanded="false" aria-controls="dashboard-sidebar-nav">
-            <img class="dashboard-sidebar-toggle-icon" src="./assets/img/icons/chevron-right.svg" alt="">
+            <img class="dashboard-sidebar-toggle-icon" src="{% static 'assets/img/icons/chevron-right.svg' %}" alt="">
         </button>
         <button class="dashboard-sidebar-backdrop" type="button" aria-label="Close dashboard menu" hidden></button>
         <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
             <nav id="dashboard-sidebar-nav">
                 <a class="dashboard-nav-item active" href="#overview" aria-current="page" data-dashboard-section="overview">
-                    <img class="dashboard-nav-icon" src="./assets/img/icons/layout-dashboard.svg" alt="">
+                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/layout-dashboard.svg' %}" alt="">
                     Overview
                 </a>
                 <a class="dashboard-nav-item" href="#services" data-dashboard-section="services">
-                    <img class="dashboard-nav-icon" src="./assets/img/icons/briefcase-business.svg" alt="">
+                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/briefcase-business.svg' %}" alt="">
                     My services
                 </a>
                 <a class="dashboard-nav-item" href="#profile" data-dashboard-section="profile">
-                    <img class="dashboard-nav-icon" src="./assets/img/icons/user-round.svg" alt="">
+                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/user-round.svg' %}" alt="">
                     Edit profile
                 </a>
                 <a class="dashboard-nav-item" href="#orders" data-dashboard-section="orders">
-                    <img class="dashboard-nav-icon" src="./assets/img/icons/clipboard-list.svg" alt="">
+                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/clipboard-list.svg' %}" alt="">
                     Orders
                 </a>
                 <a class="dashboard-nav-item" href="#earnings" data-dashboard-section="earnings">
-                    <img class="dashboard-nav-icon" src="./assets/img/icons/wallet.svg" alt="">
+                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/wallet.svg' %}" alt="">
                     Earnings &amp; history
                 </a>
             </nav>
-            <a class="dashboard-sidebar-marketplace" href="./index.html"><img class="dashboard-sidebar-link-icon" src="./assets/img/icons/arrow-left.svg" alt="">Back to marketplace</a>
+            <a class="dashboard-sidebar-marketplace" href="{% url 'home' %}"><img class="dashboard-sidebar-link-icon" src="./assets/img/icons/arrow-left.svg" alt="">Back to marketplace</a>
         </aside>
 
         <div class="dashboard-content">
@@ -146,7 +148,7 @@
                 </div>
                 <form class="profile-form" id="profile-form" method="post" enctype="multipart/form-data">
                     <div class="profile-photo-row">
-                        <img id="profile-preview" src="./assets/img/profile-avatar.svg" alt="Profile photo">
+                        <img id="profile-preview" src="{% static 'assets/img/profile-avatar.svg' %}" alt="Profile photo">
                         <div>
                             <label class="profile-photo-button" for="profile-image">Change photo</label>
                             <input id="profile-image" name="image" type="file" accept="image/*" hidden>
@@ -355,7 +357,7 @@
         </form>
     </dialog>
 
-    <script src="./assets/js/ui.js"></script>
+    <script src="{% static 'assets/js/ui.js' %}"></script>
 </body>
 
 </html>

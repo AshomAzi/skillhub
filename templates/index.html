@@ -101,10 +101,10 @@
 
             <div class="nav-links" id="member-navigation">
                 <a class="nav-browse" href="{% url 'home' %}#services">Explore services</a>
-                <a class="nav-sell" href="./dashboard.html">Offer a service</a>
+                <a class="nav-sell" href="{% url 'dashboard' %}">Offer a service</a>
                 <div class="member-actions">
-                    <a class="shared-role-switch-button" href="./dashboard.html">Switch to provider</a>
-                    <a class="member-dashboard-link" href="./dashboard.html">
+                    <a class="shared-role-switch-button" href="{% url 'dashboard' %}">Switch to provider</a>
+                    <a class="member-dashboard-link" href="{% url 'dashboard' %}">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -127,7 +127,7 @@
                                 <strong>{{ user.get_full_name|default:user.username }}</strong>
                                 <span>@{{ user.username }}</span>
                             </div>
-                            <a href="./dashboard.html" role="menuitem">
+                            <a href="{% url 'dashboard' %}" role="menuitem">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                                     <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -138,7 +138,7 @@
                             </a>
                             <a href="./client-dashboard.html" role="menuitem">My orders</a>
                             <a href="./settings.html" role="menuitem">Account settings</a>
-                            <a href="./dashboard.html#services" role="menuitem">
+                            <a href="{% url 'dashboard' %}#services" role="menuitem">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M12 20h9"></path>
                                     <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
