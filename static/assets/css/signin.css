@@ -30,7 +30,7 @@
 
 .signin-password-label a {
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -44,7 +44,7 @@
     align-items: center;
     gap: 9px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     cursor: pointer;
 }
 
@@ -75,11 +75,18 @@
     border-radius: 8px;
     background: var(--lime-soft);
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .signin-status[hidden] {
     display: none;
+}
+
+.signin-status.signin-error {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #dc2626;
 }
 
 .signin-divider {
@@ -88,7 +95,7 @@
     gap: 12px;
     margin: 24px 0 16px;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 1px;
 }
@@ -112,7 +119,7 @@
     border-radius: 9px;
     background: var(--surface);
     color: var(--green);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
     transition: border-color 160ms ease, background 160ms ease;
@@ -167,7 +174,7 @@
     align-items: center;
     gap: 8px;
     color: #c7dfab;
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 1.35px;
 }
@@ -232,7 +239,7 @@
     border-radius: 50%;
     background: #dce8ca;
     color: #355340;
-    font-size: 8px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -252,12 +259,12 @@
 }
 
 .signin-community-card strong {
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .signin-community-card>div:last-child span {
     color: rgba(255, 255, 255, 0.68);
-    font-size: 9px;
+    font-size: 14px;
 }
 
 .signin-sparkle {

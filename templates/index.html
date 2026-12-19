@@ -17,13 +17,14 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=aaa-typography-2">
 </head>
 
 <body>
     <header class="site-header">
+        {% if not user.is_authenticated %}
         <nav class="navbar container" aria-label="Main navigation">
-            <a href="#" class="logo" aria-label="SkillHub home">
+            <a href="{% url 'home' %}" class="logo" aria-label="SkillHub home">
                 <span class="logo-mark" aria-hidden="true"><img src="{% static 'assets/img/skillhub-logo.svg' %}"
                         alt=""></span>
                 skill<span>hub</span>
@@ -51,7 +52,7 @@
                 <a class="nav-browse" href="#services">Explore services</a>
                 <a class="nav-sell" href="{% url 'signup' %}">Offer a service</a>
                 <div class="nav-actions">
-                    <a class="nav-login" href="./signin.html">Log in</a>
+                    <a class="nav-login" href="{% url 'login' %}">Log in</a>
                     <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
                         title="Switch to dark theme">
                         <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
@@ -69,9 +70,11 @@
                 </div>
             </div>
         </nav>
-        <nav class="navbar member-navbar container" id="member-header" aria-label="Member navigation" hidden>
-            <a href="#" class="logo" aria-label="SkillHub home">
-                <span class="logo-mark" aria-hidden="true"><img src="assets/img/skillhub-logo.svg"
+        {% endif %}
+        {% if user.is_authenticated %}
+        <nav class="navbar member-navbar container" id="member-header" aria-label="Member navigation">
+            <a href="{% url 'home' %}" class="logo" aria-label="SkillHub home">
+                <span class="logo-mark" aria-hidden="true"><img src="{% static 'assets/img/skillhub-logo.svg' %}"
                         alt=""></span>
                 skill<span>hub</span>
             </a>
@@ -97,7 +100,7 @@
 
 
             <div class="nav-links" id="member-navigation">
-                <a class="nav-browse" href="#services">Explore services</a>
+                <a class="nav-browse" href="{% url 'home' %}#services">Explore services</a>
                 <a class="nav-sell" href="./dashboard.html">Offer a service</a>
                 <div class="member-actions">
                     <a class="shared-role-switch-button" href="./dashboard.html">Switch to provider</a>
@@ -126,15 +129,15 @@
                     <div class="profile-menu">
                         <button class="profile-menu-trigger" type="button" aria-expanded="false"
                             aria-controls="profile-menu-list" aria-label="Open profile menu">
-                            <img src="assets/img/profile-avatar.svg" alt="">
+                            <img src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
                             <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="m7 9.5 5 5 5-5"></path>
                             </svg>
                         </button>
                         <div class="profile-menu-list" id="profile-menu-list" role="menu" hidden>
                             <div class="profile-menu-heading">
-                                <strong>Member</strong>
-                                <span></span>
+                                <strong>{{ user.get_full_name|default:user.username }}</strong>
+                                <span>@{{ user.username }}</span>
                             </div>
                             <a href="./dashboard.html" role="menuitem">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -154,7 +157,8 @@
                                 </svg>
                                 Create or edit a service
                             </a>
-                            <form method="post">
+                            <form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
                                 <button class="profile-menu-logout" type="submit" role="menuitem">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M10 17l5-5-5-5"></path>
@@ -169,6 +173,7 @@
                 </div>
             </div>
         </nav>
+        {% endif %}
     </header>
 
     <main class="marketplace-main">

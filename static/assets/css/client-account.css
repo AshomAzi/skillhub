@@ -4,7 +4,7 @@
 
 .client-settings-link {
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -39,7 +39,7 @@
 
 .client-stat-card > span {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -52,7 +52,7 @@
 
 .client-stat-card small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.45;
 }
 
@@ -73,12 +73,12 @@
 .client-panel-heading p {
     margin: 5px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-panel-heading > a {
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -97,7 +97,7 @@
     padding: 9px 13px;
     border-radius: 8px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -142,7 +142,7 @@
 .client-order-provider {
     margin: 5px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-order-status {
@@ -152,7 +152,7 @@
     border-radius: 999px;
     background: var(--lime-soft);
     color: var(--green);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
 }
@@ -181,7 +181,7 @@
     justify-content: flex-start;
     flex-wrap: wrap;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-order-meta strong {
@@ -231,7 +231,7 @@
     max-width: 380px;
     margin: 0 0 5px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -264,13 +264,13 @@
 .client-service-card p {
     margin: 0 0 8px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
 .client-service-card strong {
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-settings-card {
@@ -300,7 +300,7 @@
 .client-role-card > p {
     margin: 6px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -330,7 +330,7 @@
     display: block;
     margin-bottom: 7px;
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -338,7 +338,7 @@
     display: block;
     margin-top: 5px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .client-settings-photo input[type="file"] {
@@ -365,7 +365,7 @@
 
 .client-settings-form .form-field label {
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -379,7 +379,7 @@
     background: var(--surface);
     color: var(--ink);
     font: inherit;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .client-settings-form .form-field input:focus {
@@ -393,14 +393,14 @@
     border-radius: 8px;
     background: var(--lime-soft);
     color: var(--ink-soft);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
 .client-settings-status:not([hidden]) {
     margin: 0;
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-settings-inline-form {
@@ -437,12 +437,12 @@
 
 .client-toggle-row strong {
     color: var(--ink);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .client-toggle-row small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -550,7 +550,7 @@
     }
 
     .client-stat-card > span {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .client-service-card {

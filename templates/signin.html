@@ -15,9 +15,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/signup.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/signin.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=aaa-typography-2">
+    <link rel="stylesheet" href="{% static 'assets/css/signup.css' %}?v=aaa-typography-2">
+    <link rel="stylesheet" href="{% static 'assets/css/signin.css' %}?v=aaa-typography-2">
 </head>
 
 <body class="signin-page">
@@ -54,14 +54,16 @@
                 </div>
 
                 {% for message in messages %}
-                <p class="signin-status" role="status">{{ message }}</p>
+                <p class="signin-status{% if message.tags == 'error' %} signin-error{% endif %}"
+                    role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
                 {% endfor %}
 
-                <form class="signin-form" id="signin-form" method="post">
+                <form class="signin-form" id="signin-form" method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
                     <div class="form-field">
                         <label for="signin-email">Email address</label>
                         <input id="signin-email" name="email" type="email" autocomplete="email"
-                            placeholder="you@example.com" required>
+                            placeholder="you@example.com" value="{{ email }}" required>
                     </div>
 
                     <div class="form-field">
@@ -84,7 +86,8 @@
                     </div>
 
                     <label class="remember-row" for="remember">
-                        <input id="remember" name="remember" type="checkbox">
+                        <input id="remember" name="remember" type="checkbox"
+                            {% if remember %}checked{% endif %}>
                         <span>Keep me signed in</span>
                     </label>
 

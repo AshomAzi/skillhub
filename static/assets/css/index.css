@@ -34,7 +34,7 @@
     border-radius: 8px;
     background: var(--surface);
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     text-decoration: none;
@@ -49,7 +49,7 @@
     border-radius: 50%;
     background: var(--green);
     color: #fff;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .shared-dialog {
@@ -101,7 +101,7 @@
     border-radius: 8px;
     background: var(--lime-soft);
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.55;
 }
 
@@ -125,19 +125,19 @@
 
 .shared-notification-item p {
     margin: 0 0 5px;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .shared-notification-item time,
 .shared-chat-message time {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .shared-empty-state {
     margin: 14px 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     text-align: center;
 }
 
@@ -172,20 +172,20 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 6px 12px;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .shared-chat-message p {
     margin: 7px 0;
     overflow-wrap: anywhere;
-    font-size: 13px;
+    font-size: 14px;
     white-space: pre-wrap;
 }
 
 .shared-chat-message a,
 .shared-report-link {
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -208,7 +208,7 @@
 .shared-chat-form label,
 .shared-report-form label {
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -224,7 +224,7 @@
     background: var(--surface);
     color: var(--ink);
     font: inherit;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .shared-dialog-actions {
@@ -236,12 +236,12 @@
 .shared-chat-status {
     margin: 0;
     color: var(--green-dark);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .shared-report-subject {
     margin: 0;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -274,7 +274,7 @@
     .shared-role-switch-button {
         min-height: 34px;
         padding: 0 8px;
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .shared-dialog {
@@ -292,7 +292,7 @@ body {
     color: var(--ink);
     background: var(--page);
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
@@ -411,7 +411,7 @@ select:focus-visible {
 .member-nav-links a,
 .member-dashboard-link {
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -509,12 +509,12 @@ select:focus-visible {
 
 .profile-menu-heading strong {
     color: var(--ink);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .profile-menu-heading span {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .profile-menu-heading .profile-menu-role {
@@ -524,7 +524,7 @@ select:focus-visible {
     border-radius: 999px;
     background: var(--lime-soft);
     color: var(--green);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.04em;
     line-height: 1;
@@ -543,7 +543,7 @@ select:focus-visible {
     border-radius: 7px;
     background: transparent;
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -614,7 +614,7 @@ select:focus-visible {
 .nav-links > a,
 .nav-login {
     color: var(--ink-soft);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     transition: color 160ms ease;
@@ -642,7 +642,7 @@ select:focus-visible {
     background: var(--surface);
     color: var(--ink-soft);
     cursor: pointer;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
     transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
@@ -677,7 +677,7 @@ select:focus-visible {
     border: 1px solid transparent;
     border-radius: 9px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
     transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, color 160ms ease;
@@ -790,7 +790,7 @@ select:focus-visible {
 .eyebrow,
 .section-kicker {
     color: var(--green);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 1.5px;
 }
@@ -865,7 +865,7 @@ select:focus-visible {
     outline: 0;
     background: transparent;
     color: var(--ink);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .search-bar input::placeholder {
@@ -878,7 +878,7 @@ select:focus-visible {
     flex-shrink: 0;
     gap: 9px;
     padding-inline: 16px;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .search-bar .btn span {
@@ -891,7 +891,7 @@ select:focus-visible {
     gap: 9px;
     margin-top: 15px;
     color: #8a948a;
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .popular-searches button {
@@ -901,7 +901,7 @@ select:focus-visible {
     background: transparent;
     color: #67736a;
     cursor: pointer;
-    font-size: 10px;
+    font-size: 14px;
     transition: border-color 150ms ease, color 150ms ease;
 }
 
@@ -972,13 +972,13 @@ select:focus-visible {
 }
 
 .image-caption strong {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .image-caption small {
     margin-top: 2px;
     color: rgba(255, 255, 255, 0.78);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .floating-note {
@@ -996,13 +996,13 @@ select:focus-visible {
 
 .floating-note strong {
     color: var(--ink);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
 .floating-note small {
     color: #899289;
-    font-size: 9px;
+    font-size: 14px;
     line-height: 1.4;
 }
 
@@ -1013,7 +1013,7 @@ select:focus-visible {
 
 .note-stars {
     color: var(--gold);
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 1px;
 }
 
@@ -1037,7 +1037,7 @@ select:focus-visible {
     border-radius: 50%;
     background: #e5efd5;
     color: var(--green);
-    font-size: 7px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -1049,7 +1049,7 @@ select:focus-visible {
 .talent-avatars span:nth-child(3) {
     background: var(--green);
     color: #fff;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .hero-sparkle {
@@ -1074,7 +1074,7 @@ select:focus-visible {
     align-items: center;
     gap: 8px;
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -1097,7 +1097,7 @@ select:focus-visible {
 }
 
 .section-kicker {
-    font-size: 9px;
+    font-size: 14px;
     letter-spacing: 1.4px;
 }
 
@@ -1114,7 +1114,7 @@ select:focus-visible {
 .section-heading p {
     margin: 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .text-link {
@@ -1131,7 +1131,7 @@ select:focus-visible {
 .section-heading-actions .btn {
     min-height: 36px;
     padding-inline: 12px;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .marketplace-controls {
@@ -1157,7 +1157,7 @@ select:focus-visible {
     min-width: 0;
     gap: 5px;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -1172,13 +1172,13 @@ select:focus-visible {
     background: var(--surface);
     color: var(--ink);
     font: inherit;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .marketplace-refinements .btn {
     min-height: 36px;
     padding-inline: 11px;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .categories-filter {
@@ -1202,7 +1202,7 @@ select:focus-visible {
     background: transparent;
     color: #818a81;
     cursor: pointer;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
     transition: color 150ms ease;
 }
@@ -1232,7 +1232,7 @@ select:focus-visible {
     min-height: 17px;
     margin: 13px 0 15px;
     color: #929b92;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .services-grid {
@@ -1325,7 +1325,7 @@ select:focus-visible {
 .service-detail-description {
     margin: 12px 0 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
@@ -1339,7 +1339,7 @@ select:focus-visible {
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .service-detail-delivery {
@@ -1350,7 +1350,7 @@ select:focus-visible {
     margin: 0;
     padding: 14px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .service-detail-price strong,
@@ -1380,7 +1380,7 @@ select:focus-visible {
     width: 42px;
     height: 42px;
     flex-basis: 42px;
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .provider-profile-identity > div {
@@ -1394,7 +1394,7 @@ select:focus-visible {
     background: transparent;
     color: var(--ink);
     cursor: pointer;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-align: left;
 }
@@ -1408,7 +1408,7 @@ select:focus-visible {
 .provider-profile p,
 .provider-profile small {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .provider-profile p {
@@ -1417,7 +1417,7 @@ select:focus-visible {
 }
 
 .provider-profile small {
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .service-reviews {
@@ -1456,12 +1456,12 @@ select:focus-visible {
 .service-review-heading strong,
 .client-order-heading strong {
     color: var(--ink);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .service-review-rating {
     color: var(--gold);
-    font-size: 11px;
+    font-size: 14px;
     white-space: nowrap;
 }
 
@@ -1469,14 +1469,14 @@ select:focus-visible {
 .service-review time {
     margin: 7px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
 #service-reviews-empty {
     margin: 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .provider-public-dialog {
@@ -1531,7 +1531,7 @@ select:focus-visible {
 .provider-public-profile p {
     margin: 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
@@ -1545,7 +1545,7 @@ select:focus-visible {
     border-radius: 999px;
     background: var(--lime-soft);
     color: var(--green);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -1576,7 +1576,7 @@ select:focus-visible {
 #public-provider-links-list a {
     overflow-wrap: anywhere;
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 #public-provider-images-list {
@@ -1594,7 +1594,7 @@ select:focus-visible {
 
 .provider-public-profile small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .provider-public-services {
@@ -1636,7 +1636,7 @@ select:focus-visible {
 
 .provider-public-service-info strong {
     color: var(--ink);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .provider-public-service-info small {
@@ -1646,14 +1646,14 @@ select:focus-visible {
 .provider-public-service-price {
     flex: 0 0 auto;
     color: var(--ink);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
 .provider-public-services #public-provider-services-empty {
     margin: 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .service-report-button {
@@ -1664,7 +1664,7 @@ select:focus-visible {
     background: transparent;
     color: #a35a50;
     font: inherit;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1723,7 +1723,7 @@ select:focus-visible {
 #service-request-summary {
     margin: 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -1734,7 +1734,7 @@ select:focus-visible {
 
 .service-request-field label {
     color: var(--ink);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -1748,7 +1748,7 @@ select:focus-visible {
     background: var(--page);
     color: var(--ink);
     font: inherit;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .service-request-field input:focus,
@@ -1764,7 +1764,7 @@ select:focus-visible {
 .service-request-status {
     margin: 0;
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -1776,13 +1776,13 @@ select:focus-visible {
 
 .service-request-dialog form > small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
 .service-request-field > small {
     color: var(--muted);
-    font-size: 9px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -1831,7 +1831,7 @@ select:focus-visible {
 
 #client-orders-lookup > label {
     color: var(--ink-soft);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -1849,14 +1849,14 @@ select:focus-visible {
     background: var(--page);
     color: var(--ink);
     font: inherit;
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-orders-notice,
 .client-orders-status {
     margin: 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -1886,7 +1886,7 @@ select:focus-visible {
     border-radius: 999px;
     background: var(--lime-soft);
     color: var(--green);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 800;
 }
 
@@ -1909,7 +1909,7 @@ select:focus-visible {
 .client-order-card > p {
     margin: 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.55;
 }
 
@@ -1919,7 +1919,7 @@ select:focus-visible {
     flex-wrap: wrap;
     gap: 7px 14px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .client-order-files a {
@@ -1931,7 +1931,7 @@ select:focus-visible {
     justify-self: start;
     min-height: 34px;
     padding-inline: 11px;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .client-review-form {
@@ -1945,7 +1945,7 @@ select:focus-visible {
     display: grid;
     gap: 5px;
     color: var(--ink-soft);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -1958,7 +1958,7 @@ select:focus-visible {
     background: var(--surface);
     color: var(--ink);
     font: inherit;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .client-review-form textarea {
@@ -1970,7 +1970,7 @@ select:focus-visible {
     justify-self: start;
     min-height: 35px;
     padding-inline: 12px;
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .service-report-dialog {
@@ -2022,7 +2022,7 @@ select:focus-visible {
 .service-report-notice {
     margin: 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -2043,7 +2043,7 @@ select:focus-visible {
 
 .service-report-field label {
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -2061,7 +2061,7 @@ select:focus-visible {
     background: var(--page);
     color: var(--ink);
     font: inherit;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .service-report-field select {
@@ -2089,7 +2089,7 @@ select:focus-visible {
 .service-report-status {
     margin: 0;
     color: #a35a50;
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -2132,7 +2132,7 @@ select:focus-visible {
     border-radius: 5px;
     background: rgba(28, 48, 34, 0.72);
     color: #fff;
-    font-size: 8px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.8px;
     backdrop-filter: blur(6px);
@@ -2200,7 +2200,7 @@ select:focus-visible {
     border: 1px solid rgba(30, 60, 39, 0.08);
     border-radius: 50%;
     color: #355644;
-    font-size: 8px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -2214,7 +2214,7 @@ select:focus-visible {
 .owner-name,
 .seller-label {
     color: #67736a;
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -2230,7 +2230,7 @@ select:focus-visible {
     overflow: hidden;
     color: var(--ink);
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.65;
     text-decoration: none;
@@ -2249,16 +2249,16 @@ select:focus-visible {
     gap: 4px;
     margin-top: 8px;
     color: var(--gold);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .rating > span:first-child {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .rating strong {
     color: var(--ink-soft);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .rating-count {
@@ -2267,7 +2267,7 @@ select:focus-visible {
 
 .rating-empty {
     color: var(--muted);
-    font-size: 9px;
+    font-size: 14px;
 }
 
 .card-footer {
@@ -2282,13 +2282,13 @@ select:focus-visible {
 
 .starting-at {
     color: #879188;
-    font-size: 9px;
+    font-size: 14px;
 }
 
 .price-tag {
     color: var(--ink);
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
 }
 
@@ -2318,7 +2318,7 @@ select:focus-visible {
 .empty-state p {
     margin: 0 0 17px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .empty-state .btn {
@@ -2333,7 +2333,7 @@ select:focus-visible {
 
 .browse-more .btn {
     min-height: 43px;
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .join-banner {
@@ -2367,13 +2367,13 @@ select:focus-visible {
 .join-banner p {
     margin: 0;
     color: #78847b;
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .join-banner .btn {
     min-height: 43px;
     padding-inline: 17px;
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .site-footer {
@@ -2410,7 +2410,7 @@ select:focus-visible {
 .footer-brand p {
     margin: 13px 0 0;
     color: #7d887f;
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.8;
 }
 
@@ -2425,14 +2425,14 @@ select:focus-visible {
     margin: 2px 0 5px;
     color: var(--ink);
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .footer-column a,
 .footer-column > span,
 .footer-column-link {
     color: #778279;
-    font-size: 10px;
+    font-size: 14px;
     text-decoration: none;
 }
 
@@ -2457,7 +2457,7 @@ select:focus-visible {
     gap: 15px;
     border-top: 1px solid #e2e7de;
     color: #919990;
-    font-size: 9px;
+    font-size: 14px;
 }
 
 .footer-heart {
@@ -2534,7 +2534,7 @@ select:focus-visible {
     }
 
     .member-nav-links a {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .member-navbar-inner {
@@ -2627,7 +2627,7 @@ select:focus-visible {
     }
 
     .member-dashboard-link {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .member-actions .theme-toggle {
@@ -2728,13 +2728,13 @@ select:focus-visible {
     }
 
     .search-bar input {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .search-bar .btn {
         min-height: 43px;
         padding-inline: 12px;
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .popular-searches {
@@ -2769,7 +2769,7 @@ select:focus-visible {
     }
 
     .note-stars {
-        font-size: 10px;
+        font-size: 14px;
         letter-spacing: 0;
     }
 
@@ -2788,7 +2788,7 @@ select:focus-visible {
     }
 
     .section-heading p {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .section-heading-actions {
@@ -2820,7 +2820,7 @@ select:focus-visible {
 
     .cat-btn {
         padding-inline: 9px;
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .services-grid {
@@ -2844,12 +2844,12 @@ select:focus-visible {
         width: 22px;
         height: 22px;
         flex-basis: 22px;
-        font-size: 7px;
+        font-size: 14px;
     }
 
     .owner-name,
     .seller-label {
-        font-size: 9px;
+        font-size: 14px;
     }
 
     .seller-label {
@@ -2858,7 +2858,7 @@ select:focus-visible {
 
     .service-title {
         min-height: 43px;
-        font-size: 11px;
+        font-size: 14px;
         line-height: 1.55;
     }
 
@@ -2867,11 +2867,11 @@ select:focus-visible {
     }
 
     .starting-at {
-        font-size: 8px;
+        font-size: 14px;
     }
 
     .price-tag {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .join-banner {
@@ -2893,7 +2893,7 @@ select:focus-visible {
     }
 
     .join-banner p {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .join-banner .btn {
@@ -2918,7 +2918,7 @@ select:focus-visible {
 
     .footer-bottom {
         min-height: 60px;
-        font-size: 8px;
+        font-size: 14px;
     }
 }
 
@@ -2969,7 +2969,7 @@ select:focus-visible {
         bottom: 8px;
         left: 8px;
         padding: 4px 6px;
-        font-size: 7px;
+        font-size: 14px;
     }
 }
 
@@ -2986,7 +2986,7 @@ select:focus-visible {
 
 .eyebrow,
 .section-kicker {
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .nav-links > a,
@@ -3022,7 +3022,7 @@ select:focus-visible {
 .footer-column a,
 .footer-column > span,
 .footer-column-link {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .image-caption strong,
@@ -3036,16 +3036,16 @@ select:focus-visible {
 .image-caption small,
 .starting-at,
 .footer-bottom {
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .image-category,
 .owner-avatar {
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .footer-column h3 {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 @media (max-width: 680px) {
@@ -3054,39 +3054,39 @@ select:focus-visible {
     .search-bar input,
     .search-bar .btn,
     .cat-btn {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .service-title {
-        font-size: 12px;
+        font-size: 14px;
     }
 
     .owner-name,
     .rating,
     .rating strong {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .price-tag {
-        font-size: 12px;
+        font-size: 14px;
     }
 
     .image-category {
-        font-size: 9px;
+        font-size: 14px;
     }
 
     .footer-bottom {
-        font-size: 10px;
+        font-size: 14px;
     }
 }
 
 @media (max-width: 380px) {
     .service-title {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .starting-at {
-        font-size: 10px;
+        font-size: 14px;
     }
 }
 
