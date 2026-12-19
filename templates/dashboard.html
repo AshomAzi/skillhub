@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ebf1e4">
+    <meta name="description" content="Manage your SkillHub profile and services.">
+    <title>Dashboard - SkillHub</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/img/skillhub-favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <link rel="stylesheet" href="./assets/css/dashboard.css">
+</head>
+
+<body class="dashboard-page">
+    <header class="dashboard-topbar">
+        <div class="dashboard-topbar-inner container">
+            <a href="./index.html" class="logo" aria-label="SkillHub home">
+                <span class="logo-mark" aria-hidden="true"><img src="./assets/img/skillhub-logo.svg" alt=""></span>
+                skill<span>hub</span>
+            </a>
+            <div class="dashboard-topbar-actions">
+                <button class="shared-notification-button" type="button"
+                    data-dialog-target="#notifications-dialog">Notifications</button>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path></svg>
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                </button>
+                <div class="profile-menu">
+                    <button class="profile-menu-trigger" type="button" aria-expanded="false" aria-controls="dashboard-profile-menu" aria-label="Open profile menu">
+                        <img class="dashboard-avatar" src="./assets/img/profile-avatar.svg" alt="">
+                        <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"></path></svg>
+                    </button>
+                    <div class="profile-menu-list" id="dashboard-profile-menu" role="menu" hidden>
+                        <div class="profile-menu-heading">
+                            <strong class="profile-menu-name">Member</strong>
+                            <span class="profile-menu-email"></span>
+                            <span class="profile-menu-role">Seller account</span>
+                        </div>
+                        <a href="./client-dashboard.html" role="menuitem">Switch to client</a>
+                        <a href="./index.html" role="menuitem">Marketplace</a>
+                        <a href="./dashboard.html" role="menuitem">My dashboard</a>
+                        <a href="./settings.html" role="menuitem">Account settings</a>
+                        <a href="#profile" role="menuitem" data-open-profile
+                            data-dashboard-section="profile">Edit profile</a>
+                        <form method="post">
+                            <button class="profile-menu-logout" type="submit" role="menuitem">Log out</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main container">
+        <button class="dashboard-sidebar-toggle" type="button" aria-label="Open dashboard menu"
+            aria-expanded="false" aria-controls="dashboard-sidebar-nav">
+            <img class="dashboard-sidebar-toggle-icon" src="./assets/img/icons/chevron-right.svg" alt="">
+        </button>
+        <button class="dashboard-sidebar-backdrop" type="button" aria-label="Close dashboard menu" hidden></button>
+        <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
+            <nav id="dashboard-sidebar-nav">
+                <a class="dashboard-nav-item active" href="#overview" aria-current="page" data-dashboard-section="overview">
+                    <img class="dashboard-nav-icon" src="./assets/img/icons/layout-dashboard.svg" alt="">
+                    Overview
+                </a>
+                <a class="dashboard-nav-item" href="#services" data-dashboard-section="services">
+                    <img class="dashboard-nav-icon" src="./assets/img/icons/briefcase-business.svg" alt="">
+                    My services
+                </a>
+                <a class="dashboard-nav-item" href="#profile" data-dashboard-section="profile">
+                    <img class="dashboard-nav-icon" src="./assets/img/icons/user-round.svg" alt="">
+                    Edit profile
+                </a>
+                <a class="dashboard-nav-item" href="#orders" data-dashboard-section="orders">
+                    <img class="dashboard-nav-icon" src="./assets/img/icons/clipboard-list.svg" alt="">
+                    Orders
+                </a>
+                <a class="dashboard-nav-item" href="#earnings" data-dashboard-section="earnings">
+                    <img class="dashboard-nav-icon" src="./assets/img/icons/wallet.svg" alt="">
+                    Earnings &amp; history
+                </a>
+            </nav>
+            <a class="dashboard-sidebar-marketplace" href="./index.html"><img class="dashboard-sidebar-link-icon" src="./assets/img/icons/arrow-left.svg" alt="">Back to marketplace</a>
+        </aside>
+
+        <div class="dashboard-content">
+            <section class="dashboard-section active" id="overview" data-dashboard-panel="overview">
+                <div class="dashboard-heading">
+                    <div>
+                        <span class="dashboard-kicker">YOUR WORKSPACE</span>
+                        <h1>Good to see you, <span id="overview-name">there</span>.</h1>
+                        <p>Manage your services and keep your profile up to date.</p>
+                    </div>
+                    <button class="btn btn-primary" type="button" data-open-service
+                        data-dialog-target="#service-dialog">Create a service</button>
+                </div>
+                <div class="dashboard-stats">
+                    <article><span>Active services</span><strong id="active-service-count">0</strong></article>
+                    <article><span>Profile completion</span><strong id="profile-completion">0%</strong></article>
+                    <article><span>Pending orders</span><strong id="pending-order-count">0</strong></article>
+                    <article><span>Completed jobs</span><strong id="completed-job-count">0</strong></article>
+                    <article><span>Total earned</span><strong id="total-earned">₦0</strong></article>
+                </div>
+                <div class="dashboard-preview-heading">
+                    <div><h2>Recent services</h2><p>Your latest listings.</p></div>
+                    <button class="text-action" type="button" data-dashboard-section="services">View all <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="dashboard-service-grid" id="overview-service-grid"></div>
+            </section>
+
+            <section class="dashboard-section" id="services" data-dashboard-panel="services">
+                <div class="dashboard-heading">
+                    <div>
+                        <span class="dashboard-kicker">YOUR SERVICES</span>
+                        <h1>Manage services</h1>
+                        <p>Create, update, or remove the services you offer.</p>
+                    </div>
+                    <button class="btn btn-primary" type="button" data-open-service
+                        data-dialog-target="#service-dialog">Create a service</button>
+                </div>
+                <p class="dashboard-inline-status" id="service-list-status" role="status" aria-live="polite" hidden></p>
+                <div class="dashboard-service-grid" id="service-grid"></div>
+                <div class="dashboard-empty" id="service-empty">
+                    <span aria-hidden="true">+</span><h2>Your first service starts here</h2>
+                    <p>Add the skills you offer and set your own rate.</p>
+                    <button class="btn btn-primary" type="button" data-open-service
+                        data-dialog-target="#service-dialog">Create a service</button>
+                </div>
+            </section>
+
+            <section class="dashboard-section" id="profile" data-dashboard-panel="profile">
+                <div class="dashboard-heading">
+                    <div>
+                        <span class="dashboard-kicker">YOUR PROFILE</span>
+                        <h1>Profile settings</h1>
+                        <p>Make it easier for people to know who they will work with.</p>
+                    </div>
+                </div>
+                <form class="profile-form" id="profile-form" method="post" enctype="multipart/form-data">
+                    <div class="profile-photo-row">
+                        <img id="profile-preview" src="./assets/img/profile-avatar.svg" alt="Profile photo">
+                        <div>
+                            <label class="profile-photo-button" for="profile-image">Change photo</label>
+                            <input id="profile-image" name="image" type="file" accept="image/*" hidden>
+                            <p>JPG or PNG, up to 5 MB.</p>
+                        </div>
+                        <div class="profile-member-since">
+                            <span>Member since</span>
+                            <strong id="profile-member-since">—</strong>
+                        </div>
+                    </div>
+                    <div class="profile-form-grid">
+                        <div class="form-field"><label for="profile-name">Full name</label><input id="profile-name" name="name" type="text" autocomplete="name" required></div>
+                        <div class="form-field"><label for="profile-username">Username</label><input id="profile-username" name="username" type="text" autocomplete="username" required></div>
+                        <div class="form-field"><label for="profile-email">Email address</label><input id="profile-email" name="email" type="email" autocomplete="email" required></div>
+                        <div class="form-field"><label for="profile-phone">Phone number</label><input id="profile-phone" name="phone" type="tel" autocomplete="tel"></div>
+                        <div class="form-field"><label for="profile-location">Location</label><input id="profile-location" name="location" type="text" autocomplete="address-level2"></div>
+                        <div class="form-field"><label for="profile-role">Primary skill</label><input id="profile-role" name="role" type="text" placeholder="e.g. UI/UX designer"></div>
+                        <div class="form-field"><label for="profile-skills">Skills</label><input id="profile-skills" name="skills" type="text" placeholder="e.g. Figma, React, technical writing"></div>
+                        <div class="form-field"><label for="profile-department">Department</label><input id="profile-department" name="department" type="text" placeholder="e.g. Computer Science"></div>
+                        <div class="form-field"><label for="profile-year">Year of study</label><input id="profile-year" name="year" type="text" placeholder="e.g. 3rd year"></div>
+                        <div class="form-field"><label for="profile-availability">Availability</label><select id="profile-availability" name="availability"><option value="available">Available</option><option value="busy">Busy</option></select></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="profile-bio">About you</label>
+                        <textarea id="profile-bio" name="bio" maxlength="300" rows="5" placeholder="Share your experience, interests, and the kind of work you enjoy."></textarea>
+                    </div>
+                    <div class="form-field profile-portfolio">
+                        <label for="profile-portfolio-links">Portfolio links</label>
+                        <textarea id="profile-portfolio-links" name="portfolio-links" rows="3" placeholder="Add one http(s) link per line"></textarea>
+                    </div>
+                    <div class="form-field profile-portfolio">
+                        <label for="profile-portfolio-images">Portfolio images</label>
+                        <input id="profile-portfolio-images" name="portfolio_images" type="file" accept="image/*" multiple>
+                        <p class="service-image-status" id="profile-portfolio-status">You can include up to 4 images of your past work.</p>
+                    </div>
+                    <div class="profile-form-actions">
+                        <p id="profile-status" role="status" aria-live="polite" hidden></p>
+                        <button class="btn btn-primary" type="submit">Save profile</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="dashboard-section" id="orders" data-dashboard-panel="orders">
+                <div class="dashboard-heading">
+                    <div>
+                        <span class="dashboard-kicker">CLIENT REQUESTS</span>
+                        <h1>Orders</h1>
+                        <p>Review incoming requests and keep each project moving.</p>
+                    </div>
+                </div>
+                <p class="dashboard-inline-status" id="orders-status" role="status" aria-live="polite" hidden></p>
+                <div class="dashboard-order-list" id="orders-list"></div>
+                <div class="dashboard-empty" id="orders-empty">
+                    <span aria-hidden="true">⌁</span><h2>No orders yet</h2>
+                    <p>New service requests will appear here.</p>
+                </div>
+            </section>
+
+            <section class="dashboard-section" id="earnings" data-dashboard-panel="earnings">
+                <div class="dashboard-heading">
+                    <div>
+                        <span class="dashboard-kicker">PAYOUT OVERVIEW</span>
+                        <h1>Earnings &amp; history</h1>
+                        <p>Track client-confirmed completions and the value of open orders.</p>
+                    </div>
+                </div>
+                <div class="dashboard-stats earnings-stats">
+                    <article><span>Completed jobs</span><strong id="history-completed-count">0</strong></article>
+                    <article><span>Total earned</span><strong id="history-total-earned">₦0</strong></article>
+                    <article><span>Pending earnings</span><strong id="pending-earnings">₦0</strong></article>
+                </div>
+                <h2 class="dashboard-list-heading">Order history</h2>
+                <div class="dashboard-order-list" id="order-history-list"></div>
+                <div class="dashboard-empty" id="order-history-empty">
+                    <span aria-hidden="true">₦</span><h2>No order history yet</h2>
+                    <p>Requests and their latest statuses will appear here.</p>
+                </div>
+                <p class="dashboard-disclaimer">Earnings are estimates based on completed order values. SkillHub does not collect payments.</p>
+            </section>
+        </div>
+    </main>
+
+    <dialog class="shared-dialog" id="notifications-dialog" aria-labelledby="notifications-heading">
+        <div class="shared-dialog-heading">
+            <div><span class="section-kicker">STAY IN THE LOOP</span><h2 id="notifications-heading">Notifications</h2></div>
+            <button class="shared-dialog-close" type="button" data-close-dialog aria-label="Close notifications">×</button>
+        </div>
+        <div class="shared-notification-list">
+            <p class="shared-empty-state">You have no notifications yet.</p>
+        </div>
+    </dialog>
+
+    <dialog class="shared-dialog" id="order-chat-dialog" aria-labelledby="shared-chat-heading">
+        <form class="shared-chat-form" method="post" enctype="multipart/form-data">
+            <div class="shared-dialog-heading">
+                <div><span class="section-kicker">ORDER CONVERSATION</span><h2 id="shared-chat-heading">Order chat</h2></div>
+                <button class="shared-dialog-close" type="button" data-close-dialog aria-label="Close chat">×</button>
+            </div>
+            <input id="chat-order-id" name="order_id" type="hidden">
+            <div class="shared-chat-messages">
+                <p class="shared-empty-state">Messages for this order will appear here.</p>
+            </div>
+            <label for="shared-chat-text">Message</label>
+            <textarea id="shared-chat-text" name="message" maxlength="1500" rows="3"
+                placeholder="Write an update or question" required></textarea>
+            <label for="shared-chat-attachments">Attachments (optional)</label>
+            <input id="shared-chat-attachments" name="attachments" type="file" multiple>
+            <p class="shared-chat-status" role="status" aria-live="polite" hidden></p>
+            <div class="shared-dialog-actions">
+                <button class="btn btn-outline" type="button" data-close-dialog>Cancel</button>
+                <button class="btn btn-primary" type="submit">Send message</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="shared-dialog" id="order-report-dialog" aria-labelledby="order-report-heading">
+        <form class="shared-report-form" method="post">
+            <div class="shared-dialog-heading">
+                <div><span class="section-kicker">HELP KEEP SKILLHUB SAFE</span><h2 id="order-report-heading">Report an order</h2></div>
+                <button class="shared-dialog-close" type="button" data-close-dialog aria-label="Close report form">×</button>
+            </div>
+            <input id="report-order-id" name="order_id" type="hidden">
+            <label for="shared-report-reason">Reason</label>
+            <select id="shared-report-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="spam">Spam or scam</option>
+                <option value="inappropriate">Inappropriate content or message</option>
+                <option value="misleading">Misleading information</option>
+                <option value="unfulfilled">Unfulfilled order</option>
+                <option value="other">Other concern</option>
+            </select>
+            <label for="shared-report-details">Details <span>(optional)</span></label>
+            <textarea id="shared-report-details" name="details" maxlength="500" rows="4"></textarea>
+            <p class="shared-chat-status" role="status" aria-live="polite" hidden></p>
+            <div class="shared-dialog-actions">
+                <button class="btn btn-outline" type="button" data-close-dialog>Cancel</button>
+                <button class="btn btn-primary" type="submit">Submit report</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dashboard-dialog" id="service-dialog">
+        <form id="service-form" method="post" enctype="multipart/form-data">
+            <div class="dialog-heading">
+                <div><span class="dashboard-kicker" id="service-dialog-kicker">NEW LISTING</span><h2 id="service-dialog-title">Create a service</h2></div>
+                <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+            </div>
+            <input id="service-id" name="service_id" type="hidden">
+            <div class="form-field"><label for="service-title">Service name</label><input id="service-title" name="title" type="text" maxlength="70" placeholder="e.g. Django &amp; REST API development" required></div>
+            <div class="form-field">
+                <label for="service-category">Category</label>
+                <select id="service-category" name="category" required>
+                    <option value="" selected disabled>Choose a category</option>
+                    <option value="tech">Tech</option>
+                    <option value="writing-research">Writing &amp; Research</option>
+                    <option value="academic-research">Academic &amp; Research</option>
+                    <option value="beauty-grooming">Beauty &amp; Grooming</option>
+                    <option value="creative-media">Creative &amp; Media</option>
+                    <option value="tutoring">Tutoring</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-field"><label for="service-description">Description</label><textarea id="service-description" name="description" maxlength="500" rows="5" placeholder="Describe what you will deliver..." required></textarea></div>
+            <div class="service-rate-grid">
+                <div class="form-field"><label for="service-amount">Amount</label><input id="service-amount" name="amount" type="number" min="1" step="0.01" placeholder="10000" required></div>
+                <div class="form-field"><label for="service-billing">Charge</label><select id="service-billing" name="billing" required><option value="per service">Per service</option><option value="per hour">Per hour</option><option value="per project">Per project</option></select></div>
+            </div>
+            <div class="service-rate-grid">
+                <div class="form-field"><label for="service-delivery">Delivery timeframe</label><select id="service-delivery" name="delivery" required><option value="" selected disabled>Choose timeframe</option><option value="1 day">1 day</option><option value="2-3 days">2–3 days</option><option value="5 days">5 days</option><option value="1 week">1 week</option><option value="2 weeks">2 weeks</option></select></div>
+                <div class="form-field"><label for="service-visibility">Listing status</label><select id="service-visibility" name="visibility" required><option value="active">Active</option><option value="paused">Paused</option></select></div>
+            </div>
+            <div class="form-field">
+                <label for="service-images">Cover image and gallery <span class="required-note">At least 1 image</span></label>
+                <label class="service-image-picker" for="service-images">
+                    <span class="service-image-picker-icon" aria-hidden="true">＋</span>
+                    <span><strong>Add service photos</strong><small>The first image is the cover. Add more images to showcase your work.</small></span>
+                    <input id="service-images" name="images" type="file" accept="image/*" multiple required
+                        aria-describedby="service-image-status">
+                </label>
+                <p class="service-image-status" id="service-image-status">Select at least one cover image.</p>
+            </div>
+            <div class="dialog-actions">
+                <p class="service-form-status" id="service-form-status" role="status" aria-live="polite" hidden></p>
+                <button class="btn btn-outline" type="button" data-close-dialog>Cancel</button>
+                <button class="btn btn-primary" type="submit" id="service-submit">Publish service</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dashboard-dialog" id="decline-order-dialog">
+        <form id="decline-order-form" method="post">
+            <div class="dialog-heading">
+                <div><span class="dashboard-kicker">ORDER RESPONSE</span><h2>Decline request</h2></div>
+                <button class="dialog-close" type="button" data-close-decline aria-label="Close">×</button>
+            </div>
+            <input id="decline-order-id" name="order_id" type="hidden">
+            <div class="form-field">
+                <label for="decline-order-reason">Reason (optional)</label>
+                <textarea id="decline-order-reason" name="reason" maxlength="300" rows="4" placeholder="Let the client know why you cannot take this project."></textarea>
+            </div>
+            <div class="dialog-actions">
+                <button class="btn btn-outline" type="button" data-close-decline>Cancel</button>
+                <button class="btn btn-primary" type="submit">Decline request</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="./assets/js/ui.js"></script>
+</body>
+
+</html>

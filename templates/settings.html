@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ebf1e4">
+    <meta name="description" content="Manage your SkillHub profile, security, and notification preferences.">
+    <title>Account Settings - SkillHub</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/img/skillhub-favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <link rel="stylesheet" href="./assets/css/dashboard.css">
+    <link rel="stylesheet" href="./assets/css/client-account.css">
+</head>
+
+<body class="dashboard-page client-account-page settings-page">
+    <header class="dashboard-topbar">
+        <div class="dashboard-topbar-inner container">
+            <a href="./index.html" class="logo" aria-label="SkillHub home">
+                <span class="logo-mark" aria-hidden="true"><img src="./assets/img/skillhub-logo.svg" alt=""></span>
+                skill<span>hub</span>
+            </a>
+            <div class="dashboard-topbar-actions">
+                <a class="dashboard-marketplace-link" href="./client-dashboard.html">My orders</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path></svg>
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main container">
+        <button class="dashboard-sidebar-toggle" type="button" aria-label="Open settings menu"
+            aria-expanded="false" aria-controls="settings-navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+        <button class="dashboard-sidebar-backdrop" type="button" aria-label="Close settings menu" hidden></button>
+        <aside class="dashboard-sidebar" aria-label="Account settings navigation">
+            <nav id="settings-navigation">
+                <a class="dashboard-nav-item active" href="#profile" aria-current="page"
+                    data-dashboard-section="profile">Basic profile</a>
+                <a class="dashboard-nav-item" href="#security" data-dashboard-section="security">Security</a>
+                <a class="dashboard-nav-item" href="#notifications" data-dashboard-section="notifications">Notifications</a>
+                <a class="dashboard-nav-item" href="#roles" data-dashboard-section="roles">Selling mode</a>
+            </nav>
+            <a class="dashboard-sidebar-marketplace" href="./client-dashboard.html"><span aria-hidden="true">←</span> Back to my orders</a>
+        </aside>
+
+        <div class="dashboard-content">
+            <div class="dashboard-heading">
+                <div>
+                    <span class="dashboard-kicker">ONE ACCOUNT, BOTH SIDES</span>
+                    <h1>Account settings</h1>
+                    <p>Update the details and preferences shared across your client and seller account.</p>
+                </div>
+            </div>
+
+            <section class="dashboard-section active" id="profile" data-dashboard-panel="profile">
+                <div class="client-settings-card">
+                    <div class="client-settings-heading">
+                        <div><h2>Basic profile</h2><p>Your details are shared with a provider only when needed for a booking.</p></div>
+                    </div>
+                    <form class="client-settings-form" method="post" enctype="multipart/form-data">
+                        <div class="client-settings-photo">
+                            <img src="./assets/img/profile-avatar.svg" alt="Profile photo">
+                            <div>
+                                <label for="account-photo">Profile photo</label>
+                                <input id="account-photo" name="photo" type="file" accept="image/*">
+                                <small>Choose a clear image of yourself.</small>
+                            </div>
+                        </div>
+                        <div class="client-settings-fields">
+                            <div class="form-field">
+                                <label for="account-name">Full name</label>
+                                <input id="account-name" name="full_name" type="text" autocomplete="name" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="account-email">Email address</label>
+                                <input id="account-email" name="email" type="email" autocomplete="email" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="account-department">Department</label>
+                                <input id="account-department" name="department" type="text" autocomplete="organization">
+                            </div>
+                            <div class="form-field">
+                                <label for="account-level">Year / level</label>
+                                <input id="account-level" name="level" type="text" placeholder="e.g. 300 level">
+                            </div>
+                            <div class="form-field">
+                                <label for="account-phone">Phone or WhatsApp <span>(optional)</span></label>
+                                <input id="account-phone" name="phone" type="tel" autocomplete="tel">
+                            </div>
+                        </div>
+                        <p class="client-settings-note">Your phone number is not shown publicly. It may be shared with a provider after you book, according to your account privacy settings.</p>
+                        <label class="client-toggle-row" for="share-phone-after-booking">
+                            <span><strong>Allow phone sharing after booking</strong><small>Share your phone or WhatsApp number with a provider only after a booking is accepted.</small></span>
+                            <input id="share-phone-after-booking" name="share_phone_after_booking" type="checkbox" value="on">
+                        </label>
+                        <p class="client-settings-status" role="status" aria-live="polite" hidden></p>
+                        <button class="btn btn-primary" type="submit">Save profile</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="dashboard-section" id="security" data-dashboard-panel="security">
+                <div class="client-settings-card">
+                    <div class="client-settings-heading">
+                        <div><h2>Email verification</h2><p>Verify your email to help protect account recovery.</p></div>
+                    </div>
+                    <form class="client-settings-inline-form" method="post">
+                        <input type="hidden" name="action" value="send_verification">
+                        <button class="btn btn-outline" type="submit">Send verification email</button>
+                    </form>
+                    <p class="client-settings-status" role="status" aria-live="polite" hidden></p>
+                </div>
+
+                <div class="client-settings-card">
+                    <div class="client-settings-heading">
+                        <div><h2>Change password</h2><p>Choose a strong password you don’t use on other sites.</p></div>
+                    </div>
+                    <form class="client-settings-form client-password-form" method="post">
+                        <div class="form-field">
+                            <label for="current-password">Current password</label>
+                            <input id="current-password" name="current_password" type="password"
+                                autocomplete="current-password" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="new-password">New password</label>
+                            <input id="new-password" name="new_password" type="password" minlength="8"
+                                autocomplete="new-password" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="confirm-new-password">Confirm new password</label>
+                            <input id="confirm-new-password" name="confirm_password" type="password"
+                                minlength="8" autocomplete="new-password" required>
+                        </div>
+                        <p class="client-settings-status" role="status" aria-live="polite" hidden></p>
+                        <button class="btn btn-primary" type="submit">Update password</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="dashboard-section" id="notifications" data-dashboard-panel="notifications">
+                <div class="client-settings-card">
+                    <div class="client-settings-heading">
+                        <div><h2>Notification preferences</h2><p>Choose which account updates you want to receive.</p></div>
+                    </div>
+                    <form class="client-notification-form" method="post">
+                        <label class="client-toggle-row" for="notify-orders">
+                            <span><strong>Order updates</strong><small>Requests, acceptance, delivery, and completion.</small></span>
+                            <input id="notify-orders" name="order_updates" type="checkbox" value="on" checked>
+                        </label>
+                        <label class="client-toggle-row" for="notify-messages">
+                            <span><strong>New messages</strong><small>Messages sent in your order conversations.</small></span>
+                            <input id="notify-messages" name="new_messages" type="checkbox" value="on" checked>
+                        </label>
+                        <p class="client-settings-status" role="status" aria-live="polite" hidden></p>
+                        <button class="btn btn-primary" type="submit">Save preferences</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="dashboard-section" id="roles" data-dashboard-panel="roles">
+                <div class="client-settings-card client-role-card" data-seller-state="not-seller">
+                    <span class="dashboard-kicker">GROW YOUR SKILLS</span>
+                    <h2>Ready to offer a service?</h2>
+                    <p>Create a listing and start connecting with clients in your community.</p>
+                    <a class="btn btn-primary" href="./dashboard.html">Become a Seller <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="client-settings-card client-role-card" data-seller-state="seller" hidden>
+                    <span class="dashboard-kicker">YOUR SELLER WORKSPACE</span>
+                    <h2>Already offering services?</h2>
+                    <p>Switch to your seller workspace to manage listings and client orders.</p>
+                    <a class="btn btn-primary" href="./dashboard.html">Switch to Selling <span aria-hidden="true">→</span></a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="./assets/js/ui.js"></script>
+</body>
+
+</html>

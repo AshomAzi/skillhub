@@ -1,0 +1,516 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ebf1e4">
+    <meta name="description"
+        content="Find trusted student talent and local freelancers for your next big idea on SkillHub.">
+    <title>SkillHub — Find your people. Make it happen.</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/skillhub-favicon.svg' %}">
+    <link rel="shortcut icon" href="{% static 'assets/img/skillhub-favicon.svg' %}" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="#" class="logo" aria-label="SkillHub home">
+                <span class="logo-mark" aria-hidden="true"><img src="{% static 'assets/img/skillhub-logo.svg' %}"
+                        alt=""></span>
+                skill<span>hub</span>
+            </a>
+
+            <div class="mobile-header-actions">
+                <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Switch to dark theme"
+                    aria-pressed="false" title="Switch to dark theme">
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path>
+                    </svg>
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+                        </path>
+                    </svg>
+                </button>
+                <button class="hamburger-btn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                    aria-controls="primary-navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+            <div class="nav-links" id="primary-navigation">
+                <a class="nav-browse" href="#services">Explore services</a>
+                <a class="nav-sell" href="signup.html">Offer a service</a>
+                <div class="nav-actions">
+                    <a class="nav-login" href="./signin.html">Log in</a>
+                    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
+                        title="Switch to dark theme">
+                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path>
+                        </svg>
+                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path
+                                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+                            </path>
+                        </svg>
+                    </button>
+                    <a href="signup.html" class="btn btn-primary btn-small">Join SkillHub <span
+                            aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </nav>
+        <nav class="navbar member-navbar container" id="member-header" aria-label="Member navigation" hidden>
+            <a href="#" class="logo" aria-label="SkillHub home">
+                <span class="logo-mark" aria-hidden="true"><img src="assets/img/skillhub-logo.svg"
+                        alt=""></span>
+                skill<span>hub</span>
+            </a>
+
+            <div class="mobile-header-actions">
+                <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Switch to dark theme"
+                    aria-pressed="false" title="Switch to dark theme">
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path>
+                    </svg>
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+                        </path>
+                    </svg>
+                </button>
+                <button class="hamburger-btn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                    aria-controls="member-navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+
+            <div class="nav-links" id="member-navigation">
+                <a class="nav-browse" href="#services">Explore services</a>
+                <a class="nav-sell" href="./dashboard.html">Offer a service</a>
+                <div class="member-actions">
+                    <a class="shared-role-switch-button" href="./dashboard.html">Switch to provider</a>
+                    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
+                        title="Switch to dark theme">
+                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path>
+                        </svg>
+                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path
+                                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+                            </path>
+                        </svg>
+                    </button>
+                    <a class="member-dashboard-link" href="./dashboard.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                        Dashboard
+                    </a>
+
+                    <div class="profile-menu">
+                        <button class="profile-menu-trigger" type="button" aria-expanded="false"
+                            aria-controls="profile-menu-list" aria-label="Open profile menu">
+                            <img src="assets/img/profile-avatar.svg" alt="">
+                            <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m7 9.5 5 5 5-5"></path>
+                            </svg>
+                        </button>
+                        <div class="profile-menu-list" id="profile-menu-list" role="menu" hidden>
+                            <div class="profile-menu-heading">
+                                <strong>Member</strong>
+                                <span></span>
+                            </div>
+                            <a href="./dashboard.html" role="menuitem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                                </svg>
+                                My dashboard
+                            </a>
+                            <a href="./client-dashboard.html" role="menuitem">My orders</a>
+                            <a href="./settings.html" role="menuitem">Account settings</a>
+                            <a href="./dashboard.html#services" role="menuitem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                                </svg>
+                                Create or edit a service
+                            </a>
+                            <form method="post">
+                                <button class="profile-menu-logout" type="submit" role="menuitem">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M10 17l5-5-5-5"></path>
+                                        <path d="M15 12H3"></path>
+                                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                                    </svg>
+                                    Log out
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="marketplace-main">
+        <section class="hero">
+            <div class="hero-inner container">
+                <div class="hero-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> GOOD WORK, RIGHT AROUND YOU</div>
+                    <h1>Big ideas need<br>the <span>right people.</span></h1>
+                    <p class="hero-description">Find talented students and independent creators ready to turn your
+                        next idea into something real.</p>
+
+                    <form class="search-bar" id="service-search" role="search" method="get">
+                        <label class="sr-only" for="search-query">What do you need help with?</label>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                        <input id="search-query" type="search" name="q"
+                            placeholder="Try “logo design” or “Python tutor”">
+                        <button type="submit" class="btn btn-primary">Find a pro <span
+                                aria-hidden="true">→</span></button>
+                    </form>
+
+                    <div class="popular-searches">
+                        <span>Popular:</span>
+                        <button type="button" data-search-term="tech">Tech</button>
+                        <button type="button" data-search-term="writing">Writing &amp; Research</button>
+                        <button type="button" data-search-term="tutoring">Tutoring</button>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="A collaborative team working together">
+                    <div class="hero-image">
+                        <img src="{% static 'assets/img/hero-section.jpg' %}"
+                            alt="A small creative team collaborating around a laptop">
+                        <div class="image-caption">
+                            <span class="caption-icon" aria-hidden="true">✳</span>
+                            <span><strong>Good things happen together.</strong><small>Find your next
+                                    collaborator</small></span>
+                        </div>
+                    </div>
+                    <div class="floating-note rating-note">
+                        <span class="note-stars" aria-hidden="true">★★★★★</span>
+                        <span><strong>Real people,</strong><small>real good work</small></span>
+                    </div>
+                    <div class="floating-note talent-note">
+                        <div class="talent-avatars" aria-hidden="true"><span>AD</span><span>MK</span><span>+</span>
+                        </div>
+                        <span><strong>Your next go-to team</strong><small>Starts right here</small></span>
+                    </div>
+                    <span class="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
+                    <span class="hero-sparkle sparkle-two" aria-hidden="true">✦</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section container" id="services">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">THE COMMUNITY MARKETPLACE</span>
+                    <h2>Find the help you need.</h2>
+                    <p>Good people. Great skills. All in one place.</p>
+                </div>
+                <div class="section-heading-actions">
+                    <a class="text-link" href="#services">Explore all services <span aria-hidden="true">→</span></a>
+                    <button class="btn btn-outline" type="button" id="open-client-orders"
+                        data-dialog-target="#client-orders-dialog">Track my orders</button>
+                </div>
+            </div>
+
+            <form class="service-filter-form" method="get">
+            <div class="marketplace-controls">
+                <div class="categories-filter" role="group" aria-label="Filter by category">
+                    <button class="cat-btn active" type="submit" name="category" value="" aria-pressed="true">All
+                        services</button>
+                    <button class="cat-btn" type="submit" name="category" value="tech" aria-pressed="false">Tech</button>
+                    <button class="cat-btn" type="submit" name="category" value="writing-research"
+                        aria-pressed="false">Writing &amp; Research</button>
+                    <button class="cat-btn" type="submit" name="category" value="academic-research"
+                        aria-pressed="false">Academic &amp; Research</button>
+                    <button class="cat-btn" type="submit" name="category" value="beauty-grooming"
+                        aria-pressed="false">Beauty &amp; Grooming</button>
+                    <button class="cat-btn" type="submit" name="category" value="creative-media"
+                        aria-pressed="false">Creative &amp; Media</button>
+                    <button class="cat-btn" type="submit" name="category" value="tutoring"
+                        aria-pressed="false">Tutoring</button>
+                    <button class="cat-btn" type="submit" name="category" value="marketing"
+                        aria-pressed="false">Marketing</button>
+                    <button class="cat-btn" type="submit" name="category" value="other"
+                        aria-pressed="false">Other</button>
+                </div>
+            </div>
+            <div class="marketplace-refinements" aria-label="Additional service filters">
+                <label><span>Minimum price (₦)</span><input id="min-price" name="min_price" type="number" min="0" step="1000"
+                    placeholder="Any"></label>
+                <label><span>Maximum price (₦)</span><input id="max-price" name="max_price" type="number" min="0" step="1000"
+                    placeholder="Any"></label>
+                <label><span>Delivery speed</span><select id="delivery-filter" name="delivery_days">
+                    <option value="all">Any timeframe</option>
+                    <option value="1">Within 1 day</option>
+                    <option value="3">Within 3 days</option>
+                    <option value="5">Within 5 days</option>
+                    <option value="7">Within 1 week</option>
+                    <option value="14">Within 2 weeks</option>
+                </select></label>
+                <label><span>Minimum rating</span><select id="rating-filter" name="rating">
+                    <option value="all">Any rating</option>
+                    <option value="4">4+ stars</option>
+                    <option value="4.5">4.5+ stars</option>
+                    <option value="4.8">4.8+ stars</option>
+                </select></label>
+                <button class="btn btn-outline" id="clear-filters" type="reset">Clear filters</button>
+                <button class="btn btn-primary" type="submit">Apply filters</button>
+            </div>
+            </form>
+
+            <p class="results-count" id="results-count">Browse available services below.</p>
+
+            <div class="services-grid" id="services-grid"></div>
+
+            <div class="empty-state" id="empty-state">
+                <span aria-hidden="true">⌕</span>
+                <h3>No services are listed yet</h3>
+                <p>Create an account to offer the first service.</p>
+            </div>
+
+            <div class="browse-more"><a class="btn btn-outline" href="#services">Browse all services <span
+                        aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="join-banner container" id="join">
+            <div class="join-mark" aria-hidden="true">✳</div>
+            <div>
+                <span class="section-kicker">YOUR SKILLS HAVE A HOME HERE</span>
+                <h2>Make something good happen.</h2>
+                <p>Find your next collaborator, or share what you do with a community that gets it.</p>
+            </div>
+            <a class="btn btn-dark" href="signup.html">Get started <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
+
+    <dialog class="service-detail-dialog" id="service-detail-dialog" aria-labelledby="service-detail-title">
+        <div class="service-detail-content">
+            <button class="service-detail-close" type="button" data-close-dialog aria-label="Close service details">×</button>
+            <img class="service-detail-image" id="service-detail-image" alt="">
+            <div class="service-detail-main">
+                <span class="section-kicker" id="service-detail-category"></span>
+                <h2 id="service-detail-title"></h2>
+                <p class="service-detail-description" id="service-detail-description"></p>
+                <p class="service-detail-price"><span>Starting at</span><strong id="service-detail-price"></strong></p>
+                <p class="service-detail-delivery"><span>Delivery timeframe</span><strong id="service-detail-delivery"></strong></p>
+                <section class="provider-profile" aria-labelledby="provider-profile-heading">
+                    <h3 id="provider-profile-heading">About the provider</h3>
+                    <div class="provider-profile-identity">
+                        <span class="provider-profile-avatar" id="provider-profile-avatar" aria-hidden="true"></span>
+                        <div>
+                            <button type="button" id="provider-profile-name" aria-haspopup="dialog"
+                                aria-controls="provider-profile-dialog" data-dialog-target="#provider-profile-dialog"></button>
+                            <span id="provider-profile-role"></span>
+                        </div>
+                    </div>
+                    <p id="provider-profile-bio"></p>
+                    <small>Email and phone number are kept private.</small>
+                    <button class="service-report-button" type="button" id="open-service-report"
+                        data-dialog-target="#service-report-dialog">Report this
+                        service</button>
+                </section>
+                <section class="service-reviews" aria-labelledby="service-reviews-heading">
+                    <h3 id="service-reviews-heading">Past reviews</h3>
+                    <div id="service-review-list"></div>
+                    <p id="service-reviews-empty">No reviews yet.</p>
+                </section>
+                <button class="btn btn-primary service-request-trigger" type="button" id="open-service-request"
+                    data-dialog-target="#service-request-dialog">
+                    Request this service
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="provider-public-dialog" id="provider-profile-dialog" aria-labelledby="public-provider-name">
+        <div class="provider-public-profile">
+            <button class="service-detail-close" type="button" data-close-dialog
+                aria-label="Close provider profile">×</button>
+            <span class="provider-profile-avatar provider-public-avatar" id="public-provider-avatar"
+                aria-hidden="true"></span>
+            <h2 id="public-provider-name"></h2>
+            <p class="provider-public-role" id="public-provider-role"></p>
+            <p class="provider-public-education" id="public-provider-education" hidden></p>
+            <p class="provider-public-skills" id="public-provider-skills" hidden></p>
+            <span class="provider-public-availability" id="public-provider-availability" hidden></span>
+            <p class="provider-public-bio" id="public-provider-bio"></p>
+            <section class="provider-public-portfolio" id="public-provider-portfolio-links" hidden
+                aria-labelledby="public-provider-links-heading">
+                <h3 id="public-provider-links-heading">Portfolio links</h3>
+                <div id="public-provider-links-list"></div>
+            </section>
+            <section class="provider-public-portfolio" id="public-provider-portfolio-images" hidden
+                aria-labelledby="public-provider-images-heading">
+                <h3 id="public-provider-images-heading">Portfolio samples</h3>
+                <div id="public-provider-images-list"></div>
+            </section>
+            <section class="provider-public-services" aria-labelledby="provider-public-services-heading">
+                <h3 id="provider-public-services-heading">Services offered</h3>
+                <ul id="public-provider-services"></ul>
+                <p id="public-provider-services-empty" hidden>No services are listed yet.</p>
+            </section>
+            <small>Contact details are kept private.</small>
+        </div>
+    </dialog>
+
+    <dialog class="service-request-dialog" id="service-request-dialog" aria-labelledby="service-request-title">
+        <form id="service-request-form" method="post" enctype="multipart/form-data">
+            <div class="service-request-heading">
+                <div>
+                    <span class="section-kicker">START A PROJECT</span>
+                    <h2 id="service-request-title">Request this service</h2>
+                </div>
+                <button class="service-detail-close" type="button" data-close-dialog
+                    aria-label="Close request form">×</button>
+            </div>
+            <p id="service-request-summary"></p>
+            <input id="request-service-id" name="service_id" type="hidden">
+            <input id="request-provider-id" name="provider_id" type="hidden">
+            <div class="service-request-field">
+                <label for="requester-name">Your name</label>
+                <input id="requester-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+            </div>
+            <div class="service-request-field">
+                <label for="requester-email">Email address</label>
+                <input id="requester-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+            </div>
+            <div class="service-request-field">
+                <label for="requester-brief">What do you need?</label>
+                <textarea id="requester-brief" name="brief" maxlength="1000" rows="5"
+                    placeholder="Describe the work you need done." required></textarea>
+            </div>
+            <div class="service-request-field">
+                <label for="requester-deadline">Preferred deadline</label>
+                <input id="requester-deadline" name="deadline" type="date">
+            </div>
+            <div class="service-request-field">
+                <label for="requester-location">Campus location <span>(if meeting in person)</span></label>
+                <input id="requester-location" name="campus-location" type="text" maxlength="160"
+                    placeholder="Campus or meeting location">
+            </div>
+            <div class="service-request-field">
+                <label for="requester-files">Reference files <span>(optional, up to 5 files / 3 MB total)</span></label>
+                <input id="requester-files" name="reference-files" type="file" multiple
+                    accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,text/plain">
+                <small>Accepted file types: images, PDF, or plain text.</small>
+            </div>
+            <p class="service-request-status" id="service-request-status" role="status" aria-live="polite" hidden></p>
+            <div class="service-request-actions">
+                <button class="btn btn-outline" type="button" data-close-service-request>Cancel</button>
+                <button class="btn btn-primary" type="submit">Send request</button>
+            </div>
+            <small>Your contact details are shared only with the provider for this request.</small>
+        </form>
+    </dialog>
+
+    <dialog class="client-orders-dialog" id="client-orders-dialog" aria-labelledby="client-orders-heading">
+        <div class="client-orders-content">
+            <button class="service-detail-close" type="button" data-close-dialog
+                aria-label="Close order tracking">×</button>
+            <span class="section-kicker">YOUR REQUESTS</span>
+            <h2 id="client-orders-heading">Track my orders</h2>
+            <form id="client-orders-lookup" method="get">
+                <label for="client-orders-email">Booking email</label>
+                <div>
+                    <input id="client-orders-email" name="email" type="email" autocomplete="email" required
+                        placeholder="Email used for your request">
+                    <button class="btn btn-primary" type="submit">Find orders</button>
+                </div>
+            </form>
+            <p class="client-orders-notice">Enter the email address used when making the request.</p>
+            <p class="client-orders-status" id="client-orders-status" role="status" aria-live="polite" hidden></p>
+            <div class="client-order-list" id="client-order-list"></div>
+        </div>
+    </dialog>
+
+    <dialog class="service-report-dialog" id="service-report-dialog" aria-labelledby="service-report-heading">
+        <form id="service-report-form" method="post">
+            <div class="service-report-heading">
+                <div>
+                    <span class="section-kicker">HELP KEEP SKILLHUB SAFE</span>
+                    <h2 id="service-report-heading">Report this service</h2>
+                </div>
+                <button class="service-detail-close" type="button" data-close-dialog
+                    aria-label="Close report form">×</button>
+            </div>
+            <p class="service-reporting-service">Reporting: <strong id="report-service-title"></strong></p>
+            <input id="report-service-id" name="service_id" type="hidden">
+            <p class="service-report-notice">Use this form to tell us about a concern with this listing.</p>
+            <div class="service-report-field">
+                <label for="report-reason">Why are you reporting this service?</label>
+                <select id="report-reason" name="reason" required>
+                    <option value="">Choose a reason</option>
+                    <option value="suspected-fraud">Suspected fraud or scam</option>
+                    <option value="misleading-listing">Misleading service description</option>
+                    <option value="prohibited-content">Inappropriate or prohibited content</option>
+                    <option value="other">Other concern</option>
+                </select>
+            </div>
+            <div class="service-report-field">
+                <label for="report-details">Additional details <span>(optional)</span></label>
+                <textarea id="report-details" name="details" maxlength="500" rows="4"
+                    placeholder="Share any details that clarify your concern."></textarea>
+            </div>
+            <p class="service-report-status" id="service-report-status" role="status" aria-live="polite" hidden></p>
+            <div class="service-report-actions">
+                <button class="btn btn-outline" type="button" data-close-report>Cancel</button>
+                <button class="btn btn-primary" type="submit">Submit report</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="footer-main container">
+            <div class="footer-brand">
+                <a href="#" class="logo"><span class="logo-mark" aria-hidden="true"><img
+                            src="{% static 'assets/img/skillhub-logo.svg' %}" alt=""></span>skill<span>hub</span></a>
+                <p>A little community for big ideas.<br>Learn, earn, and build together.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Discover</h3><a href="#services">Explore services</a><a href="signup.html">Create an account</a>
+            </div>
+            <div class="footer-column">
+                <h3>Community</h3><a href="signup.html">Offer a service</a><a href="#services">Find a provider</a>
+            </div>
+            <div class="footer-column">
+                <h3>Order support</h3>
+                <span>Contact your provider in the order chat.</span>
+                <button class="footer-column-link" type="button"
+                    data-dialog-target="#client-orders-dialog">Track an order</button>
+            </div>
+        </div>
+        <div class="footer-bottom container"><span>© 2026 SkillHub. Built for the doers.</span><span>Made with care, for
+                the community <span class="footer-heart" aria-hidden="true">♥</span></span></div>
+    </footer>
+
+    <script src="{% static 'assets/js/ui.js' %}"></script>
+</body>
+
+</html>
