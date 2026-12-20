@@ -1,0 +1,43 @@
+<div class="shared-notifications" data-notification-root
+    data-websocket-path="/ws/notifications/">
+    <button class="shared-notification-button" type="button"
+        data-notifications-trigger
+        aria-controls="notifications-dialog"
+        aria-label="Notifications{% if unread_notification_count %}, {{ unread_notification_count }} unread{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M10 21h4"></path>
+        </svg>
+        <span class="shared-notification-count" data-notification-count
+            {% if not unread_notification_count %}hidden{% endif %}>{{ unread_notification_count }}</span>
+    </button>
+    <a class="shared-notification-toast" data-notification-toast
+        role="status" aria-live="polite" hidden></a>
+
+    <dialog class="shared-dialog" id="notifications-dialog" aria-labelledby="notifications-heading">
+        <div class="shared-dialog-heading">
+            <div><span class="section-kicker">STAY IN THE LOOP</span><h2 id="notifications-heading">Notifications</h2></div>
+            <button class="shared-dialog-close" type="button" data-close-dialog aria-label="Close notifications">×</button>
+        </div>
+        <form class="shared-notification-read-form" method="post"
+            action="{% url 'notification_mark_read' %}" data-notification-read-form>
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button class="shared-notification-mark-read" type="submit"
+                {% if not unread_notification_count %}hidden{% endif %}>Mark all as read</button>
+        </form>
+        <div class="shared-notification-list" data-notification-list>
+            {% for notification in notification_items %}
+                <a class="shared-notification-item{% if not notification.is_read %} is-unread{% endif %}"
+                    href="{{ notification.target_url }}" data-notification-item
+                    data-notification-id="{{ notification.pk }}">
+                    <p>{{ notification.message }}</p>
+                    <time datetime="{{ notification.created_at|date:'c' }}">{{ notification.created_at|date:"M j, Y H:i" }}</time>
+                </a>
+            {% empty %}
+                <p class="shared-empty-state" data-notification-empty>No notifications yet.</p>
+            {% endfor %}
+        </div>
+        <p class="shared-notification-status" data-notification-status role="status" aria-live="polite" hidden></p>
+    </dialog>
+</div>

@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=aaa-typography-2">
-    <link rel="stylesheet" href="{% static 'assets/css/dashboard.css' %}?v=service-persistence">
+    <link rel="stylesheet" href="{% static 'assets/css/dashboard.css' %}?v=dashboard-functional">
 </head>
 
 <body class="dashboard-page">
@@ -25,21 +25,24 @@
                 skill<span>hub</span>
             </a>
             <div class="dashboard-topbar-actions">
-                <button class="shared-notification-button" type="button"
-                    data-dialog-target="#notifications-dialog">Notifications</button>
+                {% include "notification_center.html" %}
                 <button class="theme-toggle theme-toggle-mobile" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
                     <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path></svg>
                     <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
                 </button>
                 <div class="profile-menu">
                     <button class="profile-menu-trigger" type="button" aria-expanded="false" aria-controls="dashboard-profile-menu" aria-label="Open profile menu">
-                        <img class="dashboard-avatar" src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
+                        {% if user_profile and user_profile.photo %}
+                            <img class="dashboard-avatar" src="{{ user_profile.photo.url }}" alt="">
+                        {% else %}
+                            <img class="dashboard-avatar" src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
+                        {% endif %}
                         <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"></path></svg>
                     </button>
                     <div class="profile-menu-list" id="dashboard-profile-menu" role="menu" hidden>
                         <div class="profile-menu-heading">
-                            <strong class="profile-menu-name">Member</strong>
-                            <span class="profile-menu-email"></span>
+                            <strong class="profile-menu-name">{{ request.user.get_full_name|default:request.user.username }}</strong>
+                            <span class="profile-menu-email">{{ request.user.email }}</span>
                             <span class="profile-menu-role">Seller account</span>
                         </div>
                         <a href="{% url 'client' %}" role="menuitem">
@@ -69,7 +72,7 @@
                             </svg>
                             My dashboard
                         </a>
-                        <a href="./settings.html" role="menuitem">
+                        <a href="{% url 'settings' %}" role="menuitem">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="3"></circle>
                                 <path d="M4 6h16M4 12h16M4 18h16"></path>
@@ -135,7 +138,7 @@
                     Earnings &amp; history
                 </a>
             </nav>
-            <a class="dashboard-sidebar-marketplace" href="{% url 'home' %}"><img class="dashboard-sidebar-link-icon" src="./assets/img/icons/arrow-left.svg" alt="">Back to marketplace</a>
+            <a class="dashboard-sidebar-marketplace" href="{% url 'home' %}"><img class="dashboard-sidebar-link-icon" src="{% static 'assets/img/icons/arrow-left.svg' %}" alt="">Back to marketplace</a>
         </aside>
 
         <div class="dashboard-content">
@@ -148,7 +151,7 @@
                 <div class="dashboard-heading">
                     <div>
                         <span class="dashboard-kicker">YOUR WORKSPACE</span>
-                        <h1>Good to see you, <span id="overview-name">there</span>.</h1>
+                        <h1>Good to see you, <span id="overview-name">{{ request.user.first_name|default:request.user.username }}</span>.</h1>
                         <p>Manage your services and keep your profile up to date.</p>
                     </div>
                     <button class="btn btn-primary" type="button" data-open-service
@@ -156,10 +159,10 @@
                 </div>
                 <div class="dashboard-stats">
                     <article><span>Active services</span><strong id="active-service-count">{{ active_service_count }}</strong></article>
-                    <article><span>Profile completion</span><strong id="profile-completion">0%</strong></article>
-                    <article><span>Pending orders</span><strong id="pending-order-count">0</strong></article>
-                    <article><span>Completed jobs</span><strong id="completed-job-count">0</strong></article>
-                    <article><span>Total earned</span><strong id="total-earned">₦0</strong></article>
+                    <article><span>Profile completion</span><strong id="profile-completion">{{ profile_completion }}%</strong></article>
+                    <article><span>Pending orders</span><strong id="pending-order-count">{{ pending_order_count }}</strong></article>
+                    <article><span>Completed jobs</span><strong id="completed-job-count">{{ completed_job_count }}</strong></article>
+                    <article><span>Total earned</span><strong id="total-earned">${{ total_earned|floatformat:2 }}</strong></article>
                 </div>
                 <div class="dashboard-preview-heading">
                     <div><h2>Recent services</h2><p>Your latest listings.</p></div>
@@ -183,10 +186,15 @@
                                 <div class="dashboard-service-footer">
                                     <span class="dashboard-service-price">
                                         <span>Price</span>
-                                        <strong>₦{{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</strong>
+                                        <strong>${{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</strong>
                                     </span>
                                     <div class="dashboard-service-actions">
                                         <a class="service-action" href="{% url 'service_edit' service.pk %}">Edit</a>
+                                        <form method="post" action="{% url 'service_delete' service.pk %}"
+                                            data-confirm="Deleting this service also removes its booking history. Continue?">
+                                            {% csrf_token %}
+                                            <button class="service-action delete" type="submit">Delete</button>
+                                        </form>
                                     </div>
                                 </div>
                             </div>
@@ -232,10 +240,15 @@
                                 <div class="dashboard-service-footer">
                                     <span class="dashboard-service-price">
                                         <span>Price</span>
-                                        <strong>₦{{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</strong>
+                                        <strong>${{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</strong>
                                     </span>
                                     <div class="dashboard-service-actions">
                                         <a class="service-action" href="{% url 'service_edit' service.pk %}">Edit</a>
+                                        <form method="post" action="{% url 'service_delete' service.pk %}"
+                                            data-confirm="Deleting this service also removes its booking history. Continue?">
+                                            {% csrf_token %}
+                                            <button class="service-action delete" type="submit">Delete</button>
+                                        </form>
                                     </div>
                                 </div>
                             </div>
@@ -258,49 +271,15 @@
                         <p>Make it easier for people to know who they will work with.</p>
                     </div>
                 </div>
-                <form class="profile-form" id="profile-form" method="post" enctype="multipart/form-data">
-                    <div class="profile-photo-row">
-                        <img id="profile-preview" src="{% static 'assets/img/profile-avatar.svg' %}" alt="Profile photo">
-                        <div>
-                            <label class="profile-photo-button" for="profile-image">Change photo</label>
-                            <input id="profile-image" name="image" type="file" accept="image/*" hidden>
-                            <p>JPG or PNG, up to 5 MB.</p>
-                        </div>
-                        <div class="profile-member-since">
-                            <span>Member since</span>
-                            <strong id="profile-member-since">—</strong>
-                        </div>
-                    </div>
-                    <div class="profile-form-grid">
-                        <div class="form-field"><label for="profile-name">Full name</label><input id="profile-name" name="name" type="text" autocomplete="name" required></div>
-                        <div class="form-field"><label for="profile-username">Username</label><input id="profile-username" name="username" type="text" autocomplete="username" required></div>
-                        <div class="form-field"><label for="profile-email">Email address</label><input id="profile-email" name="email" type="email" autocomplete="email" required></div>
-                        <div class="form-field"><label for="profile-phone">Phone number</label><input id="profile-phone" name="phone" type="tel" autocomplete="tel"></div>
-                        <div class="form-field"><label for="profile-location">Location</label><input id="profile-location" name="location" type="text" autocomplete="address-level2"></div>
-                        <div class="form-field"><label for="profile-role">Primary skill</label><input id="profile-role" name="role" type="text" placeholder="e.g. UI/UX designer"></div>
-                        <div class="form-field"><label for="profile-skills">Skills</label><input id="profile-skills" name="skills" type="text" placeholder="e.g. Figma, React, technical writing"></div>
-                        <div class="form-field"><label for="profile-department">Department</label><input id="profile-department" name="department" type="text" placeholder="e.g. Computer Science"></div>
-                        <div class="form-field"><label for="profile-year">Year of study</label><input id="profile-year" name="year" type="text" placeholder="e.g. 3rd year"></div>
-                        <div class="form-field"><label for="profile-availability">Availability</label><select id="profile-availability" name="availability"><option value="available">Available</option><option value="busy">Busy</option></select></div>
-                    </div>
-                    <div class="form-field">
-                        <label for="profile-bio">About you</label>
-                        <textarea id="profile-bio" name="bio" maxlength="300" rows="5" placeholder="Share your experience, interests, and the kind of work you enjoy."></textarea>
-                    </div>
-                    <div class="form-field profile-portfolio">
-                        <label for="profile-portfolio-links">Portfolio links</label>
-                        <textarea id="profile-portfolio-links" name="portfolio-links" rows="3" placeholder="Add one http(s) link per line"></textarea>
-                    </div>
-                    <div class="form-field profile-portfolio">
-                        <label for="profile-portfolio-images">Portfolio images</label>
-                        <input id="profile-portfolio-images" name="portfolio_images" type="file" accept="image/*" multiple>
-                        <p class="service-image-status" id="profile-portfolio-status">You can include up to 4 images of your past work.</p>
-                    </div>
-                    <div class="profile-form-actions">
-                        <p id="profile-status" role="status" aria-live="polite" hidden></p>
-                        <button class="btn btn-primary" type="submit">Save profile</button>
-                    </div>
-                </form>
+                <div class="dashboard-profile-summary">
+                    <dl>
+                        <div><dt>Name</dt><dd>{{ request.user.get_full_name|default:"Not provided" }}</dd></div>
+                        <div><dt>Username</dt><dd>{{ request.user.username }}</dd></div>
+                        <div><dt>Email</dt><dd>{{ request.user.email }}</dd></div>
+                        <div><dt>Phone shared with accepted clients</dt><dd>{% if provider_contact and provider_contact.phone %}{{ provider_contact.phone }}{% else %}Not provided{% endif %}</dd></div>
+                    </dl>
+                    <a class="btn btn-primary" href="{% url 'settings' %}">Edit account details</a>
+                </div>
             </section>
 
             <section class="dashboard-section" id="orders" data-dashboard-panel="orders">
@@ -312,8 +291,76 @@
                     </div>
                 </div>
                 <p class="dashboard-inline-status" id="orders-status" role="status" aria-live="polite" hidden></p>
-                <div class="dashboard-order-list" id="orders-list"></div>
-                <div class="dashboard-empty" id="orders-empty">
+                <div class="dashboard-order-list" id="orders-list">
+                    {% for booking in bookings %}
+                        <article class="dashboard-order-card">
+                            <div class="dashboard-order-heading">
+                                <div>
+                                    <span class="dashboard-order-date">Requested {{ booking.created_at|date:"M j, Y" }}</span>
+                                    <h2>{{ booking.service.title }}</h2>
+                                </div>
+                                <span class="dashboard-order-status {{ booking.get_status_display|slugify }}">{{ booking.get_status_display }}</span>
+                            </div>
+                            <p class="dashboard-order-meta">From {{ booking.buyer.username }}</p>
+                            <p class="dashboard-order-brief">{{ booking.brief }}</p>
+                            <div class="dashboard-order-meta">
+                                <span>Quoted price: <strong>${{ booking.quoted_amount|floatformat:2 }}</strong></span>
+                                {% if booking.preferred_date %}
+                                    <span>Preferred date: <strong>{{ booking.preferred_date|date:"M j, Y" }}</strong></span>
+                                {% endif %}
+                            </div>
+                            {% if booking.status == "pending" %}
+                                <div class="dashboard-order-actions">
+                                    <form method="post" action="{% url 'booking_status_update' booking.pk %}">
+                                        {% csrf_token %}
+                                        <button class="btn btn-primary" type="submit" name="action" value="accept">Accept</button>
+                                    </form>
+                                    <form method="post" action="{% url 'booking_status_update' booking.pk %}">
+                                        {% csrf_token %}
+                                        <button class="btn btn-outline" type="submit" name="action" value="reject">Reject</button>
+                                    </form>
+                                </div>
+                            {% elif booking.status == "in_progress" %}
+                                <a class="btn btn-outline booking-chat-link" href="{% url 'booking_chat' booking.pk %}">
+                                    Chat with {{ booking.buyer.username }}
+                                </a>
+                                <form class="booking-delivery-form" method="post" enctype="multipart/form-data"
+                                    action="{% url 'booking_delivery_submit' booking.pk %}">
+                                    {% csrf_token %}
+                                    <h3>Submit completed project</h3>
+                                    <p>Attach a file, add a project link, or include both. Files may be up to 25 MB.</p>
+                                    <label for="delivery-file-{{ booking.pk }}">Project file</label>
+                                    <input id="delivery-file-{{ booking.pk }}" type="file" name="delivery_file">
+                                    <label for="delivery-link-{{ booking.pk }}">Project link</label>
+                                    <input id="delivery-link-{{ booking.pk }}" type="url" name="delivery_link"
+                                        placeholder="https://example.com/project">
+                                    <label for="delivery-note-{{ booking.pk }}">Handoff notes</label>
+                                    <textarea id="delivery-note-{{ booking.pk }}" name="delivery_note"
+                                        maxlength="1000" rows="3" placeholder="Add any handoff notes for your client."></textarea>
+                                    <button class="btn btn-primary" type="submit">Send project to client</button>
+                                </form>
+                            {% elif booking.status == "delivered" %}
+                                <p class="dashboard-order-meta" role="status">
+                                    Delivered {{ booking.delivered_at|date:"M j, Y" }}; waiting for the client to review.
+                                </p>
+                                {% if booking.delivery_file %}
+                                    <a class="btn btn-outline" href="{% url 'booking_delivery_download' booking.pk %}">
+                                        Download submitted file
+                                    </a>
+                                {% endif %}
+                                {% if booking.delivery_link %}
+                                    <a class="btn btn-outline" href="{{ booking.delivery_link }}" target="_blank" rel="noopener noreferrer">
+                                        Open submitted project link
+                                    </a>
+                                {% endif %}
+                                <a class="btn btn-outline booking-chat-link" href="{% url 'booking_chat' booking.pk %}">
+                                    Chat with {{ booking.buyer.username }}
+                                </a>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+                <div class="dashboard-empty" id="orders-empty" {% if bookings %}hidden{% endif %}>
                     <span aria-hidden="true">⌁</span><h2>No orders yet</h2>
                     <p>New service requests will appear here.</p>
                 </div>
@@ -328,14 +375,54 @@
                     </div>
                 </div>
                 <div class="dashboard-stats earnings-stats">
-                    <article><span>Completed jobs</span><strong id="history-completed-count">0</strong></article>
-                    <article><span>Total earned</span><strong id="history-total-earned">₦0</strong></article>
-                    <article><span>Pending earnings</span><strong id="pending-earnings">₦0</strong></article>
+                    <article><span>Completed jobs</span><strong id="history-completed-count">{{ completed_job_count }}</strong></article>
+                    <article><span>Total earned</span><strong id="history-total-earned">${{ total_earned|floatformat:2 }}</strong></article>
+                    <article><span>Pending earnings</span><strong id="pending-earnings">${{ pending_earnings|floatformat:2 }}</strong></article>
                 </div>
                 <h2 class="dashboard-list-heading">Order history</h2>
-                <div class="dashboard-order-list" id="order-history-list"></div>
-                <div class="dashboard-empty" id="order-history-empty">
-                    <span aria-hidden="true">₦</span><h2>No order history yet</h2>
+                <div class="dashboard-order-list" id="order-history-list">
+                    {% for booking in booking_history %}
+                        <article class="dashboard-order-card">
+                            <div class="dashboard-order-heading">
+                                <div>
+                                    <span class="dashboard-order-date">Requested {{ booking.created_at|date:"M j, Y" }}</span>
+                                    <h2>{{ booking.service.title }}</h2>
+                                </div>
+                                <span class="dashboard-order-status {{ booking.get_status_display|slugify }}">{{ booking.get_status_display }}</span>
+                            </div>
+                            <p class="dashboard-order-meta">From {{ booking.buyer.username }}</p>
+                            <p class="dashboard-order-brief">{{ booking.brief }}</p>
+                            <div class="dashboard-order-meta">
+                                <span>Quoted price: <strong>${{ booking.quoted_amount|floatformat:2 }}</strong></span>
+                            </div>
+                            {% if booking.status in accepted_statuses %}
+                                <a class="btn btn-outline booking-chat-link" href="{% url 'booking_chat' booking.pk %}">
+                                    Open order chat
+                                </a>
+                            {% endif %}
+                            {% if booking.delivery_file or booking.delivery_link %}
+                                <div class="booking-delivery-summary">
+                                    <strong>Project submitted</strong>
+                                    {% if booking.delivery_file %}
+                                        <a href="{% url 'booking_delivery_download' booking.pk %}">Download submitted file</a>
+                                    {% endif %}
+                                    {% if booking.delivery_link %}
+                                        <a href="{{ booking.delivery_link }}" target="_blank" rel="noopener noreferrer">Open submitted project link</a>
+                                    {% endif %}
+                                    {% if booking.delivery_note %}<p>{{ booking.delivery_note }}</p>{% endif %}
+                                </div>
+                            {% endif %}
+                            {% if booking.review %}
+                                <div class="booking-review-summary">
+                                    <strong>Client rating: {{ booking.review.rating }}/5</strong>
+                                    <p>{{ booking.review.comment }}</p>
+                                </div>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+                <div class="dashboard-empty" id="order-history-empty" {% if booking_history %}hidden{% endif %}>
+                    <span aria-hidden="true">$</span><h2>No earning history yet</h2>
                     <p>Requests and their latest statuses will appear here.</p>
                 </div>
                 <p class="dashboard-disclaimer">Earnings are estimates based on completed order values. SkillHub does not collect payments.</p>
@@ -343,41 +430,9 @@
         </div>
     </main>
 
-    <dialog class="shared-dialog" id="notifications-dialog" aria-labelledby="notifications-heading">
-        <div class="shared-dialog-heading">
-            <div><span class="section-kicker">STAY IN THE LOOP</span><h2 id="notifications-heading">Notifications</h2></div>
-            <button class="shared-dialog-close" type="button" data-close-dialog aria-label="Close notifications">×</button>
-        </div>
-        <div class="shared-notification-list">
-            <p class="shared-empty-state">You have no notifications yet.</p>
-        </div>
-    </dialog>
-
-    <dialog class="shared-dialog" id="order-chat-dialog" aria-labelledby="shared-chat-heading">
-        <form class="shared-chat-form" method="post" enctype="multipart/form-data">
-            <div class="shared-dialog-heading">
-                <div><span class="section-kicker">ORDER CONVERSATION</span><h2 id="shared-chat-heading">Order chat</h2></div>
-                <button class="shared-dialog-close" type="button" data-close-dialog aria-label="Close chat">×</button>
-            </div>
-            <input id="chat-order-id" name="order_id" type="hidden">
-            <div class="shared-chat-messages">
-                <p class="shared-empty-state">Messages for this order will appear here.</p>
-            </div>
-            <label for="shared-chat-text">Message</label>
-            <textarea id="shared-chat-text" name="message" maxlength="1500" rows="3"
-                placeholder="Write an update or question" required></textarea>
-            <label for="shared-chat-attachments">Attachments (optional)</label>
-            <input id="shared-chat-attachments" name="attachments" type="file" multiple>
-            <p class="shared-chat-status" role="status" aria-live="polite" hidden></p>
-            <div class="shared-dialog-actions">
-                <button class="btn btn-outline" type="button" data-close-dialog>Cancel</button>
-                <button class="btn btn-primary" type="submit">Send message</button>
-            </div>
-        </form>
-    </dialog>
-
     <dialog class="shared-dialog" id="order-report-dialog" aria-labelledby="order-report-heading">
         <form class="shared-report-form" method="post">
+            {% csrf_token %}
             <div class="shared-dialog-heading">
                 <div><span class="section-kicker">HELP KEEP SKILLHUB SAFE</span><h2 id="order-report-heading">Report an order</h2></div>
                 <button class="shared-dialog-close" type="button" data-close-dialog aria-label="Close report form">×</button>
@@ -494,6 +549,7 @@
 
     <dialog class="dashboard-dialog" id="decline-order-dialog">
         <form id="decline-order-form" method="post">
+            {% csrf_token %}
             <div class="dialog-heading">
                 <div><span class="dashboard-kicker">ORDER RESPONSE</span><h2>Decline request</h2></div>
                 <button class="dialog-close" type="button" data-close-decline aria-label="Close">×</button>
@@ -511,6 +567,7 @@
     </dialog>
 
     <script src="{% static 'assets/js/ui.js' %}"></script>
+    <script src="{% static 'assets/js/notifications.js' %}" defer></script>
 </body>
 
 </html>

@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const formatted = Number.isFinite(number)
             ? number.toLocaleString(undefined, { maximumFractionDigits: 2 })
             : '0';
-        return `₦${formatted}`;
+        return `$${formatted}`;
     };
 
     const saveProfile = () => {

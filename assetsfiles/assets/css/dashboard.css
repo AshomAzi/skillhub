@@ -25,9 +25,13 @@
     gap: 14px;
 }
 
+.dashboard-topbar-actions .theme-toggle-mobile {
+    display: none;
+}
+
 .dashboard-marketplace-link {
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -83,7 +87,7 @@
     border-radius: 8px;
     background: transparent;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     text-align: left;
@@ -128,7 +132,7 @@
     margin-top: auto;
     padding: 15px 12px 15px 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -162,7 +166,7 @@
     display: block;
     margin-bottom: 6px;
     color: var(--green);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 800;
     letter-spacing: 1.3px;
 }
@@ -181,7 +185,7 @@
 .dashboard-heading p {
     margin: 5px 0 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .dashboard-stats {
@@ -206,7 +210,7 @@
 
 .dashboard-stats span {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -232,14 +236,14 @@
 .dashboard-preview-heading p {
     margin: 3px 0 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .text-action {
     border: 0;
     background: transparent;
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
 }
@@ -293,7 +297,7 @@
     display: inline-block;
     margin-bottom: 7px;
     color: var(--green);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -308,7 +312,7 @@
     border-radius: 999px;
     background: var(--lime-soft);
     color: var(--green);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 800;
 }
 
@@ -357,7 +361,7 @@
     margin: 0;
     overflow: hidden;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.65;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -377,7 +381,7 @@
 .dashboard-service-price {
     display: grid;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 14px;
 }
 
 .dashboard-service-price strong {
@@ -390,6 +394,11 @@
     gap: 6px;
 }
 
+.dashboard-service-actions form {
+    display: flex;
+    margin: 0;
+}
+
 .service-action {
     min-height: 34px;
     padding: 0 10px;
@@ -397,7 +406,7 @@
     border-radius: 7px;
     background: var(--surface);
     color: var(--ink-soft);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
 }
@@ -445,7 +454,7 @@
 .dashboard-empty p {
     margin: -4px 0 3px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .profile-form {
@@ -490,7 +499,7 @@
     border: 1px solid var(--line);
     border-radius: 7px;
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
 }
@@ -498,7 +507,7 @@
 .profile-photo-row p {
     margin: 5px 0 0;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -510,7 +519,7 @@
 
 .profile-member-since span {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .profile-member-since strong {
@@ -534,7 +543,7 @@
 
 .dashboard-page .form-field label {
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.2;
 }
@@ -548,7 +557,7 @@
     outline: none;
     background: var(--page);
     color: var(--ink);
-    font-size: 13px;
+    font-size: 14px;
     transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
 }
 
@@ -595,7 +604,7 @@
 .profile-form-actions p {
     margin: 0 auto 0 0;
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .profile-form-actions p[hidden] {
@@ -631,7 +640,7 @@
 .required-note {
     margin-left: 4px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 500;
 }
 
@@ -673,12 +682,12 @@
 
 .service-image-picker strong {
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .service-image-picker small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.4;
 }
 
@@ -739,7 +748,14 @@
 .service-form-status {
     margin: -8px 0 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
+}
+
+.service-form-error {
+    margin: -2px 0 0;
+    color: #9f1d20;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
 .service-image-status[data-valid="true"] {
@@ -798,7 +814,7 @@
 .dashboard-inline-status {
     margin: -10px 0 16px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .dashboard-inline-status[hidden] {
@@ -819,6 +835,40 @@
     background: var(--surface);
 }
 
+.dashboard-profile-summary {
+    display: grid;
+    max-width: 720px;
+    gap: 22px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.dashboard-profile-summary dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+}
+
+.dashboard-profile-summary dl div {
+    min-width: 0;
+}
+
+.dashboard-profile-summary dt {
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dashboard-profile-summary dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-weight: 700;
+}
+
 .dashboard-order-heading {
     display: flex;
     align-items: flex-start;
@@ -835,7 +885,7 @@
 .dashboard-order-date,
 .dashboard-order-meta {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .dashboard-order-brief,
@@ -844,13 +894,13 @@
 .dashboard-order-review {
     margin: 0;
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
 .dashboard-order-detail {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .dashboard-order-review {
@@ -858,7 +908,7 @@
     border-radius: 8px;
     background: var(--page);
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .dashboard-order-meta {
@@ -884,7 +934,7 @@
     flex-wrap: wrap;
     gap: 7px 12px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .dashboard-order-files a {
@@ -901,7 +951,59 @@
 .dashboard-order-card > .btn {
     min-height: 36px;
     padding-inline: 13px;
-    font-size: 11px;
+    font-size: 14px;
+}
+
+.booking-delivery-form,
+.booking-delivery-summary,
+.booking-review-summary {
+    display: grid;
+    gap: 9px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--page);
+}
+
+.booking-delivery-form h3,
+.booking-delivery-summary strong,
+.booking-review-summary strong {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 15px;
+}
+
+.booking-delivery-form p,
+.booking-delivery-summary p,
+.booking-review-summary p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.booking-delivery-form label {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.booking-delivery-form input,
+.booking-delivery-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.booking-delivery-summary a {
+    width: fit-content;
+    color: var(--green);
+    overflow-wrap: anywhere;
 }
 
 .dashboard-order-reason {
@@ -917,12 +1019,16 @@
 .dashboard-disclaimer {
     margin: 14px 0 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 :root[data-theme="dark"] .dashboard-empty {
     border-color: var(--line);
     background: rgba(25, 35, 28, 0.45);
+}
+
+:root[data-theme="dark"] .service-form-error {
+    color: #ffb4ab;
 }
 
 @media (max-width: 900px) {
@@ -942,6 +1048,10 @@
 }
 
 @media (max-width: 680px) {
+    .dashboard-profile-summary dl {
+        grid-template-columns: 1fr;
+    }
+
     .dashboard-topbar-inner {
         min-height: 68px;
         gap: 8px;
@@ -951,12 +1061,20 @@
         display: inline-flex;
         min-height: 36px;
         align-items: center;
-        font-size: 11px;
+        font-size: 14px;
         white-space: nowrap;
     }
 
     .dashboard-topbar-actions {
         gap: 8px;
+    }
+
+    .dashboard-topbar-actions .theme-toggle-mobile {
+        display: inline-flex;
+    }
+
+    .dashboard-topbar-actions .theme-toggle-desktop {
+        display: none;
     }
 
     .dashboard-main {
@@ -1097,7 +1215,7 @@
     }
 
     .dashboard-marketplace-link {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .dashboard-topbar-actions .theme-toggle {

@@ -17,7 +17,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=aaa-typography-2">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=provider-profile">
 </head>
 
 <body>
@@ -103,6 +103,7 @@
                 <a class="nav-browse" href="{% url 'home' %}#services">Explore services</a>
                 <a class="nav-sell" href="{% url 'dashboard' %}">Offer a service</a>
                 <div class="member-actions">
+                    {% include "notification_center.html" %}
                     <a class="shared-role-switch-button" href="{% url 'dashboard' %}">Switch to provider</a>
                     <a class="member-dashboard-link" href="{% url 'dashboard' %}">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -117,7 +118,11 @@
                     <div class="profile-menu">
                         <button class="profile-menu-trigger" type="button" aria-expanded="false"
                             aria-controls="profile-menu-list" aria-label="Open profile menu">
-                            <img src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
+                            {% if user_profile and user_profile.photo %}
+                                <img src="{{ user_profile.photo.url }}" alt="">
+                            {% else %}
+                                <img src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
+                            {% endif %}
                             <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="m7 9.5 5 5 5-5"></path>
                             </svg>
@@ -136,14 +141,14 @@
                                 </svg>
                                 My dashboard
                             </a>
-                            <a href="./client-dashboard.html" role="menuitem">
+                            <a href="{% url 'client' %}" role="menuitem">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M6 7h12l1 14H5L6 7Z"></path>
                                     <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
                                 </svg>
                                 My orders
                             </a>
-                            <a href="./settings.html" role="menuitem">
+                            <a href="{% url 'settings' %}" role="menuitem">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <circle cx="12" cy="12" r="3"></circle>
                                     <path d="M4 6h16M4 12h16M4 18h16"></path>
@@ -204,7 +209,7 @@
                             <circle cx="11" cy="11" r="7"></circle>
                             <path d="m16 16 4 4"></path>
                         </svg>
-                        <input id="search-query" type="search" name="q"
+                        <input id="search-query" type="search" name="q" value="{{ search_query }}"
                             placeholder="Try “logo design” or “Python tutor”">
                         <button type="submit" class="btn btn-primary">Find a pro <span
                                 aria-hidden="true">→</span></button>
@@ -252,56 +257,55 @@
                 </div>
                 <div class="section-heading-actions">
                     <a class="text-link" href="#services">Explore all services <span aria-hidden="true">→</span></a>
-                    <button class="btn btn-outline" type="button" id="open-client-orders"
-                        data-dialog-target="#client-orders-dialog">Track my orders</button>
+                    <a class="btn btn-outline" id="open-client-orders"
+                        href="{% if user.is_authenticated %}{% url 'client' %}{% else %}{% url 'login' %}{% endif %}">Track my orders</a>
                 </div>
             </div>
 
             <form class="service-filter-form" method="get">
                 <div class="marketplace-controls">
                     <div class="categories-filter" role="group" aria-label="Filter by category">
-                        <button class="cat-btn active" type="submit" name="category" value="" aria-pressed="true">All
+                        <button class="cat-btn{% if not selected_category %} active{% endif %}" type="submit" name="category" value="" aria-pressed="{% if not selected_category %}true{% else %}false{% endif %}">All
                             services</button>
-                        <button class="cat-btn" type="submit" name="category" value="tech"
-                            aria-pressed="false">Tech</button>
-                        <button class="cat-btn" type="submit" name="category" value="writing-research"
-                            aria-pressed="false">Writing &amp; Research</button>
-                        <button class="cat-btn" type="submit" name="category" value="academic-research"
-                            aria-pressed="false">Academic &amp; Research</button>
-                        <button class="cat-btn" type="submit" name="category" value="beauty-grooming"
-                            aria-pressed="false">Beauty &amp; Grooming</button>
-                        <button class="cat-btn" type="submit" name="category" value="creative-media"
-                            aria-pressed="false">Creative &amp; Media</button>
-                        <button class="cat-btn" type="submit" name="category" value="tutoring"
-                            aria-pressed="false">Tutoring</button>
-                        <button class="cat-btn" type="submit" name="category" value="marketing"
-                            aria-pressed="false">Marketing</button>
-                        <button class="cat-btn" type="submit" name="category" value="other"
-                            aria-pressed="false">Other</button>
+                        <button class="cat-btn{% if selected_category == 'tech' %} active{% endif %}" type="submit" name="category" value="tech"
+                            aria-pressed="{% if selected_category == 'tech' %}true{% else %}false{% endif %}">Tech</button>
+                        <button class="cat-btn{% if selected_category == 'writing-research' %} active{% endif %}" type="submit" name="category" value="writing-research"
+                            aria-pressed="{% if selected_category == 'writing-research' %}true{% else %}false{% endif %}">Writing &amp; Research</button>
+                        <button class="cat-btn{% if selected_category == 'academic-research' %} active{% endif %}" type="submit" name="category" value="academic-research"
+                            aria-pressed="{% if selected_category == 'academic-research' %}true{% else %}false{% endif %}">Academic &amp; Research</button>
+                        <button class="cat-btn{% if selected_category == 'beauty-grooming' %} active{% endif %}" type="submit" name="category" value="beauty-grooming"
+                            aria-pressed="{% if selected_category == 'beauty-grooming' %}true{% else %}false{% endif %}">Beauty &amp; Grooming</button>
+                        <button class="cat-btn{% if selected_category == 'creative-media' %} active{% endif %}" type="submit" name="category" value="creative-media"
+                            aria-pressed="{% if selected_category == 'creative-media' %}true{% else %}false{% endif %}">Creative &amp; Media</button>
+                        <button class="cat-btn{% if selected_category == 'tutoring' %} active{% endif %}" type="submit" name="category" value="tutoring"
+                            aria-pressed="{% if selected_category == 'tutoring' %}true{% else %}false{% endif %}">Tutoring</button>
+                        <button class="cat-btn{% if selected_category == 'marketing' %} active{% endif %}" type="submit" name="category" value="marketing"
+                            aria-pressed="{% if selected_category == 'marketing' %}true{% else %}false{% endif %}">Marketing</button>
+                        <button class="cat-btn{% if selected_category == 'other' %} active{% endif %}" type="submit" name="category" value="other"
+                            aria-pressed="{% if selected_category == 'other' %}true{% else %}false{% endif %}">Other</button>
                     </div>
                 </div>
                 <div class="marketplace-refinements" aria-label="Additional service filters">
-                    <label><span>Minimum price (₦)</span><input id="min-price" name="min_price" type="number" min="0"
-                            step="1000" placeholder="Any"></label>
-                    <label><span>Maximum price (₦)</span><input id="max-price" name="max_price" type="number" min="0"
-                            step="1000" placeholder="Any"></label>
+                    <label><span>Minimum price ($)</span><input id="min-price" name="min_price" type="number" min="0"
+                            step="100" placeholder="Any" value="{{ marketplace_form.min_price.value|default:'' }}"></label>
+                    <label><span>Maximum price ($)</span><input id="max-price" name="max_price" type="number" min="0"
+                            step="100" placeholder="Any" value="{{ marketplace_form.max_price.value|default:'' }}"></label>
                     <label><span>Delivery speed</span><select id="delivery-filter" name="delivery_days">
-                            <option value="all">Any timeframe</option>
-                            <option value="1">Within 1 day</option>
-                            <option value="3">Within 3 days</option>
-                            <option value="5">Within 5 days</option>
-                            <option value="7">Within 1 week</option>
-                            <option value="14">Within 2 weeks</option>
-                        </select></label>
-                    <label><span>Minimum rating</span><select id="rating-filter" name="rating">
-                            <option value="all">Any rating</option>
-                            <option value="4">4+ stars</option>
-                            <option value="4.5">4.5+ stars</option>
-                            <option value="4.8">4.8+ stars</option>
+                            <option value="all" {% if marketplace_form.delivery_days.value == "all" or not marketplace_form.delivery_days.value %}selected{% endif %}>Any timeframe</option>
+                            <option value="1" {% if marketplace_form.delivery_days.value == "1" %}selected{% endif %}>Within 1 day</option>
+                            <option value="3" {% if marketplace_form.delivery_days.value == "3" %}selected{% endif %}>Within 3 days</option>
+                            <option value="5" {% if marketplace_form.delivery_days.value == "5" %}selected{% endif %}>Within 5 days</option>
+                            <option value="7" {% if marketplace_form.delivery_days.value == "7" %}selected{% endif %}>Within 1 week</option>
+                            <option value="14" {% if marketplace_form.delivery_days.value == "14" %}selected{% endif %}>Within 2 weeks</option>
                         </select></label>
                     <button class="btn btn-outline" id="clear-filters" type="reset">Clear filters</button>
                     <button class="btn btn-primary" type="submit">Apply filters</button>
                 </div>
+                {% if marketplace_form.errors %}
+                    <p class="service-filter-error" role="alert">
+                        {% for field, errors in marketplace_form.errors.items %}{{ errors|join:" " }}{% if not forloop.last %} {% endif %}{% endfor %}
+                    </p>
+                {% endif %}
             </form>
 
             <p class="results-count" id="results-count">
@@ -311,6 +315,7 @@
             <div class="services-grid" id="services-grid">
                 {% for service in services %}
                     <article class="service-card"
+                        data-detail-url="{% url 'service_detail' service.pk %}"
                         data-category="{{ service.category }}"
                         data-price="{{ service.amount }}"
                         data-description="{{ service.description }}">
@@ -328,15 +333,23 @@
                         </div>
                         <div class="card-body">
                             <div class="owner-info">
-                                <span class="owner-avatar avatar-green" aria-hidden="true">{{ service.owner.username|first|upper }}</span>
-                                <span class="owner-name">{{ service.owner.username }}</span>
+                                <span class="owner-avatar avatar-green" aria-hidden="true">
+                                    {% if service.owner_profile_picture %}
+                                        <img src="{{ service.owner_profile_picture.url }}" alt="">
+                                    {% else %}
+                                        {{ service.owner.username|first|upper }}
+                                    {% endif %}
+                                </span>
+                                <a class="owner-name service-provider-link"
+                                    href="{% url 'provider_profile' service.owner.username %}">{{ service.owner.username }}</a>
                                 <span class="seller-label">Provider</span>
                             </div>
-                            <span class="service-title">{{ service.title }}</span>
+                            <a class="service-title service-detail-link"
+                                href="{% url 'service_detail' service.pk %}">{{ service.title }}</a>
                             <p>{{ service.description }}</p>
                             <div class="card-footer">
                                 <span class="starting-at">Starting at</span>
-                                <span class="price-tag">₦{{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</span>
+                                <span class="price-tag">${{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</span>
                             </div>
                         </div>
                     </article>
@@ -360,7 +373,10 @@
                 <h2>Make something good happen.</h2>
                 <p>Find your next collaborator, or share what you do with a community that gets it.</p>
             </div>
-            <a class="btn btn-dark" href="{% url 'signup' %}">Get started <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-dark"
+                href="{% if user.is_authenticated %}{% url 'service_create' %}{% else %}{% url 'login' %}?next={% url 'service_create' %}{% endif %}">
+                Get started <span aria-hidden="true">↗</span>
+            </a>
         </section>
     </main>
 
@@ -439,6 +455,7 @@
 
     <dialog class="service-request-dialog" id="service-request-dialog" aria-labelledby="service-request-title">
         <form id="service-request-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
             <div class="service-request-heading">
                 <div>
                     <span class="section-kicker">START A PROJECT</span>
@@ -509,6 +526,7 @@
 
     <dialog class="service-report-dialog" id="service-report-dialog" aria-labelledby="service-report-heading">
         <form id="service-report-form" method="post">
+            {% csrf_token %}
             <div class="service-report-heading">
                 <div>
                     <span class="section-kicker">HELP KEEP SKILLHUB SAFE</span>
@@ -561,8 +579,7 @@
             <div class="footer-column">
                 <h3>Order support</h3>
                 <span>Contact your provider in the order chat.</span>
-                <button class="footer-column-link" type="button" data-dialog-target="#client-orders-dialog">Track an
-                    order</button>
+                <a class="footer-column-link" href="{% if user.is_authenticated %}{% url 'client' %}{% else %}{% url 'login' %}{% endif %}">Track an order</a>
             </div>
         </div>
         <div class="footer-bottom container"><span>© 2026 SkillHub. Built for the doers.</span><span>Made with care, for
@@ -570,6 +587,7 @@
     </footer>
 
     <script src="{% static 'assets/js/ui.js' %}"></script>
+    <script src="{% static 'assets/js/notifications.js' %}" defer></script>
 </body>
 
 </html>

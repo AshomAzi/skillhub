@@ -4,7 +4,7 @@
 
 .client-settings-link {
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -39,7 +39,7 @@
 
 .client-stat-card > span {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -52,7 +52,7 @@
 
 .client-stat-card small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.45;
 }
 
@@ -73,12 +73,12 @@
 .client-panel-heading p {
     margin: 5px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-panel-heading > a {
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -97,7 +97,7 @@
     padding: 9px 13px;
     border-radius: 8px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -139,10 +139,64 @@
     font-size: 16px;
 }
 
+.client-order-chat {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.client-order-chat summary {
+    color: var(--green);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.client-order-chat-panel {
+    margin-top: 12px;
+}
+
 .client-order-provider {
     margin: 5px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
+}
+
+.client-order-card h2 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.client-order-card h2 a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+.client-order-accepted,
+.client-order-update {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding: 14px;
+    border-radius: 9px;
+    background: var(--lime-soft);
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.client-order-accepted strong {
+    color: var(--green);
+}
+
+.client-order-accepted a {
+    color: var(--green);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.client-order-update {
+    display: block;
+    background: #f4e9e7;
+    color: #9c5145;
 }
 
 .client-order-status {
@@ -152,7 +206,7 @@
     border-radius: 999px;
     background: var(--lime-soft);
     color: var(--green);
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
 }
@@ -181,11 +235,91 @@
     justify-content: flex-start;
     flex-wrap: wrap;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-order-meta strong {
     color: var(--ink);
+}
+
+.client-dashboard-messages {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink-soft);
+}
+
+.client-dashboard-messages p {
+    margin: 0;
+}
+
+.client-dashboard-messages .error {
+    color: #a13e36;
+}
+
+.client-dashboard-messages .success {
+    color: var(--green);
+}
+
+.client-order-delivery,
+.client-order-review-form,
+.client-order-review {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--page);
+}
+
+.client-order-delivery h3,
+.client-order-review-form h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+}
+
+.client-order-delivery > p,
+.client-order-review-form > p,
+.client-order-review > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.client-order-delivery-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.client-order-review-form label {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.client-order-review-form select,
+.client-order-review-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.client-order-review-form button {
+    justify-self: start;
+}
+
+.client-order-review > strong {
+    color: var(--green);
 }
 
 .client-order-actions {
@@ -231,7 +365,7 @@
     max-width: 380px;
     margin: 0 0 5px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -264,13 +398,13 @@
 .client-service-card p {
     margin: 0 0 8px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
 .client-service-card strong {
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-settings-card {
@@ -300,7 +434,7 @@
 .client-role-card > p {
     margin: 6px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -330,7 +464,7 @@
     display: block;
     margin-bottom: 7px;
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -338,7 +472,7 @@
     display: block;
     margin-top: 5px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .client-settings-photo input[type="file"] {
@@ -365,7 +499,7 @@
 
 .client-settings-form .form-field label {
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -379,12 +513,25 @@
     background: var(--surface);
     color: var(--ink);
     font: inherit;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .client-settings-form .form-field input:focus {
     border-color: var(--green);
     outline: 2px solid rgba(47, 112, 78, 0.12);
+}
+
+.client-account-page .field-error,
+.account-delete-page .field-error {
+    margin: 5px 0 0;
+    color: #dc2626;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+:root[data-theme="dark"] .client-account-page .field-error,
+:root[data-theme="dark"] .account-delete-page .field-error {
+    color: #f87171;
 }
 
 .client-settings-note {
@@ -393,18 +540,93 @@
     border-radius: 8px;
     background: var(--lime-soft);
     color: var(--ink-soft);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
 .client-settings-status:not([hidden]) {
     margin: 0;
     color: var(--green);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .client-settings-inline-form {
     margin: 0;
+}
+
+.account-danger-zone {
+    margin-top: 30px;
+    border-color: rgba(163, 90, 80, 0.35);
+}
+
+.account-delete-button {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #a35a50;
+    border-radius: 8px;
+    background: #a35a50;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.account-delete-button:hover {
+    background: #85463e;
+    color: #fff;
+}
+
+.account-delete-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 24px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-body);
+}
+
+.account-delete-card {
+    width: min(100%, 560px);
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+}
+
+.account-delete-card h1 {
+    margin: 8px 0;
+    font-family: var(--font-display);
+}
+
+.account-delete-card > p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.account-delete-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 22px 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.account-delete-confirm input {
+    margin-top: 3px;
+}
+
+.account-delete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
 }
 
 .client-password-form {
@@ -437,12 +659,12 @@
 
 .client-toggle-row strong {
     color: var(--ink);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .client-toggle-row small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -550,7 +772,7 @@
     }
 
     .client-stat-card > span {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .client-service-card {

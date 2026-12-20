@@ -1,28 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const memberHeader = document.querySelector('#member-header');
-    const guestHeader = document.querySelector('.navbar:not(.member-navbar)');
     const profileMenu = document.querySelector('.profile-menu');
     const profileTrigger = document.querySelector('.profile-menu-trigger');
     const profileMenuList = document.querySelector('#profile-menu-list');
-
-    const storedAuth = localStorage.getItem('skillhub-signed-in');
-    const isAuthenticated = storedAuth !== null
-        ? storedAuth === 'true'
-        : document.body.dataset.authenticated === 'true';
-
-    const setHeaderState = (authenticated) => {
-        if (memberHeader) {
-            memberHeader.hidden = !authenticated;
-        }
-        if (guestHeader) {
-            guestHeader.hidden = authenticated;
-            guestHeader.querySelectorAll('.nav-actions').forEach((guestActions) => {
-                guestActions.hidden = authenticated;
-            });
-        }
-    };
-
-    setHeaderState(isAuthenticated);
 
     if (profileTrigger && profileMenu && profileMenuList) {
         const closeProfileMenu = () => {
@@ -53,16 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 profileTrigger.focus();
             }
         });
-
-        const logoutButton = profileMenuList.querySelector('.profile-menu-logout');
-        if (logoutButton) {
-            logoutButton.addEventListener('click', () => {
-                localStorage.setItem('skillhub-signed-in', 'false');
-                document.body.dataset.authenticated = 'false';
-                setHeaderState(false);
-                closeProfileMenu();
-            });
-        }
     }
 
     const themeToggles = document.querySelectorAll('.theme-toggle');
@@ -225,11 +194,36 @@ document.addEventListener('DOMContentLoaded', () => {
         const providerName = document.querySelector('#provider-profile-name');
         const providerRole = document.querySelector('#provider-profile-role');
         const providerBio = document.querySelector('#provider-profile-bio');
+        const publicProviderAvatar = document.querySelector('#public-provider-avatar');
+        const publicProviderName = document.querySelector('#public-provider-name');
+        const publicProviderRole = document.querySelector('#public-provider-role');
         let reportableService = null;
+
+        const setAvatar = (target, source) => {
+            if (!target) return;
+
+            target.replaceChildren();
+            target.classList.remove(...Array.from(target.classList).filter((name) => name.startsWith('avatar-')));
+            const avatarColor = Array.from(source?.classList || [])
+                .find((name) => name.startsWith('avatar-'));
+            if (avatarColor) target.classList.add(avatarColor);
+
+            const image = source?.querySelector('img');
+            if (image) {
+                target.append(image.cloneNode(false));
+            } else {
+                target.textContent = source?.textContent.trim() || '';
+            }
+        };
 
         servicesGrid.addEventListener('click', (event) => {
             const card = event.target.closest('.service-card');
-            if (!card || event.target.closest('.favorite-btn')) return;
+            if (!card || event.target.closest('.favorite-btn, a, button')) return;
+
+            if (card.dataset.detailUrl) {
+                window.location.assign(card.dataset.detailUrl);
+                return;
+            }
 
             event.preventDefault();
             const title = card.querySelector('.service-title')?.textContent.trim() || 'Service details';
@@ -248,11 +242,13 @@ document.addEventListener('DOMContentLoaded', () => {
             detailTitle.textContent = title;
             detailDescription.textContent = card.dataset.description || 'More service details will be shared soon.';
             detailPrice.textContent = card.querySelector('.price-tag')?.textContent.trim() || 'Price available on request';
-            providerAvatar.textContent = ownerAvatar?.textContent.trim() || '';
-            providerAvatar.className = `provider-profile-avatar ${ownerAvatar?.className || ''}`;
+            setAvatar(providerAvatar, ownerAvatar);
+            setAvatar(publicProviderAvatar, ownerAvatar);
             providerName.textContent = provider;
             providerRole.textContent = `${categoryLabel} provider`;
             providerBio.textContent = 'This provider has not added a public bio yet.';
+            if (publicProviderName) publicProviderName.textContent = provider;
+            if (publicProviderRole) publicProviderRole.textContent = `${categoryLabel} provider`;
             serviceDetailDialog.showModal();
         });
 

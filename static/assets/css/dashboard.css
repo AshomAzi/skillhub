@@ -394,6 +394,11 @@
     gap: 6px;
 }
 
+.dashboard-service-actions form {
+    display: flex;
+    margin: 0;
+}
+
 .service-action {
     min-height: 34px;
     padding: 0 10px;
@@ -830,6 +835,40 @@
     background: var(--surface);
 }
 
+.dashboard-profile-summary {
+    display: grid;
+    max-width: 720px;
+    gap: 22px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.dashboard-profile-summary dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+}
+
+.dashboard-profile-summary dl div {
+    min-width: 0;
+}
+
+.dashboard-profile-summary dt {
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dashboard-profile-summary dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-weight: 700;
+}
+
 .dashboard-order-heading {
     display: flex;
     align-items: flex-start;
@@ -915,6 +954,58 @@
     font-size: 14px;
 }
 
+.booking-delivery-form,
+.booking-delivery-summary,
+.booking-review-summary {
+    display: grid;
+    gap: 9px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--page);
+}
+
+.booking-delivery-form h3,
+.booking-delivery-summary strong,
+.booking-review-summary strong {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 15px;
+}
+
+.booking-delivery-form p,
+.booking-delivery-summary p,
+.booking-review-summary p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.booking-delivery-form label {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.booking-delivery-form input,
+.booking-delivery-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.booking-delivery-summary a {
+    width: fit-content;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
 .dashboard-order-reason {
     color: #a35a50;
 }
@@ -957,6 +1048,10 @@
 }
 
 @media (max-width: 680px) {
+    .dashboard-profile-summary dl {
+        grid-template-columns: 1fr;
+    }
+
     .dashboard-topbar-inner {
         min-height: 68px;
         gap: 8px;

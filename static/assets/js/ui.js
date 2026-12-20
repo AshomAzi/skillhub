@@ -137,7 +137,7 @@ document.addEventListener('click', (event) => {
         const searchInput = document.querySelector('#search-query');
         if (searchInput instanceof HTMLInputElement) {
             searchInput.value = popularSearch.dataset.searchTerm || '';
-            searchInput.focus();
+            searchInput.form?.requestSubmit();
         }
         return;
     }
@@ -179,6 +179,12 @@ document.addEventListener('keydown', (event) => {
                 ?.setAttribute('aria-expanded', 'false');
         });
     }
+});
+
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.dataset.confirm) return;
+    if (!window.confirm(form.dataset.confirm)) event.preventDefault();
 });
 
 document.querySelectorAll('dialog').forEach((dialog) => {

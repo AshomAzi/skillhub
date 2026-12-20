@@ -60,6 +60,7 @@
 
                 <form class="signin-form" id="signin-form" method="post" action="{% url 'login' %}">
                     {% csrf_token %}
+                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
                     <div class="form-field">
                         <label for="signin-email">Email address</label>
                         <input id="signin-email" name="email" type="email" autocomplete="email"
@@ -69,8 +70,7 @@
                     <div class="form-field">
                         <div class="signin-password-label">
                             <label for="signin-password">Password</label>
-                            <a href="#password-reset-dialog" id="forgot-password"
-                                data-dialog-target="#password-reset-dialog">Forgot password?</a>
+                            <a href="{% url 'password_reset' %}" id="forgot-password">Forgot password?</a>
                         </div>
                         <div class="password-input-wrap">
                             <input id="signin-password" name="password" type="password" autocomplete="current-password"
@@ -125,32 +125,6 @@
             </aside>
         </div>
     </main>
-
-    <dialog class="password-reset-dialog" id="password-reset-dialog" aria-labelledby="password-reset-heading">
-        <form id="password-reset-form" method="post">
-            <div class="service-report-heading">
-                <div>
-                    <span class="section-kicker">ACCOUNT ACCESS</span>
-                    <h2 id="password-reset-heading">Reset your password</h2>
-                </div>
-                <button class="service-detail-close" type="button" data-close-dialog aria-label="Close">×</button>
-            </div>
-            <div class="form-field">
-                <label for="reset-email">Account email</label>
-                <input id="reset-email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="form-field">
-                <label for="reset-password">New password</label>
-                <input id="reset-password" name="password" type="password" minlength="8"
-                    autocomplete="new-password" required>
-            </div>
-            <p class="signin-status" id="password-reset-status" role="status" aria-live="polite" hidden></p>
-            <div class="dialog-actions">
-                <button class="btn btn-outline" type="button" data-close-reset>Cancel</button>
-                <button class="btn btn-primary" type="submit">Update password</button>
-            </div>
-        </form>
-    </dialog>
 
     <script src="{% static 'assets/js/ui.js' %}"></script>
 </body>

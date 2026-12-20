@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ebf1e4">
+    <title>Order chat - SkillHub</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/skillhub-favicon.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/booking-chat.css' %}">
+</head>
+<body class="booking-chat-body">
+    <main class="booking-chat-page"
+        data-booking-chat
+        data-user-id="{{ request.user.pk }}"
+        data-websocket-path="/ws/bookings/{{ booking.pk }}/chat/">
+        <header class="booking-chat-header">
+            <a class="booking-chat-back" href="{% if request.user.pk == booking.buyer_id %}{% url 'client' %}{% else %}{% url 'dashboard' %}#orders{% endif %}">
+                &larr; Back to orders
+            </a>
+            {% include "notification_center.html" %}
+            <span class="booking-chat-kicker">ORDER CONVERSATION</span>
+            <h1>{{ booking.service.title }}</h1>
+            <p>
+                {% if request.user.pk == booking.buyer_id %}
+                    Chatting with {{ booking.service.owner.get_full_name|default:booking.service.owner.username }}
+                {% else %}
+                    Chatting with {{ booking.buyer.get_full_name|default:booking.buyer.username }}
+                {% endif %}
+            </p>
+            <p class="booking-chat-connection" data-chat-status role="status" aria-live="polite">Connecting…</p>
+        </header>
+
+        <section class="booking-chat-panel" aria-label="Messages">
+            <div class="booking-chat-messages" data-chat-messages aria-live="polite">
+                {% for message in chat_messages %}
+                    <article class="booking-chat-message{% if message.sender_id == request.user.pk %} is-own{% endif %}"
+                        data-message-id="{{ message.pk }}">
+                        <div class="booking-chat-message-meta">
+                            <strong>{{ message.sender.get_full_name|default:message.sender.username }}</strong>
+                            <time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"M j, Y H:i" }}</time>
+                        </div>
+                        <p>{{ message.text }}</p>
+                    </article>
+                {% empty %}
+                    <p class="booking-chat-empty" data-chat-empty>No messages yet. Send the first message.</p>
+                {% endfor %}
+            </div>
+            <form class="booking-chat-form" data-chat-form>
+                <label for="booking-chat-text">Message</label>
+                <textarea id="booking-chat-text" name="text" maxlength="2000" rows="3"
+                    placeholder="Write a message" required data-chat-input></textarea>
+                <div class="booking-chat-form-footer">
+                    <span>Messages are visible only to you and the other booking participant.</span>
+                    <button class="btn btn-primary" type="submit" data-chat-send disabled>Send</button>
+                </div>
+                <p class="booking-chat-error" data-chat-error role="alert" hidden></p>
+            </form>
+        </section>
+    </main>
+    <script src="{% static 'assets/js/booking-chat.js' %}" defer></script>
+    <script src="{% static 'assets/js/notifications.js' %}" defer></script>
+</body>
+</html>

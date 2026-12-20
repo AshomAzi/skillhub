@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ebf1e4">
+    <title>Confirm account deletion - SkillHub</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/skillhub-favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/client-account.css' %}">
+</head>
+<body class="account-delete-page">
+    <main class="account-delete-card">
+        <span class="dashboard-kicker">ACCOUNT</span>
+        <h1>Delete your account?</h1>
+        <p>This permanently deletes your SkillHub account, services, bookings, and chat history. This action cannot be undone.</p>
+
+        {% if confirmation_error %}
+            <p class="field-error" role="alert">{{ confirmation_error }}</p>
+        {% endif %}
+
+        <form method="post" action="{% url 'account_delete' %}">
+            {% csrf_token %}
+            <label class="account-delete-confirm">
+                <input type="checkbox" name="confirm_delete" value="yes" required>
+                I understand that my account and its data will be permanently deleted.
+            </label>
+            <div class="account-delete-actions">
+                <a class="btn btn-outline" href="{% url 'settings' %}">Cancel</a>
+                <button class="btn account-delete-button" type="submit">Permanently delete account</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

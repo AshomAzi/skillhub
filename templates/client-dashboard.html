@@ -14,8 +14,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=aaa-typography-2">
-    <link rel="stylesheet" href="{% static 'assets/css/dashboard.css' %}?v=aaa-theme-order">
-    <link rel="stylesheet" href="{% static 'assets/css/client-account.css' %}?v=aaa-typography-2">
+    <link rel="stylesheet" href="{% static 'assets/css/dashboard.css' %}?v=dashboard-functional">
+    <link rel="stylesheet" href="{% static 'assets/css/client-account.css' %}?v=provider-acceptance">
+    <link rel="stylesheet" href="{% static 'assets/css/booking-chat.css' %}">
 </head>
 
 <body class="dashboard-page client-account-page">
@@ -26,8 +27,7 @@
                 skill<span>hub</span>
             </a>
             <div class="dashboard-topbar-actions">
-                <button class="shared-notification-button" type="button"
-                    data-dialog-target="#notifications-dialog">Notifications</button>
+                {% include "notification_center.html" %}
                 <button class="theme-toggle theme-toggle-mobile" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
                     <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z"></path></svg>
                     <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
@@ -35,13 +35,17 @@
                 <div class="profile-menu">
                     <button class="profile-menu-trigger" type="button" aria-expanded="false"
                         aria-controls="client-profile-menu" aria-label="Open profile menu">
-                        <img class="dashboard-avatar" src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
+                        {% if user_profile and user_profile.photo %}
+                            <img class="dashboard-avatar" src="{{ user_profile.photo.url }}" alt="">
+                        {% else %}
+                            <img class="dashboard-avatar" src="{% static 'assets/img/profile-avatar.svg' %}" alt="">
+                        {% endif %}
                         <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5"></path></svg>
                     </button>
                     <div class="profile-menu-list" id="client-profile-menu" role="menu" hidden>
                         <div class="profile-menu-heading">
-                            <strong class="profile-menu-name">Member</strong>
-                            <span class="profile-menu-email"></span>
+                            <strong class="profile-menu-name">{{ request.user.get_full_name|default:request.user.username }}</strong>
+                            <span class="profile-menu-email">{{ request.user.email }}</span>
                             <span class="profile-menu-role">Client account</span>
                         </div>
                         <a href="{% url 'dashboard' %}" role="menuitem">
@@ -69,7 +73,7 @@
                             </svg>
                             My orders
                         </a>
-                        <a href="./settings.html" role="menuitem">
+                        <a href="{% url 'settings' %}" role="menuitem">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="3"></circle>
                                 <path d="M4 6h16M4 12h16M4 18h16"></path>
@@ -77,7 +81,8 @@
                             </svg>
                             Account settings
                         </a>
-                        <form method="post">
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
                             <button class="profile-menu-logout" type="submit" role="menuitem">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M10 17l5-5-5-5"></path>
@@ -117,10 +122,15 @@
                     <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/rotate-ccw-clock.svg' %}" alt="">Recently viewed
                 </a>
             </nav>
-            <a class="dashboard-sidebar-marketplace" href="./index.html#services"><img class="dashboard-sidebar-link-icon" src="{% static 'assets/img/icons/search.svg' %}" alt="">Browse services</a>
+            <a class="dashboard-sidebar-marketplace" href="{% url 'home' %}#services"><img class="dashboard-sidebar-link-icon" src="{% static 'assets/img/icons/search.svg' %}" alt="">Browse services</a>
         </aside>
 
         <div class="dashboard-content">
+            {% if messages %}
+                <div class="client-dashboard-messages" role="status">
+                    {% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+                </div>
+            {% endif %}
             <section class="dashboard-section active" id="overview" data-dashboard-panel="overview">
                 <div class="dashboard-heading">
                     <div>
@@ -128,20 +138,20 @@
                         <h1>Your client dashboard</h1>
                         <p>Keep track of requests, deliveries, and services you’ve saved.</p>
                     </div>
-                    <a class="btn btn-primary" href="./index.html#services">Find a service <span aria-hidden="true">→</span></a>
+                    <a class="btn btn-primary" href="{% url 'home' %}#services">Find a service <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="dashboard-stats client-summary-stats">
-                    <a class="client-stat-card" href="./client-dashboard.html?status=pending#orders">
-                        <span>Pending requests</span><strong id="client-pending-count">0</strong>
+                    <a class="client-stat-card" href="#orders">
+                        <span>Pending requests</span><strong id="client-pending-count">{{ pending_booking_count }}</strong>
                         <small>Waiting for a provider</small>
                     </a>
-                    <a class="client-stat-card" href="./client-dashboard.html?status=active#orders">
-                        <span>Active orders</span><strong id="client-active-count">0</strong>
+                    <a class="client-stat-card" href="#orders">
+                        <span>Active orders</span><strong id="client-active-count">{{ active_booking_count }}</strong>
                         <small>Work in progress</small>
                     </a>
-                    <a class="client-stat-card" href="./client-dashboard.html?status=delivered#orders">
-                        <span>Delivered / needs review</span><strong id="client-delivered-count">0</strong>
+                    <a class="client-stat-card" href="#orders">
+                        <span>Delivered / needs review</span><strong id="client-delivered-count">{{ delivered_booking_count }}</strong>
                         <small>Confirm delivery or request an update</small>
                     </a>
                     <a class="client-stat-card" href="#saved" data-dashboard-section="saved">
@@ -154,12 +164,91 @@
                     <div><h2>Recent orders</h2><p>Updates on your latest requests.</p></div>
                     <a href="#orders" data-dashboard-section="orders">View all orders <span aria-hidden="true">→</span></a>
                 </div>
-                <div class="client-order-list" id="client-recent-orders"></div>
-                <div class="client-empty-state">
+                <div class="client-order-list" id="client-recent-orders">
+                    {% for booking in recent_bookings %}
+                        <article class="client-order-card">
+                            <div class="client-order-card-header">
+                                <div>
+                                    <h2><a href="{% url 'service_detail' booking.service.pk %}">{{ booking.service.title }}</a></h2>
+                                    <p class="client-order-provider">Provider: <a href="{% url 'provider_profile' booking.service.owner.username %}">{{ booking.service.owner.username }}</a></p>
+                                </div>
+                                <span class="client-order-status{% if booking.status == 'pending' %} is-pending{% elif booking.status == 'delivered' %} is-delivered{% elif booking.status == 'completed' %} is-completed{% elif booking.status == 'declined' or booking.status == 'cancelled' %} is-cancelled{% endif %}">{{ booking.get_status_display }}</span>
+                            </div>
+                            {% if booking.status in accepted_statuses %}
+                                <div class="client-order-accepted" role="status">
+                                    {% if booking.status == 'delivered' %}
+                                        <strong>Your provider delivered the project. Review it in My orders.</strong>
+                                    {% elif booking.status == 'completed' %}
+                                        <strong>You confirmed that this project is complete.</strong>
+                                    {% else %}
+                                        <strong>Your provider accepted your request.</strong>
+                                    {% endif %}
+                                    <span>
+                                        Email:
+                                        {% if booking.service.owner.email %}
+                                            <a href="mailto:{{ booking.service.owner.email }}">{{ booking.service.owner.email }}</a>
+                                        {% else %}
+                                            Not provided
+                                        {% endif %}
+                                    </span>
+                                    <span>Phone: {% if booking.provider_contact and booking.provider_contact.phone %}{{ booking.provider_contact.phone }}{% else %}Not provided{% endif %}</span>
+                                </div>
+                                <a class="btn btn-outline booking-chat-link" href="{% url 'booking_chat' booking.pk %}">
+                                    Open full chat with {{ booking.service.owner.username }}
+                                </a>
+                                <details class="client-order-chat" data-chat-details>
+                                    <summary>Reply here in real-time chat</summary>
+                                    <div class="booking-chat-page client-order-chat-panel"
+                                        data-booking-chat
+                                        data-user-id="{{ request.user.pk }}"
+                                        data-websocket-path="/ws/bookings/{{ booking.pk }}/chat/">
+                                        <p class="booking-chat-connection" data-chat-status role="status" aria-live="polite">
+                                            Open this panel to connect.
+                                        </p>
+                                        <div class="booking-chat-panel">
+                                            <div class="booking-chat-messages" data-chat-messages aria-live="polite">
+                                                {% for message in booking.recent_chat_messages %}
+                                                    <article class="booking-chat-message{% if message.sender_id == request.user.pk %} is-own{% endif %}"
+                                                        data-message-id="{{ message.pk }}">
+                                                        <div class="booking-chat-message-meta">
+                                                            <strong>{{ message.sender.get_full_name|default:message.sender.username }}</strong>
+                                                            <time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"M j, Y H:i" }}</time>
+                                                        </div>
+                                                        <p>{{ message.text }}</p>
+                                                    </article>
+                                                {% empty %}
+                                                    <p class="booking-chat-empty" data-chat-empty>No messages yet. Send the first message.</p>
+                                                {% endfor %}
+                                            </div>
+                                            <form class="booking-chat-form" data-chat-form>
+                                                <label for="client-chat-text-{{ booking.pk }}">Message</label>
+                                                <textarea id="client-chat-text-{{ booking.pk }}" name="text" maxlength="2000"
+                                                    rows="3" placeholder="Write a reply" required data-chat-input></textarea>
+                                                <div class="booking-chat-form-footer">
+                                                    <span>Only you and the provider can see this conversation.</span>
+                                                    <button class="btn btn-primary" type="submit" data-chat-send disabled>Send</button>
+                                                </div>
+                                                <p class="booking-chat-error" data-chat-error role="alert" hidden></p>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </details>
+                            {% elif booking.status == 'declined' %}
+                                <p class="client-order-update" role="status">The provider declined this request.</p>
+                            {% endif %}
+                            <p class="client-order-brief">{{ booking.brief }}</p>
+                            <div class="client-order-meta">
+                                <span>Requested {{ booking.created_at|date:"M j, Y" }}</span>
+                                <span>Quoted price: <strong>${{ booking.quoted_amount|floatformat:2 }}</strong></span>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+                <div class="client-empty-state" {% if bookings %}hidden{% endif %}>
                     <span aria-hidden="true">⌁</span>
                     <h3>No orders yet</h3>
                     <p>Your requests and their latest updates will appear here.</p>
-                    <a class="btn btn-outline" href="./index.html#services">Explore services</a>
+                    <a class="btn btn-outline" href="{% url 'home' %}#services">Explore services</a>
                 </div>
             </section>
 
@@ -170,24 +259,104 @@
                         <h1>My orders</h1>
                         <p>Review status, contact your provider, and confirm completed work.</p>
                     </div>
-                    <a class="btn btn-outline" href="./index.html#services">Browse services</a>
+                    <a class="btn btn-outline" href="{% url 'home' %}#services">Browse services</a>
                 </div>
 
                 <nav class="client-order-tabs" aria-label="Filter orders by status">
-                    <a href="./client-dashboard.html?status=all#orders" aria-current="page">All orders</a>
-                    <a href="./client-dashboard.html?status=pending#orders">Pending</a>
-                    <a href="./client-dashboard.html?status=active#orders">Active</a>
-                    <a href="./client-dashboard.html?status=delivered#orders">Delivered</a>
-                    <a href="./client-dashboard.html?status=completed#orders">Completed</a>
-                    <a href="./client-dashboard.html?status=cancelled#orders">Cancelled</a>
+                    <a href="#orders" aria-current="page">All orders</a>
                 </nav>
 
-                <div class="client-order-list" id="client-orders-list"></div>
-                <div class="client-empty-state">
+                <div class="client-order-list" id="client-orders-list">
+                    {% for booking in bookings %}
+                        <article class="client-order-card">
+                            <div class="client-order-card-header">
+                                <div>
+                                    <h2><a href="{% url 'service_detail' booking.service.pk %}">{{ booking.service.title }}</a></h2>
+                                    <p class="client-order-provider">Provider: <a href="{% url 'provider_profile' booking.service.owner.username %}">{{ booking.service.owner.username }}</a></p>
+                                </div>
+                                <span class="client-order-status{% if booking.status == 'pending' %} is-pending{% elif booking.status == 'delivered' %} is-delivered{% elif booking.status == 'completed' %} is-completed{% elif booking.status == 'declined' or booking.status == 'cancelled' %} is-cancelled{% endif %}">{{ booking.get_status_display }}</span>
+                            </div>
+                            {% if booking.status in accepted_statuses %}
+                                <div class="client-order-accepted" role="status">
+                                    {% if booking.status == 'delivered' %}
+                                        <strong>Your provider delivered the project. Review it below to confirm completion.</strong>
+                                    {% elif booking.status == 'completed' %}
+                                        <strong>You confirmed that this project is complete.</strong>
+                                    {% else %}
+                                        <strong>Your provider accepted your request.</strong>
+                                    {% endif %}
+                                    <span>
+                                        Email:
+                                        {% if booking.service.owner.email %}
+                                            <a href="mailto:{{ booking.service.owner.email }}">{{ booking.service.owner.email }}</a>
+                                        {% else %}
+                                            Not provided
+                                        {% endif %}
+                                    </span>
+                                    <span>Phone: {% if booking.provider_contact and booking.provider_contact.phone %}{{ booking.provider_contact.phone }}{% else %}Not provided{% endif %}</span>
+                                </div>
+                            {% elif booking.status == 'declined' %}
+                                <p class="client-order-update" role="status">The provider declined this request.</p>
+                            {% endif %}
+                            <p class="client-order-brief">{{ booking.brief }}</p>
+                            <div class="client-order-meta">
+                                <span>Requested {{ booking.created_at|date:"M j, Y" }}</span>
+                                <span>Quoted price: <strong>${{ booking.quoted_amount|floatformat:2 }}</strong></span>
+                            </div>
+                            {% if booking.delivery_file or booking.delivery_link %}
+                                <section class="client-order-delivery" aria-label="Project delivery">
+                                    <h3>Project delivery</h3>
+                                    {% if booking.delivered_at %}
+                                        <p>Submitted {{ booking.delivered_at|date:"M j, Y" }}</p>
+                                    {% endif %}
+                                    {% if booking.delivery_note %}<p>{{ booking.delivery_note }}</p>{% endif %}
+                                    <div class="client-order-delivery-links">
+                                        {% if booking.delivery_file %}
+                                            <a class="btn btn-outline"
+                                                href="{% url 'booking_delivery_download' booking.pk %}">Download project file</a>
+                                        {% endif %}
+                                        {% if booking.delivery_link %}
+                                            <a class="btn btn-outline" href="{{ booking.delivery_link }}"
+                                                target="_blank" rel="noopener noreferrer">Open project link</a>
+                                        {% endif %}
+                                    </div>
+                                </section>
+                            {% endif %}
+                            {% if booking.status == 'delivered' %}
+                                <form class="client-order-review-form" method="post"
+                                    action="{% url 'booking_review_submit' booking.pk %}">
+                                    {% csrf_token %}
+                                    <h3>Review the completed project</h3>
+                                    <p>Submitting your rating confirms the project is complete.</p>
+                                    <label for="review-rating-{{ booking.pk }}">Rating</label>
+                                    <select id="review-rating-{{ booking.pk }}" name="rating" required>
+                                        <option value="">Choose a rating</option>
+                                        <option value="5">5 - Excellent</option>
+                                        <option value="4">4 - Very good</option>
+                                        <option value="3">3 - Good</option>
+                                        <option value="2">2 - Fair</option>
+                                        <option value="1">1 - Poor</option>
+                                    </select>
+                                    <label for="review-comment-{{ booking.pk }}">Your review</label>
+                                    <textarea id="review-comment-{{ booking.pk }}" name="comment"
+                                        maxlength="1000" rows="4" placeholder="Share your experience with this provider."
+                                        required></textarea>
+                                    <button class="btn btn-primary" type="submit">Confirm completion and submit review</button>
+                                </form>
+                            {% elif booking.review %}
+                                <section class="client-order-review" aria-label="Your review">
+                                    <strong>Your rating: {{ booking.review.rating }}/5</strong>
+                                    <p>{{ booking.review.comment }}</p>
+                                </section>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+                <div class="client-empty-state" {% if bookings %}hidden{% endif %}>
                     <span aria-hidden="true">⌁</span>
                     <h3>No orders to show</h3>
                     <p>When you request a service, you’ll be able to follow it here.</p>
-                    <a class="btn btn-primary" href="./index.html#services">Find a service</a>
+                    <a class="btn btn-primary" href="{% url 'home' %}#services">Find a service</a>
                 </div>
             </section>
 
@@ -198,14 +367,14 @@
                         <h1>Saved services</h1>
                         <p>Keep interesting providers and listings close while you decide.</p>
                     </div>
-                    <a class="btn btn-outline" href="./index.html#services">Browse services</a>
+                    <a class="btn btn-outline" href="{% url 'home' %}#services">Browse services</a>
                 </div>
                 <div class="client-services-grid" id="saved-services-list"></div>
                 <div class="client-empty-state">
                     <span aria-hidden="true">♡</span>
                     <h3>No saved services yet</h3>
                     <p>Save a listing in the marketplace to find it here later.</p>
-                    <a class="btn btn-primary" href="./index.html#services">Explore the marketplace</a>
+                    <a class="btn btn-primary" href="{% url 'home' %}#services">Explore the marketplace</a>
                 </div>
             </section>
 
@@ -216,30 +385,21 @@
                         <h1>Recently viewed</h1>
                         <p>Return to services you’ve been considering.</p>
                     </div>
-                    <a class="btn btn-primary" href="./index.html#services">Browse services <span aria-hidden="true">→</span></a>
+                    <a class="btn btn-primary" href="{% url 'home' %}#services">Browse services <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="client-services-grid" id="recently-viewed-list"></div>
                 <div class="client-empty-state">
                     <span aria-hidden="true">⌕</span>
                     <h3>Nothing viewed recently</h3>
                     <p>Browse the marketplace to discover services for your next project.</p>
-                    <a class="btn btn-primary" href="./index.html#services">Explore services</a>
+                    <a class="btn btn-primary" href="{% url 'home' %}#services">Explore services</a>
                 </div>
             </section>
         </div>
     </main>
 
-    <dialog class="shared-dialog" id="notifications-dialog" aria-labelledby="notifications-heading">
-        <div class="shared-dialog-heading">
-            <div><span class="section-kicker">STAY IN THE LOOP</span><h2 id="notifications-heading">Notifications</h2></div>
-            <button class="shared-dialog-close" type="button" data-close-dialog aria-label="Close notifications">×</button>
-        </div>
-        <div class="shared-notification-list">
-            <p class="shared-empty-state">You have no notifications yet.</p>
-        </div>
-    </dialog>
-
     <script src="{% static 'assets/js/ui.js' %}"></script>
+    <script src="{% static 'assets/js/notifications.js' %}" defer></script>
+    <script src="{% static 'assets/js/booking-chat.js' %}" defer></script>
 </body>
-
 </html>
