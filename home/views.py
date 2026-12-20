@@ -11,7 +11,7 @@ from django.views.decorators.http import require_POST
 from dashboard.forms import BookingForm
 from dashboard.models import Booking, Notification, ProviderContact, Review, Service
 from dashboard.notifications import create_notification, notification_context
-from client_dashboard.models import UserProfile
+from client_dashboard.models import SavedService, UserProfile
 from .forms import MarketplaceFilterForm
 
 def home(request):
@@ -53,6 +53,14 @@ def home(request):
         services = services.filter(delivery__in=eligible_deliveries)
 
     services = list(services)
+    saved_service_ids = set()
+    if request.user.is_authenticated:
+        saved_service_ids = set(
+            SavedService.objects.filter(
+                user=request.user,
+                service_id__in=[service.pk for service in services],
+            ).values_list("service_id", flat=True)
+        )
     owner_profile_pictures = {
         profile.user_id: profile.photo
         for profile in UserProfile.objects.filter(
@@ -61,6 +69,7 @@ def home(request):
     }
     for service in services:
         service.owner_profile_picture = owner_profile_pictures.get(service.owner_id)
+        service.is_saved = service.pk in saved_service_ids
 
     user_profile = (
         UserProfile.objects.filter(user=request.user).first()
@@ -85,7 +94,12 @@ def _service_detail_context(request, service, booking_form=None):
     active_booking = None
     accepted_booking = None
     provider_contact = None
+    service_is_saved = False
     if request.user.is_authenticated:
+        service_is_saved = SavedService.objects.filter(
+            user=request.user,
+            service=service,
+        ).exists()
         buyer_bookings = Booking.objects.filter(
             service=service,
             buyer=request.user,
@@ -101,6 +115,7 @@ def _service_detail_context(request, service, booking_form=None):
     return {
         **notification_context(request.user),
         "service": service,
+        "service_is_saved": service_is_saved,
         "service_owner_profile": service_owner_profile,
         "service_is_active": service.visibility == Service.Visibility.ACTIVE,
         "booking_form": booking_form if booking_form is not None else BookingForm(),

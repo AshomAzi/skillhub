@@ -8,7 +8,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from dashboard.models import Booking, ChatMessage, ProviderContact, Service
-from .models import UserProfile
+from .models import SavedService, UserProfile
 
 
 class ClientOrdersTests(TestCase):
@@ -93,6 +93,52 @@ class ClientOrdersTests(TestCase):
 
         self.assertContains(response, "Please prepare the design package.")
         self.assertNotContains(response, "Another person's booking.")
+
+    def test_client_can_save_and_remove_a_service_from_their_dashboard(self):
+        save_response = self.client.post(
+            reverse("saved_service_toggle", args=[self.service.pk]),
+            {
+                "action": "save",
+                "next": f"{reverse('client')}#saved",
+            },
+        )
+
+        self.assertRedirects(save_response, f"{reverse('client')}#saved")
+        self.assertTrue(
+            SavedService.objects.filter(user=self.buyer, service=self.service).exists()
+        )
+
+        dashboard_response = self.client.get(reverse("client"))
+        self.assertContains(dashboard_response, self.service.title)
+        self.assertContains(dashboard_response, 'id="client-saved-count">1</strong>')
+        self.assertContains(dashboard_response, "Remove from saved services")
+
+        remove_response = self.client.post(
+            reverse("saved_service_toggle", args=[self.service.pk]),
+            {
+                "action": "remove",
+                "next": f"{reverse('client')}#saved",
+            },
+        )
+
+        self.assertRedirects(remove_response, f"{reverse('client')}#saved")
+        self.assertFalse(
+            SavedService.objects.filter(user=self.buyer, service=self.service).exists()
+        )
+
+    def test_saved_services_are_private_to_each_client(self):
+        SavedService.objects.create(user=self.buyer, service=self.service)
+        other_client = get_user_model().objects.create_user(
+            username="other-client",
+            email="other-client@example.com",
+            password="test-password",
+        )
+        self.client.force_login(other_client)
+
+        response = self.client.get(reverse("client"))
+
+        self.assertContains(response, 'id="client-saved-count">0</strong>')
+        self.assertNotContains(response, self.service.title)
 
     def test_client_dashboard_requires_authentication(self):
         self.client.logout()

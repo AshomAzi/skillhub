@@ -5,15 +5,19 @@ from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
 from django.db import transaction
 from django.db.models import Prefetch
-from django.shortcuts import redirect, render
+from django.http import HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_POST
 
 from dashboard.forms import ProviderContactForm
-from dashboard.models import Booking, ChatMessage, ProviderContact
+from dashboard.models import Booking, ChatMessage, ProviderContact, Service
 from dashboard.notifications import notification_context
 
 from .forms import AccountSettingsForm, ProfilePictureForm
-from .models import UserProfile
+from .models import SavedService, UserProfile
 
 
 @login_required(login_url="login")
@@ -49,6 +53,14 @@ def client(request):
             booking.recent_chat_messages.reverse()
 
     user_profile = UserProfile.objects.filter(user=request.user).first()
+    saved_services = (
+        SavedService.objects.filter(
+            user=request.user,
+            service__visibility=Service.Visibility.ACTIVE,
+        )
+        .select_related("service", "service__owner")
+        .prefetch_related("service__images")
+    )
     return render(
         request,
         "client-dashboard.html",
@@ -57,6 +69,8 @@ def client(request):
             "bookings": bookings,
             "user_profile": user_profile,
             "recent_bookings": bookings[:4],
+            "saved_services": saved_services,
+            "saved_service_count": saved_services.count(),
             "accepted_statuses": Booking.ACCEPTED_STATUSES,
             "pending_booking_count": sum(
                 booking.status == Booking.Status.PENDING for booking in bookings
@@ -71,6 +85,45 @@ def client(request):
             ),
         },
     )
+
+
+@login_required(login_url="login")
+@require_POST
+def toggle_saved_service(request, service_id):
+    service = get_object_or_404(Service, pk=service_id)
+    action = request.POST.get("action")
+    if action == "save":
+        if service.visibility != Service.Visibility.ACTIVE:
+            messages.error(request, "Only active services can be saved.")
+        else:
+            _, created = SavedService.objects.get_or_create(
+                user=request.user,
+                service=service,
+            )
+            if created:
+                messages.success(request, "Service saved to your client dashboard.")
+            else:
+                messages.info(request, "This service is already in your saved list.")
+    elif action == "remove":
+        deleted, _ = SavedService.objects.filter(
+            user=request.user,
+            service=service,
+        ).delete()
+        if deleted:
+            messages.success(request, "Service removed from your saved list.")
+        else:
+            messages.info(request, "This service was not in your saved list.")
+    else:
+        return HttpResponseBadRequest("Choose whether to save or remove this service.")
+
+    next_url = request.POST.get("next", "")
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return redirect(next_url)
+    return redirect(reverse("service_detail", args=(service.pk,)))
 
 
 @login_required(login_url="login")

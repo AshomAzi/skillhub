@@ -155,7 +155,7 @@
                         <small>Confirm delivery or request an update</small>
                     </a>
                     <a class="client-stat-card" href="#saved" data-dashboard-section="saved">
-                        <span>Saved services</span><strong id="client-saved-count">0</strong>
+                        <span>Saved services</span><strong id="client-saved-count">{{ saved_service_count }}</strong>
                         <small>Listings to revisit</small>
                     </a>
                 </div>
@@ -369,8 +369,32 @@
                     </div>
                     <a class="btn btn-outline" href="{% url 'home' %}#services">Browse services</a>
                 </div>
-                <div class="client-services-grid" id="saved-services-list"></div>
-                <div class="client-empty-state">
+                <div class="client-services-grid" id="saved-services-list">
+                    {% for saved_service in saved_services %}
+                        {% with service=saved_service.service %}
+                            <article class="client-order-card saved-service-card">
+                                <div class="client-order-card-header">
+                                    <div>
+                                        <h2><a href="{% url 'service_detail' service.pk %}">{{ service.title }}</a></h2>
+                                        <p class="client-order-provider">
+                                            Provider:
+                                            <a href="{% url 'provider_profile' service.owner.username %}">{{ service.owner.username }}</a>
+                                        </p>
+                                    </div>
+                                    <span class="price-tag">${{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</span>
+                                </div>
+                                <p>{{ service.description }}</p>
+                                <form method="post" action="{% url 'saved_service_toggle' service.pk %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="remove">
+                                    <input type="hidden" name="next" value="{% url 'client' %}#saved">
+                                    <button class="btn btn-outline" type="submit">Remove from saved services</button>
+                                </form>
+                            </article>
+                        {% endwith %}
+                    {% endfor %}
+                </div>
+                <div class="client-empty-state" {% if saved_services %}hidden{% endif %}>
                     <span aria-hidden="true">♡</span>
                     <h3>No saved services yet</h3>
                     <p>Save a listing in the marketplace to find it here later.</p>

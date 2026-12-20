@@ -67,6 +67,22 @@
                         <div><dt>Price</dt><dd>${{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</dd></div>
                         <div><dt>Delivery</dt><dd>{{ service.get_delivery_display }}</dd></div>
                     </dl>
+                    {% if user.is_authenticated %}
+                        <form class="save-service-form service-detail-save-form" method="post"
+                            action="{% url 'saved_service_toggle' service.pk %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="{% if service_is_saved %}remove{% else %}save{% endif %}">
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button class="btn btn-outline" type="submit">
+                                {% if service_is_saved %}Remove from saved services{% else %}Save this service{% endif %}
+                            </button>
+                        </form>
+                    {% else %}
+                        <a class="btn btn-outline service-detail-save-form"
+                            href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">
+                            Sign in to save this service
+                        </a>
+                    {% endif %}
                 </div>
             </article>
 

@@ -43,6 +43,21 @@ class ProviderProfileTests(TestCase):
         )
         self.assertContains(response, self.provider.username)
 
+    def test_authenticated_clients_can_save_services_from_marketplace_and_detail(self):
+        self.client.force_login(self.buyer)
+
+        marketplace_response = self.client.get(reverse("home"))
+        self.assertContains(
+            marketplace_response,
+            reverse("saved_service_toggle", args=[self.service.pk]),
+        )
+        self.assertContains(marketplace_response, 'aria-pressed="false"')
+
+        detail_response = self.client.get(
+            reverse("service_detail", args=[self.service.pk])
+        )
+        self.assertContains(detail_response, "Save this service")
+
     def test_get_started_links_to_service_creation_or_login_with_return_path(self):
         create_service_url = reverse("service_create")
         response = self.client.get(reverse("home"))

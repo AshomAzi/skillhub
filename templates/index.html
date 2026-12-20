@@ -330,6 +330,29 @@
                                 {% endif %}
                             {% endwith %}
                             <span class="image-category">{{ service.get_category_display }}</span>
+                                {% if user.is_authenticated %}
+                                    <form class="save-service-form" method="post"
+                                        action="{% url 'saved_service_toggle' service.pk %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="{% if service.is_saved %}remove{% else %}save{% endif %}">
+                                        <input type="hidden" name="next" value="{{ request.get_full_path }}#services">
+                                        <button class="favorite-btn{% if service.is_saved %} active{% endif %}"
+                                            type="submit" aria-pressed="{{ service.is_saved|yesno:'true,false' }}"
+                                            aria-label="{% if service.is_saved %}Remove{% else %}Save{% endif %} {{ service.title }} {% if service.is_saved %}from{% else %}to{% endif %} saved services">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <a class="favorite-btn"
+                                        href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}"
+                                        aria-label="Sign in to save {{ service.title }} to your saved services">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+                                        </svg>
+                                    </a>
+                                {% endif %}
                         </div>
                         <div class="card-body">
                             <div class="owner-info">
