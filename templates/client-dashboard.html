@@ -7,6 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ebf1e4">
+    <script src="{% static 'assets/js/theme.js' %}?v=theme-persist-2"></script>
     <meta name="description" content="Review your service requests, orders, and saved providers on SkillHub.">
     <title>My Orders - SkillHub</title>
     <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/skillhub-favicon.svg' %}">
@@ -55,7 +56,7 @@
                                 <path d="m7 21-4-4 4-4"></path>
                                 <path d="M21 17H3"></path>
                             </svg>
-                            Switch to seller
+                            Switch to provider
                         </a>
                         <a href="{% url 'home' %}" role="menuitem">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -117,9 +118,6 @@
                 </a>
                 <a class="dashboard-nav-item" href="#saved" data-dashboard-section="saved">
                     <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/bookmark.svg' %}" alt="">Saved services
-                </a>
-                <a class="dashboard-nav-item" href="#recent" data-dashboard-section="recent">
-                    <img class="dashboard-nav-icon" src="{% static 'assets/img/icons/rotate-ccw-clock.svg' %}" alt="">Recently viewed
                 </a>
             </nav>
             <a class="dashboard-sidebar-marketplace" href="{% url 'home' %}#services"><img class="dashboard-sidebar-link-icon" src="{% static 'assets/img/icons/search.svg' %}" alt="">Browse services</a>
@@ -402,27 +400,10 @@
                 </div>
             </section>
 
-            <section class="dashboard-section" id="recent" data-dashboard-panel="recent">
-                <div class="dashboard-heading">
-                    <div>
-                        <span class="dashboard-kicker">PICK UP WHERE YOU LEFT OFF</span>
-                        <h1>Recently viewed</h1>
-                        <p>Return to services you’ve been considering.</p>
-                    </div>
-                    <a class="btn btn-primary" href="{% url 'home' %}#services">Browse services <span aria-hidden="true">→</span></a>
-                </div>
-                <div class="client-services-grid" id="recently-viewed-list"></div>
-                <div class="client-empty-state">
-                    <span aria-hidden="true">⌕</span>
-                    <h3>Nothing viewed recently</h3>
-                    <p>Browse the marketplace to discover services for your next project.</p>
-                    <a class="btn btn-primary" href="{% url 'home' %}#services">Explore services</a>
-                </div>
-            </section>
         </div>
     </main>
 
-    <script src="{% static 'assets/js/ui.js' %}"></script>
+    <script src="{% static 'assets/js/ui.js' %}?v=theme-persist-2"></script>
     <script src="{% static 'assets/js/notifications.js' %}" defer></script>
     <script src="{% static 'assets/js/booking-chat.js' %}" defer></script>
 </body>

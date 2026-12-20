@@ -591,6 +591,14 @@ class BookingChatWebsocketTests(TransactionTestCase):
 
 
 class ServiceCreationTests(ServiceCreationTestMixin, TestCase):
+    def test_getting_service_create_link_opens_creation_dialog(self):
+        response = self.client.get(reverse("service_create"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["open_service_dialog"])
+        self.assertContains(response, '<dialog class="dashboard-dialog" id="service-dialog" open>')
+        self.assertContains(response, reverse("service_create"))
+
     def test_provider_dashboard_shows_incoming_booking(self):
         service = self.create_service()
         buyer = get_user_model().objects.create_user(

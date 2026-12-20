@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ebf1e4">
+    <script src="{% static 'assets/js/theme.js' %}?v=theme-persist-2"></script>
     <meta name="description" content="View {{ display_name }}'s public SkillHub profile and services.">
     <title>{{ display_name }} - SkillHub provider</title>
     <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/skillhub-favicon.svg' %}">
@@ -123,9 +124,9 @@
                             <a class="provider-profile-service-image" href="{% url 'service_detail' service.pk %}" aria-label="View {{ service.title }}">
                                 {% with cover_image=service.images.all|first %}
                                     {% if cover_image %}
-                                        <img src="{{ cover_image.image.url }}" alt="{{ service.title }}">
+                                        <img src="{{ cover_image.image.url }}" alt="{{ service.title }}" loading="lazy">
                                     {% else %}
-                                        <img src="{% static 'assets/img/hero-section.jpg' %}" alt="">
+                                        <img src="{% static 'assets/img/hero-section.jpg' %}" alt="" loading="lazy">
                                     {% endif %}
                                 {% endwith %}
                             </a>
@@ -149,7 +150,7 @@
             {% endif %}
         </section>
     </main>
-    <script src="{% static 'assets/js/ui.js' %}"></script>
+    <script src="{% static 'assets/js/ui.js' %}?v=theme-persist-2"></script>
     <script src="{% static 'assets/js/notifications.js' %}" defer></script>
 </body>
 </html>

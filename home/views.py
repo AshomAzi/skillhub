@@ -2,7 +2,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
-from django.db.models import Avg, Q
+from django.core.paginator import Paginator
+from django.db.models import Avg, Count, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -52,7 +53,26 @@ def home(request):
         ]
         services = services.filter(delivery__in=eligible_deliveries)
 
-    services = list(services)
+    filters_applied = bool(
+        query
+        or category
+        or minimum is not None
+        or maximum is not None
+        or (delivery_days and delivery_days != "all")
+    )
+    if not filters_applied:
+        services = services.annotate(
+            completed_booking_count=Count(
+                "bookings",
+                filter=Q(bookings__status=Booking.Status.COMPLETED),
+            )
+        ).order_by("-completed_booking_count", "-created_at", "-pk")
+
+    page_obj = Paginator(services, 21).get_page(request.GET.get("page"))
+    services = list(page_obj.object_list)
+    pagination_query = request.GET.copy()
+    pagination_query.pop("page", None)
+    pagination_query = pagination_query.urlencode()
     saved_service_ids = set()
     if request.user.is_authenticated:
         saved_service_ids = set(
@@ -82,6 +102,8 @@ def home(request):
         {
             **notification_context(request.user),
             "services": services,
+            "page_obj": page_obj,
+            "pagination_query": pagination_query,
             "user_profile": user_profile,
             "marketplace_form": filters,
             "selected_category": category or "",

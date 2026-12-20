@@ -60,18 +60,6 @@ document.addEventListener('click', (event) => {
         return;
     }
 
-    const themeToggle = target.closest('.theme-toggle');
-    if (themeToggle) {
-        const isDark = document.documentElement.dataset.theme !== 'dark';
-        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-        document.querySelectorAll('.theme-toggle').forEach((button) => {
-            button.setAttribute('aria-pressed', String(isDark));
-            button.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
-            button.title = `Switch to ${isDark ? 'light' : 'dark'} theme`;
-        });
-        return;
-    }
-
     const menuToggle = target.closest('.hamburger-btn');
     if (menuToggle) {
         const menu = document.getElementById(menuToggle.getAttribute('aria-controls'));

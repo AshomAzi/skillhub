@@ -303,8 +303,15 @@ def update_booking_status(request, booking_id):
 
 
 @login_required(login_url="login")
-@require_POST
+@require_http_methods(["GET", "POST"])
 def create_service(request):
+    if request.method == "GET":
+        return render(
+            request,
+            "dashboard.html",
+            _dashboard_context(request.user, open_service_dialog=True),
+        )
+
     service_form = ServiceForm(request.POST)
     form_is_valid = service_form.is_valid()
     images = request.FILES.getlist("images")

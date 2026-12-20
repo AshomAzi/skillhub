@@ -7,6 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ebf1e4">
+    <script src="{% static 'assets/js/theme.js' %}?v=theme-persist-2"></script>
     <meta name="description"
         content="Find trusted student talent and local freelancers for your next big idea on SkillHub.">
     <title>SkillHub — Find your people. Make it happen.</title>
@@ -104,7 +105,6 @@
                 <a class="nav-sell" href="{% url 'dashboard' %}">Offer a service</a>
                 <div class="member-actions">
                     {% include "notification_center.html" %}
-                    <a class="shared-role-switch-button" href="{% url 'dashboard' %}">Switch to provider</a>
                     <a class="member-dashboard-link" href="{% url 'dashboard' %}">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -139,7 +139,7 @@
                                     <rect x="3" y="14" width="7" height="7" rx="1"></rect>
                                     <rect x="14" y="14" width="7" height="7" rx="1"></rect>
                                 </svg>
-                                My dashboard
+                                Switch to provider
                             </a>
                             <a href="{% url 'client' %}" role="menuitem">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -298,7 +298,7 @@
                             <option value="7" {% if marketplace_form.delivery_days.value == "7" %}selected{% endif %}>Within 1 week</option>
                             <option value="14" {% if marketplace_form.delivery_days.value == "14" %}selected{% endif %}>Within 2 weeks</option>
                         </select></label>
-                    <button class="btn btn-outline" id="clear-filters" type="reset">Clear filters</button>
+                    <a class="btn btn-outline" id="clear-filters" href="{% url 'home' %}#services">Clear filters</a>
                     <button class="btn btn-primary" type="submit">Apply filters</button>
                 </div>
                 {% if marketplace_form.errors %}
@@ -309,7 +309,8 @@
             </form>
 
             <p class="results-count" id="results-count">
-                {{ services|length }} available service{{ services|length|pluralize }}.
+                Showing {{ services|length }} of {{ page_obj.paginator.count }} available
+                service{{ page_obj.paginator.count|pluralize }}.
             </p>
 
             <div class="services-grid" id="services-grid">
@@ -323,10 +324,10 @@
                             {% with service_images=service.images.all %}
                                 {% if service_images %}
                                     {% with cover_image=service_images.0 %}
-                                        <img src="{{ cover_image.image.url }}" alt="{{ service.title }}">
+                                        <img src="{{ cover_image.image.url }}" alt="{{ service.title }}" loading="lazy">
                                     {% endwith %}
                                 {% else %}
-                                    <img src="{% static 'assets/img/hero-section.jpg' %}" alt="">
+                                    <img src="{% static 'assets/img/hero-section.jpg' %}" alt="" loading="lazy">
                                 {% endif %}
                             {% endwith %}
                             <span class="image-category">{{ service.get_category_display }}</span>
@@ -385,8 +386,29 @@
                 <p>Create an account to offer the first service.</p>
             </div>
 
-            <div class="browse-more"><a class="btn btn-outline" href="#services">Browse all services <span
-                        aria-hidden="true">→</span></a></div>
+            {% if page_obj.paginator.num_pages > 1 %}
+                <nav class="service-pagination" aria-label="Service pages">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}#services"
+                            aria-label="Previous page">←</a>
+                    {% else %}
+                        <span aria-disabled="true" aria-label="Previous page">←</span>
+                    {% endif %}
+                    {% for page_number in page_obj.paginator.page_range %}
+                        {% if page_number == page_obj.number %}
+                            <span aria-current="page">{{ page_number }}</span>
+                        {% else %}
+                            <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_number }}#services">{{ page_number }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}#services"
+                            aria-label="Next page">→</a>
+                    {% else %}
+                        <span aria-disabled="true" aria-label="Next page">→</span>
+                    {% endif %}
+                </nav>
+            {% endif %}
         </section>
 
         <section class="join-banner container" id="join">
@@ -609,7 +631,7 @@
                 the community <span class="footer-heart" aria-hidden="true">♥</span></span></div>
     </footer>
 
-    <script src="{% static 'assets/js/ui.js' %}"></script>
+    <script src="{% static 'assets/js/ui.js' %}?v=theme-persist-2"></script>
     <script src="{% static 'assets/js/notifications.js' %}" defer></script>
 </body>
 

@@ -94,6 +94,12 @@ class ClientOrdersTests(TestCase):
         self.assertContains(response, "Please prepare the design package.")
         self.assertNotContains(response, "Another person's booking.")
 
+    def test_client_dashboard_does_not_show_recently_viewed(self):
+        response = self.client.get(reverse("client"))
+
+        self.assertNotContains(response, "Recently viewed")
+        self.assertNotContains(response, 'id="recently-viewed-list"')
+
     def test_client_can_save_and_remove_a_service_from_their_dashboard(self):
         save_response = self.client.post(
             reverse("saved_service_toggle", args=[self.service.pk]),

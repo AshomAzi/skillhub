@@ -34,37 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const themeToggles = document.querySelectorAll('.theme-toggle');
-    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-
-    if (themeToggles.length) {
-        const updateTheme = (theme) => {
-            const isDark = theme === 'dark';
-            const nextMode = isDark ? 'light' : 'dark';
-
-            document.documentElement.dataset.theme = theme;
-            themeToggles.forEach((themeToggle) => {
-                themeToggle.setAttribute('aria-pressed', String(isDark));
-                themeToggle.setAttribute('aria-label', `Switch to ${nextMode} theme`);
-                themeToggle.title = `Switch to ${nextMode} theme`;
-            });
-
-            if (themeColorMeta) {
-                themeColorMeta.setAttribute('content', isDark ? '#101813' : '#ebf1e4');
-            }
-        };
-
-        updateTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-
-        themeToggles.forEach((themeToggle) => {
-            themeToggle.addEventListener('click', () => {
-                const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-                updateTheme(nextTheme);
-                localStorage.setItem('skillhub-theme', nextTheme);
-            });
-        });
-    }
-
     document.querySelectorAll('.navbar').forEach((navContainer) => {
         const hamburger = navContainer.querySelector('.hamburger-btn');
         const navLinks = navContainer.querySelector('.nav-links');

@@ -22,8 +22,7 @@
     box-sizing: border-box;
 }
 
-.shared-notification-button,
-.shared-role-switch-button {
+.shared-notification-button {
     display: inline-flex;
     min-height: 38px;
     align-items: center;
@@ -361,8 +360,7 @@
 }
 
 @media (max-width: 700px) {
-    .shared-notification-button,
-    .shared-role-switch-button {
+    .shared-notification-button {
         min-height: 34px;
         padding: 0 8px;
         font-size: 14px;
@@ -2429,15 +2427,39 @@ select:focus-visible {
     min-height: 38px;
 }
 
-.browse-more {
+.service-pagination {
     display: flex;
+    align-items: center;
     justify-content: center;
+    gap: 8px;
     margin-top: 32px;
 }
 
-.browse-more .btn {
-    min-height: 43px;
-    font-size: 14px;
+.service-pagination a,
+.service-pagination span {
+    display: grid;
+    min-width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.service-pagination a:hover,
+.service-pagination [aria-current="page"] {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+}
+
+.service-pagination [aria-disabled="true"] {
+    color: var(--muted);
+    opacity: 0.55;
 }
 
 .join-banner {

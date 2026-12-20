@@ -1,8 +1,10 @@
+from datetime import timedelta
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from client_dashboard.models import UserProfile
 from dashboard.models import Booking, ProviderContact, Review, Service
@@ -42,6 +44,18 @@ class ProviderProfileTests(TestCase):
             reverse("provider_profile", args=[self.provider.username]),
         )
         self.assertContains(response, self.provider.username)
+
+    def test_switch_to_provider_is_inside_the_avatar_menu(self):
+        self.client.force_login(self.buyer)
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(
+            response,
+            '<div class="profile-menu-list" id="profile-menu-list" role="menu" hidden>',
+        )
+        self.assertContains(response, "Switch to provider")
+        self.assertNotContains(response, "shared-role-switch-button")
 
     def test_authenticated_clients_can_save_services_from_marketplace_and_detail(self):
         self.client.force_login(self.buyer)
@@ -228,6 +242,17 @@ class ProviderProfileTests(TestCase):
         self.assertContains(category_response, writing_service.title)
         self.assertNotContains(category_response, self.service.title)
 
+    def test_clear_filters_links_to_the_unfiltered_marketplace(self):
+        response = self.client.get(
+            reverse("home"),
+            {"q": "accessible", "category": Service.Category.TECH, "min_price": "100"},
+        )
+
+        self.assertContains(
+            response,
+            f'<a class="btn btn-outline" id="clear-filters" href="{reverse("home")}#services">Clear filters</a>',
+        )
+
     def test_marketplace_price_and_delivery_filters_work(self):
         quick_service = Service.objects.create(
             owner=self.provider,
@@ -246,6 +271,66 @@ class ProviderProfileTests(TestCase):
 
         self.assertContains(response, quick_service.title)
         self.assertNotContains(response, self.service.title)
+
+    def test_marketplace_defaults_to_most_completed_bookings_but_filters_use_newest_order(self):
+        newer_service = Service.objects.create(
+            owner=self.provider,
+            title="Newer website design",
+            category=Service.Category.TECH,
+            description="A newer website design service.",
+            amount="300",
+            billing=Service.Billing.PER_PROJECT,
+            delivery=Service.Delivery.ONE_WEEK,
+        )
+        newer_service.created_at = timezone.now() + timedelta(days=1)
+        newer_service.save(update_fields=("created_at",))
+        for _ in range(2):
+            Booking.objects.create(
+                service=self.service,
+                buyer=self.buyer,
+                brief="Complete this website design.",
+                quoted_amount=Decimal("250.00"),
+                status=Booking.Status.COMPLETED,
+            )
+
+        default_response = self.client.get(reverse("home"))
+        filtered_response = self.client.get(reverse("home"), {"q": "website"})
+
+        self.assertEqual(default_response.context["services"][0].pk, self.service.pk)
+        self.assertEqual(filtered_response.context["services"][0].pk, newer_service.pk)
+
+    def test_marketplace_paginates_twenty_one_services_and_preserves_filters(self):
+        single_page_response = self.client.get(reverse("home"))
+        self.assertNotContains(single_page_response, 'class="service-pagination"')
+
+        for number in range(21):
+            Service.objects.create(
+                owner=self.provider,
+                title=f"Service listing {number}",
+                category=Service.Category.TECH,
+                description=f"Service description {number}.",
+                amount="100",
+                billing=Service.Billing.PER_SERVICE,
+                delivery=Service.Delivery.ONE_DAY,
+            )
+
+        first_page = self.client.get(
+            reverse("home"),
+            {"category": Service.Category.TECH},
+        )
+
+        self.assertEqual(len(first_page.context["services"]), 21)
+        self.assertEqual(first_page.context["page_obj"].paginator.count, 22)
+        self.assertContains(first_page, '?category=tech&amp;page=2#services')
+        self.assertContains(first_page, 'loading="lazy"')
+
+        second_page = self.client.get(
+            reverse("home"),
+            {"category": Service.Category.TECH, "page": "2"},
+        )
+
+        self.assertEqual(len(second_page.context["services"]), 1)
+        self.assertContains(second_page, '?category=tech&amp;page=1#services')
 
     def test_invalid_marketplace_filters_do_not_raise_server_error(self):
         response = self.client.get(
