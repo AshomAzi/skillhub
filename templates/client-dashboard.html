@@ -44,12 +44,48 @@
                             <span class="profile-menu-email"></span>
                             <span class="profile-menu-role">Client account</span>
                         </div>
-                        <a href="{% url 'dashboard' %}" role="menuitem">Switch to seller</a>
-                        <a href="{% url 'home' %}" role="menuitem">Marketplace</a>
-                        <a href="{% url 'client' %}" role="menuitem">My orders</a>
-                        <a href="./settings.html" role="menuitem">Account settings</a>
+                        <a href="{% url 'dashboard' %}" role="menuitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M17 3 21 7l-4 4"></path>
+                                <path d="M3 7h18"></path>
+                                <path d="m7 21-4-4 4-4"></path>
+                                <path d="M21 17H3"></path>
+                            </svg>
+                            Switch to seller
+                        </a>
+                        <a href="{% url 'home' %}" role="menuitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 10h18l-2-6H5l-2 6Z"></path>
+                                <path d="M5 10v10h14V10"></path>
+                                <path d="M9 20v-6h6v6"></path>
+                                <path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path>
+                            </svg>
+                            Marketplace
+                        </a>
+                        <a href="{% url 'client' %}" role="menuitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M6 7h12l1 14H5L6 7Z"></path>
+                                <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+                            </svg>
+                            My orders
+                        </a>
+                        <a href="./settings.html" role="menuitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M4 6h16M4 12h16M4 18h16"></path>
+                                <path d="M8 4v4m8 2v4m-5 2v4"></path>
+                            </svg>
+                            Account settings
+                        </a>
                         <form method="post">
-                            <button class="profile-menu-logout" type="submit" role="menuitem">Log out</button>
+                            <button class="profile-menu-logout" type="submit" role="menuitem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10 17l5-5-5-5"></path>
+                                    <path d="M15 12H3"></path>
+                                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                                </svg>
+                                Log out
+                            </button>
                         </form>
                     </div>
                 </div>

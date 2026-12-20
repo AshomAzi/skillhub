@@ -136,8 +136,21 @@
                                 </svg>
                                 My dashboard
                             </a>
-                            <a href="./client-dashboard.html" role="menuitem">My orders</a>
-                            <a href="./settings.html" role="menuitem">Account settings</a>
+                            <a href="./client-dashboard.html" role="menuitem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M6 7h12l1 14H5L6 7Z"></path>
+                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+                                </svg>
+                                My orders
+                            </a>
+                            <a href="./settings.html" role="menuitem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                                    <path d="M8 4v4m8 2v4m-5 2v4"></path>
+                                </svg>
+                                Account settings
+                            </a>
                             <a href="{% url 'dashboard' %}#services" role="menuitem">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M12 20h9"></path>
@@ -291,11 +304,46 @@
                 </div>
             </form>
 
-            <p class="results-count" id="results-count">Browse available services below.</p>
+            <p class="results-count" id="results-count">
+                {{ services|length }} available service{{ services|length|pluralize }}.
+            </p>
 
-            <div class="services-grid" id="services-grid"></div>
+            <div class="services-grid" id="services-grid">
+                {% for service in services %}
+                    <article class="service-card"
+                        data-category="{{ service.category }}"
+                        data-price="{{ service.amount }}"
+                        data-description="{{ service.description }}">
+                        <div class="card-img-wrapper">
+                            {% with service_images=service.images.all %}
+                                {% if service_images %}
+                                    {% with cover_image=service_images.0 %}
+                                        <img src="{{ cover_image.image.url }}" alt="{{ service.title }}">
+                                    {% endwith %}
+                                {% else %}
+                                    <img src="{% static 'assets/img/hero-section.jpg' %}" alt="">
+                                {% endif %}
+                            {% endwith %}
+                            <span class="image-category">{{ service.get_category_display }}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="owner-info">
+                                <span class="owner-avatar avatar-green" aria-hidden="true">{{ service.owner.username|first|upper }}</span>
+                                <span class="owner-name">{{ service.owner.username }}</span>
+                                <span class="seller-label">Provider</span>
+                            </div>
+                            <span class="service-title">{{ service.title }}</span>
+                            <p>{{ service.description }}</p>
+                            <div class="card-footer">
+                                <span class="starting-at">Starting at</span>
+                                <span class="price-tag">₦{{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
 
-            <div class="empty-state" id="empty-state">
+            <div class="empty-state" id="empty-state" {% if services %}hidden{% endif %}>
                 <span aria-hidden="true">⌕</span>
                 <h3>No services are listed yet</h3>
                 <p>Create an account to offer the first service.</p>

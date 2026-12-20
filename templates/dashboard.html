@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'assets/css/index.css' %}?v=aaa-typography-2">
-    <link rel="stylesheet" href="{% static 'assets/css/dashboard.css' %}?v=aaa-theme-order">
+    <link rel="stylesheet" href="{% static 'assets/css/dashboard.css' %}?v=service-persistence">
 </head>
 
 <body class="dashboard-page">
@@ -42,14 +42,59 @@
                             <span class="profile-menu-email"></span>
                             <span class="profile-menu-role">Seller account</span>
                         </div>
-                        <a href="{% url 'client' %}" role="menuitem">Switch to client</a>
-                        <a href="{% url 'home' %}" role="menuitem">Marketplace</a>
-                        <a href="{% url 'dashboard' %}" role="menuitem">My dashboard</a>
-                        <a href="./settings.html" role="menuitem">Account settings</a>
+                        <a href="{% url 'client' %}" role="menuitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M17 3 21 7l-4 4"></path>
+                                <path d="M3 7h18"></path>
+                                <path d="m7 21-4-4 4-4"></path>
+                                <path d="M21 17H3"></path>
+                            </svg>
+                            Switch to client
+                        </a>
+                        <a href="{% url 'home' %}" role="menuitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 10h18l-2-6H5l-2 6Z"></path>
+                                <path d="M5 10v10h14V10"></path>
+                                <path d="M9 20v-6h6v6"></path>
+                                <path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path>
+                            </svg>
+                            Marketplace
+                        </a>
+                        <a href="{% url 'dashboard' %}" role="menuitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            </svg>
+                            My dashboard
+                        </a>
+                        <a href="./settings.html" role="menuitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M4 6h16M4 12h16M4 18h16"></path>
+                                <path d="M8 4v4m8 2v4m-5 2v4"></path>
+                            </svg>
+                            Account settings
+                        </a>
                         <a href="#profile" role="menuitem" data-open-profile
-                            data-dashboard-section="profile">Edit profile</a>
-                        <form method="post">
-                            <button class="profile-menu-logout" type="submit" role="menuitem">Log out</button>
+                            data-dashboard-section="profile">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M5 21a7 7 0 0 1 14 0"></path>
+                            </svg>
+                            Edit profile
+                        </a>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="profile-menu-logout" type="submit" role="menuitem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10 17l5-5-5-5"></path>
+                                    <path d="M15 12H3"></path>
+                                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                                </svg>
+                                Log out
+                            </button>
                         </form>
                     </div>
                 </div>
@@ -94,6 +139,11 @@
         </aside>
 
         <div class="dashboard-content">
+            {% if messages %}
+                <div class="dashboard-inline-status" role="status">
+                    {% for message in messages %}{{ message }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+                </div>
+            {% endif %}
             <section class="dashboard-section active" id="overview" data-dashboard-panel="overview">
                 <div class="dashboard-heading">
                     <div>
@@ -105,7 +155,7 @@
                         data-dialog-target="#service-dialog">Create a service</button>
                 </div>
                 <div class="dashboard-stats">
-                    <article><span>Active services</span><strong id="active-service-count">0</strong></article>
+                    <article><span>Active services</span><strong id="active-service-count">{{ active_service_count }}</strong></article>
                     <article><span>Profile completion</span><strong id="profile-completion">0%</strong></article>
                     <article><span>Pending orders</span><strong id="pending-order-count">0</strong></article>
                     <article><span>Completed jobs</span><strong id="completed-job-count">0</strong></article>
@@ -115,7 +165,42 @@
                     <div><h2>Recent services</h2><p>Your latest listings.</p></div>
                     <button class="text-action" type="button" data-dashboard-section="services">View all <span aria-hidden="true">→</span></button>
                 </div>
-                <div class="dashboard-service-grid" id="overview-service-grid"></div>
+                <div class="dashboard-service-grid" id="overview-service-grid">
+                    {% for service in services|slice:":4" %}
+                        <article class="dashboard-service-card">
+                            {% with service_images=service.images.all|slice:":3" %}
+                                {% if service_images %}
+                                    <div class="dashboard-service-images">
+                                        {% for service_image in service_images %}
+                                            <img src="{{ service_image.image.url }}" alt="{{ service.title }} image {{ forloop.counter }}">
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            {% endwith %}
+                            <div class="dashboard-service-content">
+                                <h2>{{ service.title }}</h2>
+                                <p>{{ service.description }}</p>
+                                <div class="dashboard-service-footer">
+                                    <span class="dashboard-service-price">
+                                        <span>Price</span>
+                                        <strong>₦{{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</strong>
+                                    </span>
+                                    <div class="dashboard-service-actions">
+                                        <a class="service-action" href="{% url 'service_edit' service.pk %}">Edit</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    {% empty %}
+                        <div class="dashboard-empty">
+                            <span aria-hidden="true">+</span>
+                            <h2>No services yet</h2>
+                            <p>Create a listing to start showcasing your skills.</p>
+                            <button class="btn btn-primary" type="button" data-open-service
+                                data-dialog-target="#service-dialog">Create a service</button>
+                        </div>
+                    {% endfor %}
+                </div>
             </section>
 
             <section class="dashboard-section" id="services" data-dashboard-panel="services">
@@ -123,14 +208,41 @@
                     <div>
                         <span class="dashboard-kicker">YOUR SERVICES</span>
                         <h1>Manage services</h1>
-                        <p>Create, update, or remove the services you offer.</p>
+                        <p>Create and view the services you offer.</p>
                     </div>
                     <button class="btn btn-primary" type="button" data-open-service
                         data-dialog-target="#service-dialog">Create a service</button>
                 </div>
                 <p class="dashboard-inline-status" id="service-list-status" role="status" aria-live="polite" hidden></p>
-                <div class="dashboard-service-grid" id="service-grid"></div>
-                <div class="dashboard-empty" id="service-empty">
+                <div class="dashboard-service-grid" id="service-grid">
+                    {% for service in services %}
+                        <article class="dashboard-service-card">
+                            {% with service_images=service.images.all|slice:":3" %}
+                                {% if service_images %}
+                                    <div class="dashboard-service-images">
+                                        {% for service_image in service_images %}
+                                            <img src="{{ service_image.image.url }}" alt="{{ service.title }} image {{ forloop.counter }}">
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            {% endwith %}
+                            <div class="dashboard-service-content">
+                                <h2>{{ service.title }}</h2>
+                                <p>{{ service.description }}</p>
+                                <div class="dashboard-service-footer">
+                                    <span class="dashboard-service-price">
+                                        <span>Price</span>
+                                        <strong>₦{{ service.amount|floatformat:2 }} {{ service.get_billing_display }}</strong>
+                                    </span>
+                                    <div class="dashboard-service-actions">
+                                        <a class="service-action" href="{% url 'service_edit' service.pk %}">Edit</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+                <div class="dashboard-empty" id="service-empty" {% if services %}hidden{% endif %}>
                     <span aria-hidden="true">+</span><h2>Your first service starts here</h2>
                     <p>Add the skills you offer and set your own rate.</p>
                     <button class="btn btn-primary" type="button" data-open-service
@@ -290,51 +402,92 @@
         </form>
     </dialog>
 
-    <dialog class="dashboard-dialog" id="service-dialog">
-        <form id="service-form" method="post" enctype="multipart/form-data">
+    <dialog class="dashboard-dialog" id="service-dialog" {% if open_service_dialog %}open{% endif %}>
+        <form id="service-form" method="post"
+            action="{% if editing_service %}{% url 'service_edit' editing_service.pk %}{% else %}{% url 'service_create' %}{% endif %}"
+            enctype="multipart/form-data">
+            {% csrf_token %}
             <div class="dialog-heading">
-                <div><span class="dashboard-kicker" id="service-dialog-kicker">NEW LISTING</span><h2 id="service-dialog-title">Create a service</h2></div>
+                <div>
+                    <span class="dashboard-kicker" id="service-dialog-kicker">{% if editing_service %}EDIT LISTING{% else %}NEW LISTING{% endif %}</span>
+                    <h2 id="service-dialog-title">{% if editing_service %}Edit your service{% else %}Create a service{% endif %}</h2>
+                </div>
                 <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
             </div>
-            <input id="service-id" name="service_id" type="hidden">
-            <div class="form-field"><label for="service-title">Service name</label><input id="service-title" name="title" type="text" maxlength="70" placeholder="e.g. Django &amp; REST API development" required></div>
+            {% for error in service_form.non_field_errors %}
+                <p class="service-form-error" role="alert">{{ error }}</p>
+            {% endfor %}
+            <div class="form-field">
+                <label for="service-title">Service name</label>
+                <input id="service-title" name="title" type="text" maxlength="70" placeholder="e.g. Django &amp; REST API development" value="{{ service_form.title.value|default:'' }}" required {% if service_form.title.errors %}aria-invalid="true" aria-describedby="service-title-error"{% endif %}>
+                {% if service_form.title.errors %}<p class="service-form-error" id="service-title-error" role="alert">{{ service_form.title.errors.0 }}</p>{% endif %}
+            </div>
             <div class="form-field">
                 <label for="service-category">Category</label>
-                <select id="service-category" name="category" required>
-                    <option value="" selected disabled>Choose a category</option>
-                    <option value="tech">Tech</option>
-                    <option value="writing-research">Writing &amp; Research</option>
-                    <option value="academic-research">Academic &amp; Research</option>
-                    <option value="beauty-grooming">Beauty &amp; Grooming</option>
-                    <option value="creative-media">Creative &amp; Media</option>
-                    <option value="tutoring">Tutoring</option>
-                    <option value="marketing">Marketing</option>
-                    <option value="other">Other</option>
+                <select id="service-category" name="category" required {% if service_form.category.errors %}aria-invalid="true" aria-describedby="service-category-error"{% endif %}>
+                    <option value="" {% if not service_form.category.value %}selected{% endif %} disabled>Choose a category</option>
+                    {% for value, label in service_categories %}
+                        <option value="{{ value }}" {% if service_form.category.value == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
                 </select>
-            </div>
-            <div class="form-field"><label for="service-description">Description</label><textarea id="service-description" name="description" maxlength="500" rows="5" placeholder="Describe what you will deliver..." required></textarea></div>
-            <div class="service-rate-grid">
-                <div class="form-field"><label for="service-amount">Amount</label><input id="service-amount" name="amount" type="number" min="1" step="0.01" placeholder="10000" required></div>
-                <div class="form-field"><label for="service-billing">Charge</label><select id="service-billing" name="billing" required><option value="per service">Per service</option><option value="per hour">Per hour</option><option value="per project">Per project</option></select></div>
-            </div>
-            <div class="service-rate-grid">
-                <div class="form-field"><label for="service-delivery">Delivery timeframe</label><select id="service-delivery" name="delivery" required><option value="" selected disabled>Choose timeframe</option><option value="1 day">1 day</option><option value="2-3 days">2–3 days</option><option value="5 days">5 days</option><option value="1 week">1 week</option><option value="2 weeks">2 weeks</option></select></div>
-                <div class="form-field"><label for="service-visibility">Listing status</label><select id="service-visibility" name="visibility" required><option value="active">Active</option><option value="paused">Paused</option></select></div>
+                {% if service_form.category.errors %}<p class="service-form-error" id="service-category-error" role="alert">{{ service_form.category.errors.0 }}</p>{% endif %}
             </div>
             <div class="form-field">
-                <label for="service-images">Cover image and gallery <span class="required-note">At least 1 image</span></label>
+                <label for="service-description">Description</label>
+                <textarea id="service-description" name="description" maxlength="500" rows="5" placeholder="Describe what you will deliver..." required {% if service_form.description.errors %}aria-invalid="true" aria-describedby="service-description-error"{% endif %}>{{ service_form.description.value|default:'' }}</textarea>
+                {% if service_form.description.errors %}<p class="service-form-error" id="service-description-error" role="alert">{{ service_form.description.errors.0 }}</p>{% endif %}
+            </div>
+            <div class="service-rate-grid">
+                <div class="form-field">
+                    <label for="service-amount">Amount</label>
+                    <input id="service-amount" name="amount" type="number" min="1" step="0.01" placeholder="10000" value="{{ service_form.amount.value|default:'' }}" required {% if service_form.amount.errors %}aria-invalid="true" aria-describedby="service-amount-error"{% endif %}>
+                    {% if service_form.amount.errors %}<p class="service-form-error" id="service-amount-error" role="alert">{{ service_form.amount.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="form-field">
+                    <label for="service-billing">Charge</label>
+                    <select id="service-billing" name="billing" required {% if service_form.billing.errors %}aria-invalid="true" aria-describedby="service-billing-error"{% endif %}>
+                        {% for value, label in billing_options %}
+                            <option value="{{ value }}" {% if service_form.billing.value == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if service_form.billing.errors %}<p class="service-form-error" id="service-billing-error" role="alert">{{ service_form.billing.errors.0 }}</p>{% endif %}
+                </div>
+            </div>
+            <div class="service-rate-grid">
+                <div class="form-field">
+                    <label for="service-delivery">Delivery timeframe</label>
+                    <select id="service-delivery" name="delivery" required {% if service_form.delivery.errors %}aria-invalid="true" aria-describedby="service-delivery-error"{% endif %}>
+                        <option value="" {% if not service_form.delivery.value %}selected{% endif %} disabled>Choose timeframe</option>
+                        {% for value, label in delivery_options %}
+                            <option value="{{ value }}" {% if service_form.delivery.value == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if service_form.delivery.errors %}<p class="service-form-error" id="service-delivery-error" role="alert">{{ service_form.delivery.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="form-field">
+                    <label for="service-visibility">Listing status</label>
+                    <select id="service-visibility" name="visibility" required {% if service_form.visibility.errors %}aria-invalid="true" aria-describedby="service-visibility-error"{% endif %}>
+                        {% for value, label in visibility_options %}
+                            <option value="{{ value }}" {% if service_form.visibility.value == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if service_form.visibility.errors %}<p class="service-form-error" id="service-visibility-error" role="alert">{{ service_form.visibility.errors.0 }}</p>{% endif %}
+                </div>
+            </div>
+            <div class="form-field">
+                <label for="service-images">Cover image and gallery <span class="required-note">{% if editing_service %}Optional: add more{% else %}At least 1 image{% endif %}</span></label>
                 <label class="service-image-picker" for="service-images">
                     <span class="service-image-picker-icon" aria-hidden="true">＋</span>
-                    <span><strong>Add service photos</strong><small>The first image is the cover. Add more images to showcase your work.</small></span>
-                    <input id="service-images" name="images" type="file" accept="image/*" multiple required
-                        aria-describedby="service-image-status">
+                    <span><strong>Add service photos</strong><small>{% if editing_service %}Upload replacement photos; this replaces the current gallery. Leave empty to keep existing photos.{% else %}The first image is the cover. PNG, JPEG, GIF, or WebP up to 5 MB each.{% endif %}</small></span>
+                    <input id="service-images" name="images" type="file" accept="image/*" multiple {% if not editing_service %}required{% endif %}
+                        aria-describedby="service-image-status{% if image_error %} service-image-error{% endif %}" {% if image_error %}aria-invalid="true"{% endif %}>
                 </label>
-                <p class="service-image-status" id="service-image-status">Select at least one cover image.</p>
+                <p class="service-image-status" id="service-image-status">{% if editing_service %}Leave empty to keep the current photos.{% else %}Select at least one cover image.{% endif %}</p>
+                {% if image_error %}<p class="service-form-error" id="service-image-error" role="alert">{{ image_error }}</p>{% endif %}
             </div>
             <div class="dialog-actions">
-                <p class="service-form-status" id="service-form-status" role="status" aria-live="polite" hidden></p>
                 <button class="btn btn-outline" type="button" data-close-dialog>Cancel</button>
-                <button class="btn btn-primary" type="submit" id="service-submit">Publish service</button>
+                <button class="btn btn-primary" type="submit" id="service-submit">{% if editing_service %}Save changes{% else %}Publish service{% endif %}</button>
             </div>
         </form>
     </dialog>

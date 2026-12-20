@@ -1,6 +1,9 @@
 from django.shortcuts import render
 
-# Create your views here.
+from dashboard.models import Service
 
 def home(request):
-    return render(request, "index.html")
+    services = Service.objects.filter(
+        visibility=Service.Visibility.ACTIVE
+    ).prefetch_related("images")
+    return render(request, "index.html", {"services": services})
