@@ -13,22 +13,73 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+load_dotenv(BASE_DIR / ".env.local")
+load_dotenv(BASE_DIR / ".env")
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.environ.get(name)
+    if value is None:
+        return default
+
+    normalized_value = value.strip().lower()
+    if normalized_value in {"1", "true", "yes", "on"}:
+        return True
+    if normalized_value in {"0", "false", "no", "off"}:
+        return False
+    raise ImproperlyConfigured(f"{name} must be a boolean value.")
+
+
+if not os.getenv("DATABASE_URL"):
+    raise ImproperlyConfigured(
+        "DATABASE_URL is not set. Run `neon link` in the project directory, or add it to .env.local."
+    )
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-3+j6b$-y^c%pr_s^bm-ek1s0tkdw*qxhjlo!6a06xnrx1w^kqc'
+DEBUG = _env_bool("DEBUG", True)
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured("Set SECRET_KEY when DEBUG is disabled.")
+    SECRET_KEY = "django-insecure-local-development-only"
 
-ALLOWED_HOSTS = []
+allowed_hosts = os.environ.get("ALLOWED_HOSTS")
+if not DEBUG and not allowed_hosts:
+    raise ImproperlyConfigured("Set ALLOWED_HOSTS when DEBUG is disabled.")
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in (allowed_hosts or "localhost,127.0.0.1").split(",")
+    if host.strip()
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+SECURE_SSL_REDIRECT = _env_bool("SECURE_SSL_REDIRECT", not DEBUG)
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = _env_bool(
+    "SECURE_HSTS_INCLUDE_SUBDOMAINS",
+    False,
+)
+SECURE_HSTS_PRELOAD = _env_bool("SECURE_HSTS_PRELOAD", False)
+
+if _env_bool("USE_X_FORWARDED_PROTO", False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # Application definition
@@ -51,6 +102,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -79,18 +131,18 @@ TEMPLATES = [
 WSGI_APPLICATION = 'skillhub.wsgi.application'
 ASGI_APPLICATION = 'skillhub.asgi.application'
 
-CHANNEL_REDIS_URL = os.environ.get("CHANNEL_REDIS_URL")
-if CHANNEL_REDIS_URL:
+REDIS_URL = os.environ.get("CHANNEL_REDIS_URL") or os.environ.get("REDIS_URL")
+if REDIS_URL:
     CHANNEL_LAYERS = {
         "default": {
             "BACKEND": "channels_redis.core.RedisChannelLayer",
-            "CONFIG": {"hosts": [CHANNEL_REDIS_URL]},
+            "CONFIG": {"hosts": [REDIS_URL]},
         }
     }
 else:
     if not DEBUG:
         raise ImproperlyConfigured(
-            "Set CHANNEL_REDIS_URL for realtime chat when DEBUG is disabled."
+            "Set REDIS_URL or CHANNEL_REDIS_URL for realtime chat when DEBUG is disabled."
         )
     CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
 
@@ -99,20 +151,14 @@ else:
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'skillhub',
-        'USER': 'postgres',
-        'PASSWORD': '',
-        'HOST': 'localhost',
-        'PORT': '5432',
-    }
+    "default": dj_database_url.config(
+        conn_max_age=0,
+        conn_health_checks=True,
+        disable_server_side_cursors=True,
+    )
 }
-LOCAL_DATABASE_SETTINGS = BASE_DIR / 'skillhub' / 'local_settings.py'
-if LOCAL_DATABASE_SETTINGS.is_file():
-    from .local_settings import DATABASE_PASSWORD
-
-    DATABASES['default']['PASSWORD'] = DATABASE_PASSWORD
+# Keep the sslmode from DATABASE_URL if it has one; otherwise require SSL.
+DATABASES["default"].setdefault("OPTIONS", {}).setdefault("sslmode", "require")
 
 
 # Password validation
@@ -158,6 +204,73 @@ STATIC_ROOT = (BASE_DIR / "assetsfiles")
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+if DEBUG:
+    file_storage = {"BACKEND": "django.core.files.storage.FileSystemStorage"}
+    STORAGES = {
+        "default": file_storage,
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+        "public_media": file_storage,
+        "private_deliveries": file_storage,
+    }
+else:
+    required_object_storage_settings = (
+        "AWS_S3_ENDPOINT_URL",
+        "AWS_S3_REGION_NAME",
+        "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY",
+    )
+    missing_object_storage_settings = [
+        name
+        for name in required_object_storage_settings
+        if not os.environ.get(name)
+    ]
+    if missing_object_storage_settings:
+        raise ImproperlyConfigured(
+            "Set object-storage settings for production: "
+            + ", ".join(missing_object_storage_settings)
+        )
+
+    s3_storage_backend = "storages.backends.s3.S3Storage"
+    s3_storage_options = {
+        "access_key": os.environ["AWS_ACCESS_KEY_ID"],
+        "secret_key": os.environ["AWS_SECRET_ACCESS_KEY"],
+        "endpoint_url": os.environ["AWS_S3_ENDPOINT_URL"],
+        "region_name": os.environ["AWS_S3_REGION_NAME"],
+        "signature_version": "s3v4",
+        "addressing_style": "path",
+        "default_acl": None,
+        "file_overwrite": False,
+    }
+
+    def s3_storage(bucket_name, querystring_auth, custom_domain=None):
+        options = {
+            **s3_storage_options,
+            "bucket_name": bucket_name,
+            "querystring_auth": querystring_auth,
+        }
+        if custom_domain:
+            options["custom_domain"] = custom_domain
+        return {"BACKEND": s3_storage_backend, "OPTIONS": options}
+
+    private_delivery_storage = s3_storage(
+        os.environ.get("PRIVATE_DELIVERIES_BUCKET", "skillhub-private-deliveries"),
+        querystring_auth=True,
+    )
+    STORAGES = {
+        "default": private_delivery_storage,
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+        "public_media": s3_storage(
+            os.environ.get("PUBLIC_MEDIA_BUCKET", "skillhub-public-media"),
+            querystring_auth=False,
+            custom_domain=os.environ.get("PUBLIC_MEDIA_CUSTOM_DOMAIN"),
+        ),
+        "private_deliveries": private_delivery_storage,
+    }
 
 EMAIL_BACKEND = os.environ.get(
     "EMAIL_BACKEND",

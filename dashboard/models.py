@@ -10,6 +10,8 @@ from django.db.models.signals import post_delete
 from django.urls import reverse
 from django.dispatch import receiver
 
+from skillhub.storage_backends import private_delivery_storage, public_media_storage
+
 
 def delivery_upload_to(instance, filename):
     extension = Path(filename).suffix.lower()
@@ -87,7 +89,10 @@ class ServiceImage(models.Model):
         on_delete=models.CASCADE,
         related_name="images",
     )
-    image = models.FileField(upload_to="services/%Y/%m/")
+    image = models.FileField(
+        upload_to="services/%Y/%m/",
+        storage=public_media_storage,
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -167,6 +172,7 @@ class Booking(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     delivery_file = models.FileField(
         upload_to=delivery_upload_to,
+        storage=private_delivery_storage,
         blank=True,
     )
     delivery_link = models.URLField(max_length=500, blank=True)
@@ -210,7 +216,8 @@ class Booking(models.Model):
 @receiver(post_delete, sender=Booking)
 def delete_booking_delivery_file(sender, instance, **kwargs):
     if instance.delivery_file:
-        instance.delivery_file.delete(save=False)
+        delivery_file = instance.delivery_file
+        transaction.on_commit(lambda: delivery_file.delete(save=False))
 
 
 class ChatMessage(models.Model):

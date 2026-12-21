@@ -7,12 +7,14 @@ from django.db.models import UniqueConstraint
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
+from skillhub.storage_backends import public_media_storage
+
 
 def profile_photo_upload_to(instance, filename):
     extension = Path(filename).suffix.lower()
     if extension not in {".gif", ".jpg", ".jpeg", ".png", ".webp"}:
         extension = ".jpg"
-    return f"profile-pictures/{instance.user_id}/{uuid4().hex}{extension}"
+    return f"avatars/{instance.user_id}/{uuid4().hex}{extension}"
 
 
 class UserProfile(models.Model):
@@ -23,6 +25,7 @@ class UserProfile(models.Model):
     )
     photo = models.FileField(
         upload_to=profile_photo_upload_to,
+        storage=public_media_storage,
         blank=True,
     )
 
