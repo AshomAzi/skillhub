@@ -3475,6 +3475,25 @@ select:focus-visible {
     font-weight: 700;
 }
 
+.service-report-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.service-report-section summary {
+    color: #a35a50;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.service-report-section form {
+    display: grid;
+    gap: 14px;
+    margin-top: 14px;
+}
+
 .service-booking-form {
     display: grid;
     gap: 16px;
@@ -3493,6 +3512,7 @@ select:focus-visible {
 }
 
 .service-booking-field input,
+.service-booking-field select,
 .service-booking-field textarea {
     width: 100%;
     padding: 11px 12px;
@@ -3516,6 +3536,10 @@ select:focus-visible {
 .service-booking-form small {
     color: var(--muted);
     line-height: 1.5;
+}
+
+.service-report-section .btn {
+    justify-self: start;
 }
 
 .service-booking-existing {

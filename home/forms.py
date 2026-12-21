@@ -1,6 +1,6 @@
 from django import forms
 
-from dashboard.models import Service
+from dashboard.models import Service, ServiceReport
 
 
 class MarketplaceFilterForm(forms.Form):
@@ -43,3 +43,22 @@ class MarketplaceFilterForm(forms.Form):
         if minimum is not None and maximum is not None and minimum > maximum:
             self.add_error("max_price", "Maximum price must be greater than minimum price.")
         return cleaned_data
+
+
+class ServiceReportForm(forms.ModelForm):
+    class Meta:
+        model = ServiceReport
+        fields = ("reason", "details")
+        widgets = {
+            "details": forms.Textarea(
+                attrs={
+                    "rows": 4,
+                    "maxlength": 500,
+                    "placeholder": "Share any details that clarify your concern.",
+                }
+            ),
+        }
+        labels = {
+            "reason": "Why are you reporting this service?",
+            "details": "Additional details (optional)",
+        }

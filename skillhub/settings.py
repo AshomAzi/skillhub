@@ -100,10 +100,19 @@ else:
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'skillhub',
+        'USER': 'postgres',
+        'PASSWORD': '',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
+LOCAL_DATABASE_SETTINGS = BASE_DIR / 'skillhub' / 'local_settings.py'
+if LOCAL_DATABASE_SETTINGS.is_file():
+    from .local_settings import DATABASE_PASSWORD
+
+    DATABASES['default']['PASSWORD'] = DATABASE_PASSWORD
 
 
 # Password validation

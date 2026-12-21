@@ -84,6 +84,21 @@
                             Sign in to save this service
                         </a>
                     {% endif %}
+                    <details class="service-report-section"{% if report_form.errors %} open{% endif %}>
+                        <summary>Report this service</summary>
+                        <form method="post" action="{% url 'service_report' service.pk %}">
+                            {% csrf_token %}
+                            {% for field in report_form %}
+                                <div class="service-booking-field">
+                                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% for error in field.errors %}<p class="service-booking-error">{{ error }}</p>{% endfor %}
+                                </div>
+                            {% endfor %}
+                            {% for error in report_form.non_field_errors %}<p class="service-booking-error">{{ error }}</p>{% endfor %}
+                            <button class="btn btn-outline" type="submit">Submit report</button>
+                        </form>
+                    </details>
                 </div>
             </article>
 

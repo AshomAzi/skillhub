@@ -100,3 +100,68 @@ class LoginTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.context["validlink"])
+
+
+class AdminAuthenticationTests(TestCase):
+    def setUp(self):
+        self.admin_user = get_user_model().objects.create_superuser(
+            username="admin-moderator",
+            email="admin-moderator@example.com",
+            password="AdminPassword938!",
+        )
+        self.member = get_user_model().objects.create_user(
+            username="regular-member",
+            email="regular-member@example.com",
+            password="MemberPassword938!",
+        )
+
+    def test_admin_login_accepts_username_or_email(self):
+        for identifier in (
+            self.admin_user.username,
+            self.admin_user.email,
+            self.admin_user.email.upper(),
+        ):
+            with self.subTest(identifier=identifier):
+                self.client.logout()
+                response = self.client.post(
+                    reverse("admin:login"),
+                    {
+                        "username": identifier,
+                        "password": "AdminPassword938!",
+                        "next": reverse("admin:index"),
+                    },
+                )
+
+                self.assertEqual(response.status_code, 302)
+                self.assertEqual(response["Location"], reverse("admin:index"))
+
+    def test_admin_login_rejects_non_staff_users(self):
+        response = self.client.post(
+            reverse("admin:login"),
+            {
+                "username": self.member.email,
+                "password": "MemberPassword938!",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_admin_login_rejects_ambiguous_email_addresses(self):
+        user_model = get_user_model()
+        user_model.objects.create_user(
+            username="duplicate-email-member",
+            email=self.admin_user.email,
+            password="MemberPassword938!",
+        )
+
+        response = self.client.post(
+            reverse("admin:login"),
+            {
+                "username": self.admin_user.email,
+                "password": "AdminPassword938!",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("_auth_user_id", self.client.session)

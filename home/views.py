@@ -10,10 +10,17 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from dashboard.forms import BookingForm
-from dashboard.models import Booking, Notification, ProviderContact, Review, Service
+from dashboard.models import (
+    Booking,
+    Notification,
+    ProviderContact,
+    Review,
+    Service,
+    ServiceReport,
+)
 from dashboard.notifications import create_notification, notification_context
 from client_dashboard.models import SavedService, UserProfile
-from .forms import MarketplaceFilterForm
+from .forms import MarketplaceFilterForm, ServiceReportForm
 
 def home(request):
     filters = MarketplaceFilterForm(request.GET)
@@ -112,7 +119,7 @@ def home(request):
     )
 
 
-def _service_detail_context(request, service, booking_form=None):
+def _service_detail_context(request, service, booking_form=None, report_form=None):
     active_booking = None
     accepted_booking = None
     provider_contact = None
@@ -141,6 +148,7 @@ def _service_detail_context(request, service, booking_form=None):
         "service_owner_profile": service_owner_profile,
         "service_is_active": service.visibility == Service.Visibility.ACTIVE,
         "booking_form": booking_form if booking_form is not None else BookingForm(),
+        "report_form": report_form if report_form is not None else ServiceReportForm(),
         "active_booking": active_booking,
         "accepted_booking": accepted_booking,
         "provider_contact": provider_contact,
@@ -164,6 +172,38 @@ def service_detail(request, service_id):
         request,
         "service_detail.html",
         _service_detail_context(request, service),
+    )
+
+
+@require_POST
+def report_service(request, service_id):
+    service = get_object_or_404(
+        Service.objects.select_related("owner").prefetch_related("images"),
+        pk=service_id,
+    )
+    if service.visibility != Service.Visibility.ACTIVE:
+        can_view_private_service = request.user.is_authenticated and (
+            Booking.objects.filter(service=service, buyer=request.user).exists()
+        )
+        if not can_view_private_service:
+            raise Http404
+
+    report_form = ServiceReportForm(request.POST)
+    if report_form.is_valid():
+        report = report_form.save(commit=False)
+        report.service = service
+        report.service_title = service.title
+        if request.user.is_authenticated:
+            report.reporter = request.user
+        report.save()
+        messages.success(request, "Thank you. Your report has been sent for review.")
+        return redirect("service_detail", service_id=service.pk)
+
+    return render(
+        request,
+        "service_detail.html",
+        _service_detail_context(request, service, report_form=report_form),
+        status=400,
     )
 
 

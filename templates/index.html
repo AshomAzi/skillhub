@@ -450,9 +450,6 @@
                     </div>
                     <p id="provider-profile-bio"></p>
                     <small>Email and phone number are kept private.</small>
-                    <button class="service-report-button" type="button" id="open-service-report"
-                        data-dialog-target="#service-report-dialog">Report this
-                        service</button>
                 </section>
                 <section class="service-reviews" aria-labelledby="service-reviews-heading">
                     <h3 id="service-reviews-heading">Past reviews</h3>
@@ -567,43 +564,6 @@
             <p class="client-orders-status" id="client-orders-status" role="status" aria-live="polite" hidden></p>
             <div class="client-order-list" id="client-order-list"></div>
         </div>
-    </dialog>
-
-    <dialog class="service-report-dialog" id="service-report-dialog" aria-labelledby="service-report-heading">
-        <form id="service-report-form" method="post">
-            {% csrf_token %}
-            <div class="service-report-heading">
-                <div>
-                    <span class="section-kicker">HELP KEEP SKILLHUB SAFE</span>
-                    <h2 id="service-report-heading">Report this service</h2>
-                </div>
-                <button class="service-detail-close" type="button" data-close-dialog
-                    aria-label="Close report form">×</button>
-            </div>
-            <p class="service-reporting-service">Reporting: <strong id="report-service-title"></strong></p>
-            <input id="report-service-id" name="service_id" type="hidden">
-            <p class="service-report-notice">Use this form to tell us about a concern with this listing.</p>
-            <div class="service-report-field">
-                <label for="report-reason">Why are you reporting this service?</label>
-                <select id="report-reason" name="reason" required>
-                    <option value="">Choose a reason</option>
-                    <option value="suspected-fraud">Suspected fraud or scam</option>
-                    <option value="misleading-listing">Misleading service description</option>
-                    <option value="prohibited-content">Inappropriate or prohibited content</option>
-                    <option value="other">Other concern</option>
-                </select>
-            </div>
-            <div class="service-report-field">
-                <label for="report-details">Additional details <span>(optional)</span></label>
-                <textarea id="report-details" name="details" maxlength="500" rows="4"
-                    placeholder="Share any details that clarify your concern."></textarea>
-            </div>
-            <p class="service-report-status" id="service-report-status" role="status" aria-live="polite" hidden></p>
-            <div class="service-report-actions">
-                <button class="btn btn-outline" type="button" data-close-report>Cancel</button>
-                <button class="btn btn-primary" type="submit">Submit report</button>
-            </div>
-        </form>
     </dialog>
 
     <footer class="site-footer">

@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from client_dashboard.models import UserProfile
-from dashboard.models import Booking, ProviderContact, Review, Service
+from dashboard.models import Booking, ProviderContact, Review, Service, ServiceReport
 
 
 class ProviderProfileTests(TestCase):
@@ -339,3 +339,48 @@ class ProviderProfileTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
+
+    def test_anonymous_user_can_submit_a_service_report(self):
+        response = self.client.post(
+            reverse("service_report", args=[self.service.pk]),
+            {
+                "reason": ServiceReport.Reason.SUSPECTED_FRAUD,
+                "details": "The listing contains suspicious claims.",
+            },
+        )
+
+        report = ServiceReport.objects.get()
+        self.assertRedirects(
+            response,
+            reverse("service_detail", args=[self.service.pk]),
+        )
+        self.assertEqual(report.service, self.service)
+        self.assertEqual(report.service_title, self.service.title)
+        self.assertIsNone(report.reporter)
+        self.assertEqual(report.status, ServiceReport.Status.PENDING)
+
+    def test_signed_in_user_is_recorded_as_service_reporter(self):
+        self.client.force_login(self.buyer)
+
+        response = self.client.post(
+            reverse("service_report", args=[self.service.pk]),
+            {"reason": ServiceReport.Reason.OTHER, "details": ""},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(ServiceReport.objects.get().reporter, self.buyer)
+
+    def test_invalid_service_report_is_not_saved(self):
+        response = self.client.post(
+            reverse("service_report", args=[self.service.pk]),
+            {"reason": "not-a-valid-reason", "details": ""},
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertContains(response, "Select a valid choice", status_code=400)
+        self.assertContains(
+            response,
+            '<details class="service-report-section" open>',
+            status_code=400,
+        )
+        self.assertFalse(ServiceReport.objects.exists())

@@ -4,7 +4,7 @@ from uuid import uuid4
 
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import models
+from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.signals import post_delete
 from django.urls import reverse
@@ -92,6 +92,13 @@ class ServiceImage(models.Model):
 
     class Meta:
         ordering = ("created_at", "pk")
+
+
+@receiver(post_delete, sender=ServiceImage)
+def delete_service_image_file(sender, instance, **kwargs):
+    if instance.image:
+        image = instance.image
+        transaction.on_commit(lambda: image.delete(save=False))
 
 
 class ProviderContact(models.Model):
@@ -300,3 +307,58 @@ class Review(models.Model):
 
     def __str__(self):
         return f"Review for booking #{self.booking_id}: {self.rating}/5"
+
+
+class ServiceReport(models.Model):
+    class Reason(models.TextChoices):
+        SUSPECTED_FRAUD = "suspected-fraud", "Suspected fraud or scam"
+        MISLEADING_LISTING = "misleading-listing", "Misleading service description"
+        PROHIBITED_CONTENT = "prohibited-content", "Inappropriate or prohibited content"
+        OTHER = "other", "Other concern"
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending review"
+        REVIEWED = "reviewed", "Reviewed"
+        ACTION_TAKEN = "action_taken", "Action taken"
+        DISMISSED = "dismissed", "Dismissed"
+
+    service = models.ForeignKey(
+        Service,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="reports",
+    )
+    service_title = models.CharField(max_length=70)
+    reporter = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="service_reports",
+    )
+    reason = models.CharField(max_length=32, choices=Reason.choices)
+    details = models.TextField(max_length=500, blank=True)
+    status = models.CharField(
+        max_length=16,
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+    admin_notes = models.TextField(max_length=1000, blank=True)
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="reviewed_service_reports",
+    )
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+
+    def __str__(self):
+        return f"Report #{self.pk}: {self.service_title}"

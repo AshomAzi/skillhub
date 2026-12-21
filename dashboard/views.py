@@ -367,12 +367,7 @@ def edit_service(request, service_id):
         with transaction.atomic():
             service_form.save()
             if images:
-                previous_images = list(service.images.all())
                 service.images.all().delete()
-                for previous_image in previous_images:
-                    transaction.on_commit(
-                        lambda image=previous_image: image.image.delete(save=False)
-                    )
             for image in images:
                 ServiceImage.objects.create(service=service, image=image)
 
@@ -397,15 +392,7 @@ def edit_service(request, service_id):
 @require_POST
 def delete_service(request, service_id):
     service = get_object_or_404(Service, pk=service_id, owner=request.user)
-    image_files = [image.image for image in service.images.all()]
-
-    with transaction.atomic():
-        service.delete()
-        for image_file in image_files:
-            if image_file.name:
-                transaction.on_commit(
-                    lambda file=image_file: file.delete(save=False)
-                )
+    service.delete()
 
     messages.success(request, "Your service was deleted.")
     return redirect(f"{reverse('dashboard')}#services")
